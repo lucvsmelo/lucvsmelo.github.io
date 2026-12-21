@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Lucas Melo</title>
+<meta name="description" content="Portfólio de Lucas Melo, product designer: três produtos próprios com clientes reais e receita. Versão em inglês no botão EN.">
+<meta name="claude:search" content="Portfólio de product designer em português com três estudos de caso: um marketplace de moedas de jogo com bot de WhatsApp, uma loja de produto digital com entrega automática e um bot de figurinhas com comunidade. Página longa e minimalista, fundo claro, prints reais dos sites, gráficos de vendas e fluxos desenhados. Parecido com um site de portfólio de UX/UI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0e0f12);--panel:light-dark(#ffffff,#16181d);--soft:light-dark(#f1f1ee,#1c1f25);--ink:light-dark(#111216,#eef0f3);--mute:light-dark(#5c606b,#a3a8b3);--line:light-dark(#e3e3de,#2a2e36);--acc:light-dark(#1d4ed8,#7aa2ff);--acc-soft:light-dark(#e8eefc,#1a2440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--acc)}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:4px max(5vw,16px);max-width:none}
+nav b{font-family:"Inter Tight";font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p{font-size:19px;color:var(--mute);margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.stat{border-top:2px solid var(--ink);padding-top:10px}
+.stat b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Inter Tight"}
+.stat span{font-size:14px;color:var(--mute);display:block;margin-top:4px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.shot .bar span{font-size:12.5px;color:var(--mute);margin-left:8px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:left top;width:100%;border-bottom:1px solid var(--line)}
+.card div{padding:18px}
+.card h3{margin-bottom:6px}
+.card p{font-size:15px;color:var(--mute);margin:0}
+.card:hover h3,.card:focus-visible h3{color:var(--acc)}
+.case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--acc-soft);padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.meta div{font-size:14px}
+.meta b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.note{border-left:3px solid var(--line);padding:4px 0 4px 14px;color:var(--mute);font-size:15px;margin:22px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.sec{margin-top:56px}
+.sec>h3{margin-bottom:14px}
+.users{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.users div,.dec div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.users b,.dec b{display:block;margin-bottom:4px}
+.users p,.dec p{font-size:15px;color:var(--mute);margin:0}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li span{font:600 13px Inter;color:var(--mute);padding-top:2px}
+.steps li b{display:block}
+.steps li em{font-style:normal;font-size:14.5px;color:var(--mute)}
+.steps li.end b{color:var(--acc)}
+.phone{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:18px 14px;max-width:360px;margin-inline:auto}
+.phone .top{text-align:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.msg{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:14px;line-height:1.45;margin:0 28px 10px 0;white-space:pre-line}
+.msg.me{background:var(--acc-soft);border-color:transparent;border-radius:12px 12px 4px 12px;margin:0 0 10px auto;width:max-content;max-width:70%}
+.msg small{display:block;text-align:right;color:var(--mute);font-size:12px;margin-top:4px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.timeline div{border-top:2px solid var(--line);padding-top:12px}
+.timeline div.now{border-color:var(--acc)}
+.timeline b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.timeline h4{margin:4px 0 6px;font:600 16px "Inter Tight"}
+.timeline p{font-size:14px;color:var(--mute);margin:0}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gallery .wide{grid-column:1/-1}
+.ph{border:1.5px dashed var(--line);border-radius:14px;padding:22px;background:var(--panel);min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.ph b{display:block;margin-bottom:4px}
+.ph p{font-size:14.5px;color:var(--mute);margin:0}
+.ph .tag{align-self:flex-start;background:var(--soft);color:var(--mute)}
+.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.swatches div{border-radius:10px;aspect-ratio:1/1;border:1px solid var(--line)}
+.swatches span{display:block;font-size:12.5px;color:var(--mute);margin-top:6px;text-align:center}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.big div{border-top:2px solid var(--ink);padding-top:10px}
+.big b{display:block;font:700 clamp(30px,4vw,44px)/1.05 "Inter Tight"}
+.big b.acc{color:var(--acc)}
+.big span{font-size:14px;color:var(--mute);display:block;margin-top:6px}
+.chart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;height:190px;border-bottom:1px solid var(--line);margin-top:40px}
+.chart div{background:var(--ink);opacity:.18;border-radius:4px 4px 0 0;position:relative}
+.chart div.hi{background:var(--acc);opacity:1}
+.chart div.hi::after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 13px Inter;color:var(--acc);padding-bottom:4px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px}
+.rows{display:grid;gap:10px;margin-top:16px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14.5px}
+.row i{display:block;height:12px;border-radius:6px;background:var(--ink);opacity:.2}
+.row.hi i{background:var(--acc);opacity:1}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ul.next{margin:0;padding-left:18px}
+ul.next li{margin-bottom:8px;max-width:68ch}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.contact a,.contact span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--panel);font-size:15px}
+.contact a:hover,.contact a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.contact span{border-style:dashed;color:var(--mute)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+@media (max-width:860px){.hero,.case-head,.two,.flow,.about{grid-template-columns:minmax(0,1fr)}.cards,.users{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dec,.gallery{grid-template-columns:minmax(0,1fr)}.swatches{grid-template-columns:repeat(4,minmax(0,1fr))}nav .links a.opt{display:none}}
+@media (max-width:520px){.stats,.big,.meta{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7em minmax(0,1fr) 3.8em}}
+.zapw{display:flex;flex-direction:column;align-items:center}
+.zap{background:var(--soft);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;max-width:380px;width:100%}
+.zap-top{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.zap-top img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--soft)}
+.zap-top b{display:block;font-size:15px;line-height:1.2}.zap-top span{font-size:12.5px;color:var(--mute)}
+.zap-body{height:460px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.zb{max-width:86%;padding:8px 11px;border-radius:12px 12px 12px 4px;font-size:13.5px;line-height:1.45;background:var(--panel);border:1px solid var(--line);align-self:flex-start;animation:zin .25s ease-out}
+.zb.me{align-self:flex-end;background:var(--acc-soft);border-color:transparent;border-radius:12px 12px 4px 12px}
+.zb .q{border-left:3px solid var(--acc);padding-left:8px;color:var(--mute)}
+.zb .sp{height:7px}
+.zb code{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.zb.tp{display:flex;gap:4px;padding:12px}
+.zb.tp i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:zdot 1s infinite}
+.zb.tp i:nth-child(2){animation-delay:.15s}.zb.tp i:nth-child(3){animation-delay:.3s}
+@keyframes zin{from{opacity:0;transform:translateY(6px)}}
+@keyframes zdot{50%{opacity:.25}}
+.zap-play{margin:12px auto;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.zap-play:hover,.zap-play:focus-visible{border-color:var(--acc);color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.zb,.zb.tp i{animation:none}}
+.big .ph b{font:600 17px/1.3 "Inter Tight",Inter,sans-serif}
+.mb{display:none}
+.snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;overscroll-behavior-x:contain}
+.snap figure{flex:0 0 84%;scroll-snap-align:start;margin:0}
+.snap img{border:1px solid var(--line);border-radius:12px;width:100%}
+.snap figcaption{margin-top:6px;font-size:13px}
+.wide-snap figure{flex-basis:94%}
+.snap.mb{display:none}
+.gallery{align-items:start}
+.shot+figcaption{margin-top:10px}
+.neko-snap figure{flex-basis:70%}
+.logo-gato{width:88px;height:88px;color:var(--acc)}
+.visual{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.visual img{width:200px;border-radius:50%}
+.visual figcaption{flex-basis:100%;text-align:center}
+@media (max-width:600px){
+.band{padding-inline:16px}
+nav .wrap{padding-inline:16px;gap:16px}
+.hero p{font-size:17px;margin-top:14px}
+.stats{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px}
+.stat{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:10px 0}
+.stat:first-child{border-top:2px solid var(--ink)}
+.stat b{font-size:24px;white-space:nowrap}.stat span{margin:0}
+.hero .shot{max-width:320px;margin-inline:auto;width:100%}
+.dk{display:none}.mb{display:block}.snap.mb{display:flex}
+.cards{gap:14px;margin-top:20px}.card div{padding:14px 16px}
+.case-head{gap:16px;margin-bottom:24px}
+.meta{gap:10px}
+.two{margin-top:36px;gap:32px}.sec{margin-top:44px}
+.timeline{grid-template-columns:minmax(0,1fr);gap:0}
+.timeline div{border-top:0;border-left:2px solid var(--line);padding:0 0 16px 16px}
+.timeline div.now{border-color:var(--acc)}
+.big{gap:0}.big div{padding:12px 0}.big .ph{margin-top:8px;padding:16px}
+.phone{padding:14px 10px;border-radius:22px}
+.msg{margin-right:14px}
+.zap-body{height:420px}
+.zb{max-width:90%}
+.gallery{gap:24px}
+.swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
+.visual{padding:18px;gap:18px}.visual img{width:150px}.logo-gato{width:64px;height:64px}
+.row{font-size:14px}
+.big b{font-size:32px}
+p{max-width:none}
+}
+
+.two-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trio div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.trio b{display:block;font:600 13px Inter,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.trio p{margin:0;font-size:15.5px}
+.trio code,.mute code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.big.one{grid-template-columns:minmax(0,1fr);max-width:420px}
+.big .est{border-top-style:dashed;border-top-color:var(--line)}
+.big .est b{font-size:clamp(22px,2.6vw,28px);color:var(--mute)}
+.snap:focus-visible,.zap-body:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:12px}
+.zap-play:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.snap-n{display:none;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-size:12.5px;color:var(--mute)}
+.snap-n i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.snap-n i.on{background:var(--acc)}
+.snap-n span{margin-left:6px;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.snap-n.mb{display:flex}.two-stats{grid-template-columns:minmax(0,1fr)}}
+
+.lang{min-height:36px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);font:600 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang:hover,.lang:focus-visible{border-color:var(--acc);color:var(--acc)}
+.lang:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:20px}
+.fl-col,.fl-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fl-col.fin{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.fl-k{display:block;font:600 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.fl-col.fin .fl-k{color:var(--acc)}
+.fl ol{list-style:none;margin:0;padding:0;counter-reset:f}
+.fl li{counter-increment:f;position:relative;display:flex;align-items:baseline;gap:8px;padding:10px 0 10px 38px;font-size:15px;line-height:1.35}
+.fl li::before{content:counter(f);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12.5px Inter,sans-serif;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.fl li:not(:last-child)::after{content:"";position:absolute;left:13px;top:34px;bottom:-6px;width:1px;background:var(--line)}
+.fl li b{font-weight:500}
+.fl li em{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.fl li.cut{counter-increment:none}
+.fl li.cut::before{content:"–";color:var(--mute)}
+.fl li.cut b{text-decoration:line-through;color:var(--mute)}
+.fl li.cut em{background:var(--soft);color:var(--mute)}
+.fl li.new::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.fl li.new em{background:var(--acc-soft);color:var(--acc)}
+.fl-arrow{align-self:center;color:var(--mute);display:grid;place-items:center}
+.fl-side{display:grid;gap:18px}
+.fl-msg{background:var(--soft);border-radius:12px 12px 12px 4px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.fl-msg b{display:block;margin-bottom:4px}
+.fl-card p{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+.fl-card p:last-child{margin:0}
+.fl-card p b{color:var(--ink);font-weight:600}
+@media (max-width:980px){.fl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl-arrow{display:none}.fl-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.fl,.fl-side{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:12px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Lucas Melo</b><a href="#cases">Cases</a><a class="opt" href="#sobre">Sobre</a><a href="#contato">Contato</a><button class="lang" id="langBtn" type="button" aria-label="Read in English">EN</button></div></nav>
+<main>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>Desenho produtos que vendem.</h1>
+<p>Product designer de ponta a ponta. Três produtos meus, com clientes reais e receita.</p>
+<div class="stats two-stats">
+<div class="stat"><b>183</b><span>transações concluídas (contador público da Dashcoins)</span></div>
+<div class="stat"><b>100</b><span>vendas pagas no site do SMURFBANK, R$ 6.371 no total</span></div>
+</div>
+</div>
+<figure class="shot"><div class="bar"><i></i><i></i><i></i><span>dashcoins.com.br</span></div><picture><source media="(max-width:600px)" srcset="img/dash-hero-m.jpg" width="390" height="490"><img src="img/dash-hero.jpg" alt="Página inicial da Dashcoins com o título Tibia Coins em menos de 5 min e a calculadora de compra, com o botão Gerar PIX de R$ 198,00" width="1440" height="720"></picture></figure>
+</div></header>
+
+<section class="band" id="cases" style="padding-top:0"><div class="wrap">
+<h2>Cases</h2>
+<div class="cards">
+<a class="card" href="#dashcoins"><img src="img/dash-card-pedido.jpg" alt="" loading="lazy" width="960" height="600"><div><h3>Dashcoins</h3><p>Marketplace de Tibia Coins: do bot de WhatsApp ao checkout no site, com entrega ao vivo.</p></div></a>
+<a class="card" href="#smurfbank"><img src="img/smurf-card2.jpg" alt="" loading="lazy" width="960" height="600"><div><h3>SMURFBANK</h3><p>Loja de contas de LoL com entrega automática: 100 vendas pagas pelo site.</p></div></a>
+<a class="card" href="#neko"><img src="img/neko-card.jpg" alt="" loading="lazy" width="1600" height="1000"><div><h3>Projeto NEKO</h3><p>Bot de figurinhas no WhatsApp, com comunidade no Discord e assinatura paga.</p></div></a>
+</div>
+</div></section>
+
+<hr>
+
+<article class="band" id="dashcoins"><div class="wrap">
+<div class="case-head">
+<div><span class="tag">Case principal</span><h2>Dashcoins</h2></div>
+<div>
+<p>Marketplace de Tibia Coins: do bot de WhatsApp ao checkout no site, com a promessa de entrega ao vivo em até 5 minutos. Encerrado em dezembro de 2026.</p>
+<div class="meta"><div><b>Meu papel</b>Sozinho: marca, interface, bot, pagamento e operação</div><div><b>Período</b>2024 a dezembro de 2026</div><div><b>Canais</b>Site, WhatsApp, Instagram e Twitter</div></div>
+</div>
+</div>
+
+<p class="note">Retrospectiva feita a partir dos meus mapas no FigJam, do código, das mensagens do bot e das versões do site. Sem pesquisa formal nem teste de usabilidade: o aprendizado veio do atendimento e do uso real.</p>
+
+<div class="sec" style="margin-top:32px"><h3>O problema</h3><p class="mute">Quem compra ou vende moeda de jogo tem pressa e medo de golpe. O comprador quer as coins no personagem em minutos, sem expor o nome. O vendedor quer o Pix rápido e certo. Do meu lado, cada pedido era uma conversa manual no WhatsApp, e isso limitava quantos pedidos eu conseguia atender.</p></div>
+
+<div class="sec"><h3>Quatro decisões</h3><div class="dec" id="dec"></div></div>
+
+<div class="sec flow">
+<div><h3>“Tibiano não gosta de ler”</h3>
+<p class="mute" style="margin-top:12px">Esse princípio guiou as falas do bot: uma ideia por linha, número em destaque, nada de parágrafo. Toda mensagem segue o mesmo padrão: título curto, linhas com &gt; e o próximo passo no fim. A compra cabe em 5 passos e termina com uma pessoa.</p>
+<ol class="steps" id="steps"></ol></div>
+<figure class="zapw"><div class="zap">
+<div class="zap-top"><img src="img/dash-gato-96.jpg" alt="" width="34" height="34"><div><b>Dashcoins</b><span id="zapSt">online</span></div></div>
+<div class="zap-body" id="zapBody" tabindex="0" role="log" aria-label="Conversa de exemplo com o bot da Dashcoins: uma compra de 250 Tibia Coins no Pix" aria-live="off"></div>
+<button class="zap-play" id="zapPlay" type="button">Ver de novo</button></div>
+<figcaption>Uma compra no bot, do “oi” ao pedido feito, com as mensagens da versão final. Nome de personagem e valores de exemplo; algumas linhas de preço foram resumidas.</figcaption></figure>
+</div>
+
+<div class="sec"><h3 data-en="From the map to the final flow">Do mapa ao fluxo final</h3>
+<p class="mute" style="margin-top:12px;max-width:70ch" data-en="Before coding the bot, I mapped every conversation in FigJam: the messages, the purchase steps and notes on what to change. Below, the purchase part of that map, redrawn. From the first map to the final version, I removed the quantity confirmation, which only repeated what the person had typed, and added the choice of payment method.">Antes de programar o bot, mapeei cada conversa no FigJam: as mensagens, os passos da compra e as notas do que mudar. Abaixo, a parte da compra desse mapa, redesenhada. Do primeiro mapa para a versão final, tirei a confirmação da quantidade, que só repetia o que a pessoa tinha digitado, e incluí a escolha do pagamento.</p>
+<div class="fl" role="group" aria-label="Fluxo de compra do bot: primeiro mapa e versão final" data-en-aria="Bot purchase flow: first map and final version">
+<div class="fl-col"><span class="fl-k" data-en="First map">Primeiro mapa</span>
+<ol>
+<li><b data-en="Ask for the quantity">Perguntar a quantidade</b></li>
+<li class="cut"><b data-en="Confirm the quantity">Confirmar a quantidade</b><em data-en="removed">removido</em></li>
+<li><b data-en="Ask for the character">Perguntar o personagem</b></li>
+<li><b data-en="Confirm the character">Confirmar o personagem</b></li>
+<li><b data-en="Confirm the order and call an agent">Confirmar o pedido e chamar um atendente</b></li>
+</ol></div>
+<div class="fl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="fl-col fin"><span class="fl-k" data-en="Final version">Versão final</span>
+<ol>
+<li><b data-en="Ask for the quantity">Perguntar a quantidade</b></li>
+<li class="new"><b data-en="Choose how to pay">Escolher o pagamento</b><em data-en="new">novo</em></li>
+<li><b data-en="Ask for the character">Perguntar o personagem</b></li>
+<li><b data-en="Confirm the character">Confirmar o personagem</b></li>
+<li><b data-en="Review the order and call an agent">Conferir o pedido e chamar um atendente</b></li>
+</ol></div>
+<div class="fl-side">
+<div class="fl-card"><span class="fl-k" data-en="Error that teaches the rule">Erro que ensina a regra</span>
+<div class="fl-msg"><b data-en="Invalid amount">Valor inválido</b><span data-en="Use multiples of 25, starting at 250 TC. To cancel, send 0.">Use múltiplos de 25, a partir de 250 TC. Para cancelar, envie 0.</span></div></div>
+<div class="fl-card"><span class="fl-k" data-en="Ideas noted on the map">Ideias anotadas no mapa</span>
+<p><b data-en="Automation:">Automação:</b> <span data-en="the open question was whether orders up to 500 TC could run on their own, with an agent only above that.">a dúvida era se pedidos de até 500 TC poderiam seguir sozinhos, com atendente só acima disso.</span></p>
+<p><b data-en="Maintenance mode:">Modo de manutenção:</b> <span data-en="a switch so that, if something broke, the store wouldn’t open and anyone who wrote in would get a notice.">um interruptor para que, se algo desse errado, a loja não abrisse e quem escrevesse recebesse um aviso.</span></p>
+<p><b data-en="After each update:">Depois de cada atualização:</b> <span data-en="returning customers would get the store’s default message, explaining what changed.">quem voltasse a escrever receberia a mensagem padrão da loja, com o que mudou.</span></p></div>
+</div>
+</div>
+<p class="small mute" style="margin-top:14px" data-en="Redrawn from my original FigJam maps. The notes were working ideas, not shipped features; the bot message was edited for readability.">Redesenhado a partir dos meus mapas originais no FigJam. As notas eram ideias de trabalho, não recursos lançados; a mensagem do bot foi editada para facilitar a leitura.</p>
+</div>
+
+<div class="sec"><h3>Como o produto evoluiu</h3><div class="timeline" id="tl"></div></div>
+
+<div class="sec gallery">
+<figure class="shot wide"><div class="bar"><i></i><i></i><i></i><span>dashcoins.com.br · entrega ao vivo</span></div><picture><source media="(max-width:600px)" srcset="img/dash-live-m.jpg" width="390" height="705"><img src="img/dash-live.jpg" alt="Seção Sua entrega, gravada ao vivo, com o player da Twitch" loading="lazy" width="1425" height="470"></picture></figure>
+<figure class="wide"><img class="dk" src="img/dash-checkout.jpg" alt="Página do pedido no celular em três estados: aguardando pagamento, com o QR code do Pix; pago e entregando, com o botão para assistir a entrega ao vivo; e entregue, com todos os passos marcados" loading="lazy" width="1266" height="978" style="border:1px solid var(--line);border-radius:14px"><div class="snap mb" tabindex="0" role="group" aria-label="Página do pedido em três estados. Role para o lado para ver as outras telas."><figure><img src="img/dash-checkout-1.jpg" alt="Pedido aguardando pagamento, com o QR code do Pix" loading="lazy" width="390" height="931"><figcaption>1. Aguardando pagamento</figcaption></figure><figure><img src="img/dash-checkout-2.jpg" alt="Pedido pago e entregando, com o botão para assistir a entrega ao vivo" loading="lazy" width="390" height="616"><figcaption>2. Pago e entregando</figcaption></figure><figure><img src="img/dash-checkout-3.jpg" alt="Pedido entregue, com todos os passos marcados" loading="lazy" width="390" height="616"><figcaption>3. Entregue</figcaption></figure></div><figcaption>A página do pedido nos três estados. O passo atual mostra o que a pessoa precisa fazer, e a página se atualiza sozinha. Telas do código real do site, com dados de exemplo; o QR code não é um Pix.</figcaption></figure>
+</div>
+
+<div class="sec two" style="margin-top:56px">
+<div><h3>Sistema visual</h3>
+<p class="mute" style="margin-top:12px">Em 2025, o bot e os gráficos de hunt que ele enviava usavam fundo azul quase preto, texto creme e destaques em cobre e vinho. Em 2026, o site passou para fundo claro com azul forte, para parecer uma loja confiável à primeira vista. O gato vem do NEKO e aparece de duas formas: na silhueta azul do logo e no avatar, um gato de chapéu de mago que atende no chat do site e aparece no QR code do Pix e nos pacotes.</p>
+<div class="swatches" id="sw"></div></div>
+<figure class="visual"><img src="img/dash-gato.jpg" alt="Avatar da Dashcoins: gato de chapéu de mago com uma moeda de Tibia Coins na coleira" width="400" height="400" loading="lazy"><svg class="logo-gato" role="img" aria-label="Logo da Dashcoins: silhueta de gato" xmlns="http://www.w3.org/2000/svg" viewBox="5.6 7.0 89.4 88.1" fill="currentColor"><path d="M 87.8 79.1 C 83.8 84.6 78.7 87.0 74.3 89.0 C 62.9 94.1 52.7 94.0 49.9 93.9 C 45.5 93.7 37.6 93.4 29.0 89.0 C 25.3 87.1 10.1 79.3 8.2 65.6 C 6.6 54.9 14.4 47.8 18.0 36.2 C 18.3 35.0 18.8 30.7 22.4 27.9 C 22.4 27.9 23.1 27.4 23.6 26.7 C 23.6 26.7 23.6 26.7 23.6 26.7 C 23.7 26.5 26.4 23.1 31.4 21.4 C 33.6 20.8 38.5 19.6 51.0 19.0 C 56.1 19.1 63.8 19.9 71.9 23.9 C 73.0 24.5 74.4 25.2 76.0 26.2 C 76.0 26.2 77.0 26.8 78.0 27.6 C 84.8 32.6 87.8 37.4 87.8 37.4 C 90.0 40.9 91.0 44.1 91.5 46.0 C 91.7 46.6 92.4 49.2 92.9 53.4 C 93.4 58.8 94.0 64.9 91.6 71.8 C 91.1 73.3 90.1 76.1 87.8 79.1 Z"/><path d="M 35.2 25.1 C 36.0 34.7 22.5 43.4 18.0 41.1 C 15.6 39.8 17.4 36.2 15.0 26.4 C 12.7 17.2 9.1 12.4 11.0 10.7 C 12.2 9.5 15.2 10.2 19.5 11.2 C 20.7 11.4 21.9 11.8 22.6 12.0 C 26.3 13.3 34.5 18.1 35.2 25.1 Z"/><path d="M 87.8 42.3 C 86.1 42.6 85.3 36.6 78.9 31.9 C 74.2 28.3 70.4 28.0 70.1 25.3 C 70.0 24.5 70.3 24.2 74.6 18.1 C 76.7 15.1 76.4 15.5 79.7 11.8 C 82.0 9.2 83.2 8.0 83.6 8.0 C 88.3 8.2 91.5 41.5 87.8 42.3 Z"/></svg><figcaption>O avatar e o logo, como estavam no site no encerramento. O avatar foi gerado com IA em 2025, a partir do meu logo.</figcaption></figure>
+</div>
+
+<div class="sec"><h3>Resultado</h3>
+<div class="big one" style="margin-top:16px">
+<div><b class="acc">183</b><span>transações concluídas (contador público do site, lido em 19/12/2026)</span></div>
+</div></div>
+
+<div class="sec"><h3>Redesenho do card de compra (proposta)</h3>
+<p class="mute" style="margin-top:12px;max-width:70ch">No card do site, o botão continua azul mesmo esgotado, e quem chega quando o estoque acabou vai embora sem deixar contato. Na proposta, o estoque aparece no topo, o preço por coin fica visível, o botão diz o valor e o meio de pagamento, e o estado esgotado registra o interesse com “Me avise quando chegar”. Não chegou a ir ao ar.</p>
+<div class="snap mb wide-snap" tabindex="0" role="group" aria-label="Card de compra: antes e as duas propostas. Role para o lado para ver as outras." style="margin-top:16px"><figure><img src="img/dash-redesenho-1.jpg" alt="Antes: o card de compra do site, com o botão azul Esgotado" loading="lazy" width="504" height="680"><figcaption>Antes</figcaption></figure><figure><img src="img/dash-redesenho-2.jpg" alt="Proposta com estoque: preço por coin, personagem conferido e botão Pagar R$ 198,00 com Pix" loading="lazy" width="504" height="680"><figcaption>Proposta com estoque</figcaption></figure><figure><img src="img/dash-redesenho-3.jpg" alt="Proposta esgotada: botão desativado e bloco Me avise quando chegar" loading="lazy" width="504" height="680"><figcaption>Proposta esgotada</figcaption></figure></div><figure class="shot dk" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>Figma · redesenho</span></div><img src="img/dash-redesenho.jpg" alt="Três cards lado a lado: o card de compra atual, a proposta com estoque, com o botão Pagar R$ 198,00 com Pix, e a proposta esgotada, com o botão desativado e o bloco Me avise quando chegar" loading="lazy" width="1568" height="680"></figure>
+<figcaption>O “antes” foi recriado a partir do site como estava em 19/12/2026. Valores de exemplo, sem dados de clientes.</figcaption>
+<h3 style="margin-top:36px;font-size:18px">Como eu mediria o redesenho</h3><ul class="next" style="margin-top:10px">
+<li>Quantas pessoas entram na lista “Me avise quando chegar” enquanto não há estoque.</li>
+<li>Quantas dessas compram nas primeiras 24 horas depois da reposição.</li>
+<li>Quantos pedidos param no campo do personagem, antes e depois da confirmação na hora.</li></ul>
+</div>
+</div></article>
+
+<hr>
+
+<article class="band" id="smurfbank"><div class="wrap">
+<div class="case-head">
+<div><span class="tag">2020 a 2022</span><h2>SMURFBANK</h2></div>
+<div>
+<p>Loja de contas de League of Legends prontas para a ranqueada, com entrega automática, 24 horas por dia.</p>
+<div class="meta"><div><b>Meu papel</b>Sozinho: marca, site, catálogo, preços, operação e atendimento</div><div><b>Plataforma</b>Wix, com loja e pagamento, em smurfbank.com</div><div><b>Canais</b>Site, Instagram e Twitter</div></div>
+</div>
+</div>
+<div class="trio">
+<div><b>Problema</b><p>Chegar ao nível 30 numa conta nova leva mais de 120 horas de jogo. Só então dá para jogar ranqueada.</p></div>
+<div><b>Decisão-chave</b><p>Vender o atalho sem atendimento: conta nível 30, sem ranking, com pagamento confirmado e dados enviados na hora. O catálogo tinha nomes próprios: Smurf, Smurfette, PapaSmurf, PapaSmurf+, Ahri smurf e Duo Smurf, mais uma área VIP.</p></div>
+<div><b>Resultado</b><p>A loja vendeu pelo site de junho de 2020 a abril de 2022, sem atendimento humano na compra. Os números estão em Resultados, abaixo.</p></div>
+</div>
+<figure class="shot" style="margin-top:32px"><div class="bar"><i></i><i></i><i></i><span>smurfbank.com</span></div><picture><source media="(max-width:600px)" srcset="img/smurf-home-m.jpg" width="610" height="490"><img src="img/smurf-home.jpg" alt="Página inicial do SMURFBANK: menu, o título Cansado da mesmice nas filas ranqueadas, blocos de benefícios Smurf nível 30, Recompensas e Unranked, e o vídeo demonstrativo" loading="lazy" width="1440" height="972"></picture></figure>
+<figcaption>Home do smurfbank.com, na versão arquivada no Wayback Machine em 12/01/2022. Só alinhei os blocos e corrigi alguns erros de português do texto. O site está fora do ar.</figcaption>
+
+<div class="sec gallery">
+<figure class="shot wide"><div class="bar"><i></i><i></i><i></i><span>smurfbank.com · como funciona</span></div><picture><source media="(max-width:600px)" srcset="img/smurf-como-funciona-m.jpg" width="540" height="380"><img src="img/smurf-como-funciona.jpg" alt="Seção É rápido, fácil e totalmente automático, com os cinco passos da compra em ícones" loading="lazy" width="1440" height="656"></picture></figure>
+<figure class="shot wide"><div class="bar"><i></i><i></i><i></i><span>smurfbank.com · unidades disponíveis</span></div><picture><source media="(max-width:600px)" srcset="img/smurf-catalogo-m.jpg" width="590" height="375"><img src="img/smurf-catalogo.jpg" alt="Seção Unidades disponíveis: card da Classic Smurf por R$ 40,00 com os benefícios ao lado e a fila de modelos de smurf abaixo" loading="lazy" width="1440" height="964"></picture></figure>
+<figcaption class="wide" style="margin-top:0">A compra em passos e a vitrine, na versão arquivada em 12/01/2022, sem dados de clientes; no celular, recortes de detalhe. Em janeiro de 2022, a conta básica (Classic Smurf) já custava R$ 40.</figcaption>
+</div>
+
+<div class="sec"><h3>Resultados</h3>
+<div class="big" style="margin-top:16px">
+<div><b class="acc">100</b><span>vendas pagas pelo site, R$ 6.371 de junho de 2020 a abril de 2022, ticket médio de R$ 63,71</span></div>
+<div><b>~1%</b><span>dos visitantes únicos compraram (100 de 10.528); 12.334 visitas no total, perto de 18 por dia</span></div>
+<div class="est"><b data-en="R$ 20k+">R$ 20 mil+</b><span>estimativa minha somando site, Instagram e Twitter; as vendas fora do site não ficaram registradas</span></div>
+</div>
+<p class="small mute" style="margin-top:28px">Vendas pagas pelo site, por mês. O pico foi em fevereiro de 2021, com 16 vendas, logo depois que baixei a conta básica de R$ 65 para R$ 50.</p>
+<div class="chart" id="chart" role="img" aria-label="Vendas pagas pelo site do SMURFBANK por mês, de junho de 2020 a abril de 2022, com pico de 16 em fevereiro de 2021"></div>
+<div class="axis"><span>jun 2020</span><span>abr 2022</span></div>
+<p class="mute" style="margin-top:24px"><b style="color:var(--ink)">O que eu faria hoje:</b> o estoque esgotava com frequência, e a página esgotada não guardava a procura. Eu colocaria um “me avise quando chegar” e o prazo de reposição à vista.</p>
+</div>
+</div></article>
+
+<hr>
+
+<article class="band" id="neko"><div class="wrap">
+<div class="case-head">
+<div><span class="tag">2020 a 2022</span><h2>Projeto NEKO</h2></div>
+<div>
+<p>Bot de WhatsApp que cria figurinhas, com comunidade no Discord e uma assinatura que levava vídeos do Twitter para o WhatsApp. Começou como Cat Sticker (neko é gato em japonês), em 2020.</p>
+<div class="meta"><div><b>Meu papel</b>Sozinho: marca, site, produto, bot e painel</div><div><b>Canais</b>WhatsApp, Discord e Twitter; painel em nekojoin.com</div><div><b>Modelo</b>Grátis, com assinatura individual ou para grupos</div></div>
+</div>
+</div>
+<div class="trio">
+<div><b>Problema</b><p>Quem assinava no painel nekojoin.com precisava ligar a conta do site ao seu número de WhatsApp, sem código de verificação.</p></div>
+<div><b>Decisão-chave</b><p>Vínculo por mensagem pronta: o botão “Clique aqui para ativar” abria o WhatsApp com <code>#Email</code> e o e-mail da pessoa já escritos para o bot. Ela só tocava em enviar.</p></div>
+<div><b>Resultado</b><p>9.186 visitas e 6.583 visitantes únicos no site do projeto; 485 visualizações na página de cadastro e 267 na de assinatura.</p></div>
+</div>
+
+<figure style="margin-top:32px"><img class="dk" src="img/neko-fluxo-celular.jpg" alt="Três telas do NEKO no celular: Registro NEKO com e-mail, confirmação e senha; Vincule seu contato, com o botão Clique aqui para ativar; e Assine NEKO, com os planos de 30, 90 e 120 dias" loading="lazy" width="1600" height="1090" style="border:1px solid var(--line);border-radius:14px">
+<div class="snap mb neko-snap" tabindex="0" role="group" aria-label="Três telas do NEKO. Role para o lado para ver as outras."><figure><img src="img/neko-tela-1.jpg" alt="Registro NEKO: e-mail, confirmação do e-mail e senha" loading="lazy" width="491" height="1013"><figcaption>1. Registro</figcaption></figure><figure><img src="img/neko-tela-2.jpg" alt="Vincule seu contato: mensagem #Email com e-mail de exemplo e o botão Clique aqui para ativar" loading="lazy" width="491" height="1013"><figcaption>2. Vincular o WhatsApp</figcaption></figure><figure><img src="img/neko-tela-3.jpg" alt="Assine NEKO: planos de 30, 90 e 120 dias" loading="lazy" width="491" height="1013"><figcaption>3. Assinatura</figcaption></figure></div>
+<figcaption>Do cadastro à assinatura. Telas geradas com o código do painel arquivado no Wayback Machine (setembro de 2021), rodando com um e-mail de exemplo. O arquivo do logo não foi arquivado, então ele foi substituído pelo gato da marca. Os botões dos planos mostram os rótulos do código; o preço vinha do servidor e não ficou guardado.</figcaption></figure>
+
+<div class="two">
+<div><h3>O que eu construí</h3><ul class="next" style="margin-top:12px">
+<li>Um bot de WhatsApp que cria figurinhas e manda figurinhas de animais por comandos como #CAT, #DOG e #PANDA.</li>
+<li>Uma sincronização paga: a pessoa assinava, conectava o Twitter e o NEKO mandava para o WhatsApp os vídeos que ela marcava com @NEKOsync (<a href="https://twitter.com/NEKOsync/status/1447278937474838530">anúncio de outubro de 2021</a>).</li>
+<li>Um painel em nekojoin.com com cadastro, vínculo do WhatsApp e do Discord, e assinatura.</li>
+<li>Assinaturas individuais e para grupos, com planos de 30, 90 e 120 dias.</li>
+<li>Cinco menus de comandos, um manual e uma wiki.</li></ul>
+<figure class="shot" style="margin-top:24px"><div class="bar"><i></i><i></i><i></i><span>neko</span></div><img src="img/neko-home.jpg" alt="Página do NEKO com o gato da marca e os botões WhatsApp, Twitter e Discord" loading="lazy" width="1425" height="686"></figure></div>
+<div><h3>Visualizações por página</h3>
+<div class="rows" id="rows"></div>
+<p class="mute" style="margin-top:22px"><b style="color:var(--ink)">O que eu faria hoje:</b> mediria quantos passavam do cadastro para a assinatura e conversaria com os assinantes da sincronização para entender o que fazia valer pagar.</p>
+<p class="small mute">O gato do NEKO continuou: o logo da Dashcoins usa o mesmo desenho.</p></div>
+</div>
+</div></article>
+<hr>
+
+<section class="band" id="sobre"><div class="wrap about">
+<h2>Sobre mim</h2>
+<div><p style="font-size:19px">Comecei em 2020, sozinho, sem chefe, sem briefing e sem as ferramentas de IA de hoje. Desenhei e programei lojas, bots e comunidades que pessoas reais usaram e pagaram para usar.</p>
+<p class="mute">No caminho, aprendi o que um designer de produto precisa saber: entender quem compra, tirar atrito do caminho e medir o que funciona. Hoje quero levar isso para um time de produto.</p></div>
+</div></section>
+
+<section class="band" id="contato" style="background:var(--soft)"><div class="wrap">
+<h2>Vamos conversar</h2>
+<p class="mute" style="margin-top:14px">Procuro uma vaga de product designer pleno (UI/UX).</p>
+<div class="contact">
+<a href="https://www.linkedin.com/in/lucvsmelo/">LinkedIn</a>
+<a href="mailto:lucvsmelo@gmail.com">lucvsmelo@gmail.com</a>
+</div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">© 2026 Lucas Melo. As telas vêm dos sites e do código originais; as do SMURFBANK e do NEKO, das versões arquivadas no Wayback Machine, como dizem as legendas. Marcas de jogos pertencem aos seus donos.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D={
+pt:{
+dec:[
+['Validação que não trava','O nome do personagem é conferido nos dados públicos de personagens do Tibia, com nível, mundo e vocação para confirmar. Se não achar, a pessoa pode seguir, porque a consulta às vezes falha.'],
+['Atrito onde está o risco','Na venda, a chave Pix é validada, há limite de tentativas e a chave precisa estar no CPF do próprio titular. A venda fica um pouco mais lenta, de propósito, para evitar fraude.'],
+['Prova em vez de promessa','A entrega é transmitida ao vivo na Twitch, 24 horas por dia, e o nome do cliente nunca aparece.'],
+['Uma pessoa no fim','O bot monta o pedido inteiro, mas o último passo chama um atendente. Num mercado com tanto golpe, falar com alguém passa confiança.']],
+st:[['início','Menu','Comprar, vender, trade seguro ou menu geral'],['1 de 5','Quantidade','O preço de 250 TC no Pix; a partir de 500 o preço cai'],['2 de 5','Pagamento','Pix, Binance (USDT/EURC) ou cartão no site'],['3 de 5','Personagem','O nome igual ao do jogo'],['4 de 5','É esse personagem?','Level, vocação e mundo; se não for, a pessoa digita o nome certo'],['5 de 5','Confere o pedido','Tudo numa mensagem: confirmar ou cancelar'],['fim','Atendente e Pix','Uma pessoa passa o Pix e recebe o comprovante'],['fim','Entrega ao vivo','Na Twitch, sem o nome do cliente']],
+tl:[['2024','Começo no WhatsApp','Pedidos atendidos à mão, uma conversa por cliente.'],['2025','Bot de WhatsApp','Menu numerado, compra e venda em passos, atendente no fim.'],['2026','Checkout no site','Calculadora, três etapas à vista e o QR do Pix gerado na própria página, com o gato no centro.']],
+sw:['fundo','azul','creme','cobre','vinho','site 2026','branco'],
+sales:'vendas',
+pg:['Cat Sticker','NekoBot','Wiki','NEKO','Tutorial','Cadastro','Assinatura'],
+loc:'pt-BR'},
+en:{
+dec:[
+['Validation that never blocks','The character name is checked against Tibia’s public character data, which returns level, world and vocation to confirm. If it isn’t found, the person can still continue, because the lookup sometimes fails.'],
+['Friction where the risk is','When selling, the Pix key is validated, attempts are limited, and the key must be registered to the account holder’s own CPF (Brazilian tax ID). Selling is a bit slower on purpose, to prevent fraud.'],
+['Proof instead of promises','Delivery is streamed live on Twitch, 24 hours a day, and the customer’s name never shows.'],
+['A person at the end','The bot builds the whole order, but the last step calls a human agent. In a market full of scams, talking to someone builds trust.']],
+st:[['start','Menu','Buy, sell, safe item trade or main menu'],['1 of 5','Quantity','Price for 250 TC via Pix; cheaper from 500 TC'],['2 of 5','Payment','Pix, Binance (USDT/EURC) or card on the site'],['3 of 5','Character','Exact in-game name'],['4 of 5','Is this your character?','Level, vocation and world; if not, they type the correct name'],['5 of 5','Review the order','Everything in one message: confirm or cancel'],['end','Agent and Pix','A person sends the Pix details and gets the receipt'],['end','Live delivery','On Twitch, without the customer’s name']],
+tl:[['2024','Starting on WhatsApp','Orders handled by hand, one conversation per customer.'],['2025','WhatsApp bot','Numbered menu, buying and selling in steps, a human agent at the end.'],['2026','Website checkout','Calculator, three visible stages and the Pix QR code generated on the page itself, with the cat in the center.']],
+sw:['background','blue','cream','copper','wine','2026 site','white'],
+sales:'orders',
+pg:['Cat Sticker','NekoBot','Wiki','NEKO','Tutorial','Sign-up','Subscription'],
+loc:'en-US'}};
+const swc=['#000311','#001D42','#FCE5AD','#CD8F51','#77312D','#1D4ED8','#FFFFFF'];
+const m=[2,10,7,9,12,7,3,9,16,8,3,2,2,1,2,2,1,0,1,1,1,0,1];
+const pv=[4325,2645,2610,2307,712,485,267];
+window.renderLists=function(L){
+const d=D[L]||D.pt;
+document.getElementById('dec').innerHTML=d.dec.map(x=>`<div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('');
+document.getElementById('steps').innerHTML=d.st.map((x,i)=>`<li class="${i==d.st.length-1?'end':''}"><span>${esc(x[0])}</span><div><b>${esc(x[1])}</b><em>${esc(x[2])}</em></div></li>`).join('');
+document.getElementById('tl').innerHTML=d.tl.map((x,i)=>`<div class="${i==d.tl.length-1?'now':''}"><b>${esc(x[0])}</b><h4>${esc(x[1])}</h4><p>${esc(x[2])}</p></div>`).join('');
+document.getElementById('sw').innerHTML=swc.map((c,i)=>`<figure><div style="background:${esc(c)}"></div><span>${esc(d.sw[i])}</span></figure>`).join('');
+const max=Math.max(...m);
+document.getElementById('chart').innerHTML=m.map(v=>`<div class="${v==max?'hi':''}" data-v="${v} ${esc(d.sales)}" style="height:${Math.max(v/max*100,1.5)}%" title="${v}"></div>`).join('');
+document.getElementById('rows').innerHTML=pv.map((v,i)=>`<div class="row ${i==0?'hi':''}"><span>${esc(d.pg[i])}</span><i style="width:${v/pv[0]*100}%"></i><span>${v.toLocaleString(d.loc)}</span></div>`).join('');
+};
+renderLists('pt');
+document.querySelectorAll('.snap').forEach(sn=>{const n=sn.children.length,d=document.createElement('p');d.className='snap-n mb';d.setAttribute('aria-hidden','true');const pinta=i=>{d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')+`<span>${i+1}/${n}</span>`};pinta(0);sn.after(d);sn.addEventListener('scroll',()=>{const w=sn.children[0].getBoundingClientRect().width+12;pinta(Math.min(n-1,Math.round(sn.scrollLeft/w)))},{passive:true})});
+}
+</script>
+
+<script>
+{
+const U='Jogador',M="```";
+const C=[[1,'oi'],
+[0,"😺 OI, "+U+"!\n\n> Tibia Coins no PIX\n> Entrega ao vivo em até 5 minutos\n\n*1* "+M+"→ Comprar Tibia Coins"+M+"\n*2* "+M+"→ Vender Tibia Coins"+M+"\n*3* "+M+"→ Trade seguro de itens"+M+"\n*4* "+M+"→ Menu geral"+M],
+[1,'1'],
+[0,"🪙 COMPRAR TIBIA COINS\n\n> 250 TC por *R$ 57,50* no PIX\n> A partir de 500 TC o preço cai\n\nQuantas coins você quer, "+U+"?"],
+[1,'250'],
+[0,"💳 COMO PREFERE PAGAR?\n\n> *250 TC*\n> PIX: *R$ 57,50*\n\n*1* "+M+"→ PIX"+M+"\n*2* "+M+"→ Binance (USDT/EURC)"+M+"\n*3* "+M+"→ Cartão (no site)"+M],
+[1,'1'],
+[0,"👤 QUAL O NOME DO SEU PERSONAGEM?\n\n> Ele recebe as *250 TC*\n> PIX · R$ 57,50\n\nEscreve aqui embaixo, igual ao do jogo."],
+[1,'Nome Exemplo'],
+[0,"👤 É ESSE PERSONAGEM?\n\n> *Nome Exemplo*\n> Level 312\n> Knight · Antica\n\n*1* "+M+"→ Sim, é esse"+M+"\n"+M+"└ Não é? Digita o nome certo"+M],
+[1,'1'],
+[0,"🧾 CONFERE O PEDIDO\n\n> *250 TC*\n> Para *Nome Exemplo*\n> PIX · *R$ 57,50*\n\nConfirmando, um atendente te passa o PIX na hora.\n\n*1* "+M+"→ Confirmar"+M+"\n*2* "+M+"→ Cancelar"+M],
+[1,'1'],
+[0,"✅ PEDIDO FEITO, "+U+"!\n\n> *250 TC*\n> Para *Nome Exemplo*\n> PIX · *R$ 57,50*\n\nUm atendente já vem te passar o PIX.\nPagou? Manda o print do comprovante aqui.\n\n> A entrega passa ao vivo na Twitch\n> Seu nome não aparece"]];
+const body=document.getElementById('zapBody'),st=document.getElementById('zapSt'),btn=document.getElementById('zapPlay');
+const inline=(el,t)=>{t.split(/(```[^`]*```|\*[^*\n]+\*)/).forEach(x=>{if(!x)return;let n;if(x.startsWith(M)){n=document.createElement('code');n.textContent=x.slice(3,-3)}else if(/^\*.+\*$/.test(x)){n=document.createElement('b');n.textContent=x.slice(1,-1)}else n=document.createTextNode(x);el.append(n)})};
+const bolha=(me,t)=>{const b=document.createElement('div');b.className='zb'+(me?' me':'');t.split('\n').forEach(l=>{const d=document.createElement('div');if(!l)d.className='sp';else if(l.startsWith('> ')){d.className='q';inline(d,l.slice(2))}else inline(d,l);b.append(d)});return b};
+const desce=()=>{body.scrollTop=body.scrollHeight};
+let vez=0;const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function tocar(){const eu=++vez;body.replaceChildren();st.textContent='online';
+if(calmo){C.forEach(([me,t])=>body.append(bolha(me,t)));body.scrollTop=0;return}
+for(const [me,t] of C){
+if(me){await dorme(900);if(eu!==vez)return;body.append(bolha(1,t));desce();}
+else{await dorme(350);if(eu!==vez)return;const tp=document.createElement('div');tp.className='zb tp';tp.setAttribute('aria-hidden','true');tp.innerHTML='<i></i><i></i><i></i>';body.append(tp);st.textContent=(document.documentElement.lang==='en'?'typing…':'digitando…');desce();
+await dorme(Math.min(600+t.length*6,1700));if(eu!==vez)return;tp.remove();st.textContent='online';body.append(bolha(0,t));desce();await dorme(Math.min(500+t.length*12,2600));if(eu!==vez)return;}}}
+btn.addEventListener('click',tocar);
+let comecou=false;
+if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!comecou){comecou=true;o.disconnect();tocar()}},{threshold:.4}).observe(body)}else tocar();
+}
+</script>
+<script>
+{
+const I={"t": {"Cases": "Work", "Sobre": "About", "Contato": "Contact", "Desenho produtos que vendem.": "I design products that sell.", "Product designer de ponta a ponta. Três produtos meus, com clientes reais e receita.": "End-to-end product designer. Three products of my own, with real customers and revenue.", "transações concluídas (contador público da Dashcoins)": "completed transactions (Dashcoins public counter)", "vendas pagas no site do SMURFBANK, R$ 6.371 no total": "paid orders on the SMURFBANK site, R$ 6,371 in total", "Marketplace de Tibia Coins: do bot de WhatsApp ao checkout no site, com entrega ao vivo.": "Tibia Coins marketplace: from a WhatsApp bot to a website checkout, with live delivery.", "Loja de contas de LoL com entrega automática: 100 vendas pagas pelo site.": "League of Legends account store with automatic delivery: 100 paid orders through the site.", "Projeto NEKO": "NEKO Project", "Bot de figurinhas no WhatsApp, com comunidade no Discord e assinatura paga.": "WhatsApp sticker bot, with a Discord community and a paid subscription.", "Case principal": "Main case study", "Marketplace de Tibia Coins: do bot de WhatsApp ao checkout no site, com a promessa de entrega ao vivo em até 5 minutos. Encerrado em dezembro de 2026.": "Tibia Coins marketplace: from a WhatsApp bot to a website checkout, promising live delivery within 5 minutes. Shut down in December 2026.", "Meu papelSozinho: marca, interface, bot, pagamento e operação": "<b>My role</b>Solo: brand, interface, bot, payments and operations", "Período2024 a dezembro de 2026": "<b>Timeline</b>2024 to December 2026", "CanaisSite, WhatsApp, Instagram e Twitter": "<b>Channels</b>Website, WhatsApp, Instagram and Twitter", "Retrospectiva feita a partir dos meus mapas no FigJam, do código, das mensagens do bot e das versões do site. Sem pesquisa formal nem teste de usabilidade: o aprendizado veio do atendimento e do uso real.": "A retrospective built from my FigJam maps, the code, the bot’s messages and the versions of the site. No formal research or usability testing: what I learned came from customer support and real use.", "O problema": "The problem", "Quatro decisões": "Four decisions", "“Tibiano não gosta de ler”": "“Tibia players don’t like to read”", "Esse princípio guiou as falas do bot: uma ideia por linha, número em destaque, nada de parágrafo. Toda mensagem segue o mesmo padrão: título curto, linhas com > e o próximo passo no fim. A compra cabe em 5 passos e termina com uma pessoa.": "That principle shaped everything the bot says: one idea per line, numbers stand out, no paragraphs. Every message follows the same pattern: a short title, lines starting with &gt; and the next step at the end. A purchase takes 5 steps and ends with a person.", "Ver de novo": "Play again", "Uma compra no bot, do “oi” ao pedido feito, com as mensagens da versão final. Nome de personagem e valores de exemplo; algumas linhas de preço foram resumidas.": "A purchase in the bot, from “hi” to order placed, using the messages from the final version. The bot spoke Portuguese, so the messages are shown as customers saw them. Example character name and values; some price lines are shortened.", "Os mapas que eu fiz antes de programar": "The maps I made before writing code", "Antes de programar o bot, mapeei cada conversa no FigJam: as mensagens desenhadas como chat, os passos da compra e as notas do que mudar. Primeiro desenhei a compra em 5 passos e depois testei uma versão com 4, sem confirmar a quantidade de novo. Também separei o que podia ser automático, até 500 TC, do que passava por um atendente.": "Before coding the bot, I mapped every conversation in FigJam: messages drawn as a chat, the purchase steps and notes on what to change. I first drew the purchase in 5 steps, then tried a 4-step version that skips confirming the quantity again. I also split what could be automatic, up to 500 TC, from what went to a human agent.", "Trechos do meu FigJam original, sem alterações. Nenhum mostra dado de cliente.": "Excerpts from my original FigJam, unedited and in Portuguese. None of them shows customer data.", "Como o produto evoluiu": "How the product evolved", "dashcoins.com.br · entrega ao vivo": "dashcoins.com.br · live delivery", "1. Aguardando pagamento": "1. Awaiting payment", "2. Pago e entregando": "2. Paid and delivering", "3. Entregue": "3. Delivered", "A página do pedido nos três estados. O passo atual mostra o que a pessoa precisa fazer, e a página se atualiza sozinha. Telas do código real do site com dados de exemplo; o QR code não é um Pix.": "The order page in its three states. The current step shows what the person needs to do, and the page updates on its own. Screens rendered from the site’s real code with sample data; the QR code is not a real Pix.", "Sistema visual": "Visual system", "Resultado": "Result", "transações concluídas (contador público do site, lido em 19/12/2026)": "completed transactions (the site’s public counter, read on Dec 19, 2026)", "Redesenho do card de compra (proposta)": "Purchase card redesign (proposal)", "Antes": "Before", "Proposta com estoque": "Proposal, in stock", "Proposta esgotada": "Proposal, sold out", "Figma · redesenho": "Figma · redesign", "Como eu mediria o redesenho": "How I would measure the redesign", "Quantas pessoas entram na lista “Me avise quando chegar” enquanto não há estoque.": "How many people join the “Notify me when it’s back” list while there’s no stock.", "Quantas dessas compram nas primeiras 24 horas depois da reposição.": "How many of them buy within 24 hours of the restock.", "Quantos pedidos param no campo do personagem, antes e depois da confirmação na hora.": "How many orders stall at the character field, before and after the instant confirmation.", "2020 a 2022": "2020 to 2022", "Loja de contas de League of Legends prontas para a ranqueada, com entrega automática, 24 horas por dia.": "A store selling League of Legends accounts ready for ranked play, with automatic delivery, 24 hours a day.", "Meu papelSozinho: marca, site, catálogo, preços, operação e atendimento": "<b>My role</b>Solo: brand, site, catalog, pricing, operations and support", "PlataformaWix, com loja e pagamento, em smurfbank.com": "<b>Platform</b>Wix, with store and payments, at smurfbank.com", "CanaisSite, Instagram e Twitter": "<b>Channels</b>Website, Instagram and Twitter", "Problema": "Problem", "Chegar ao nível 30 numa conta nova leva mais de 120 horas de jogo. Só então dá para jogar ranqueada.": "Reaching level 30 on a new account takes more than 120 hours of play. Only then can you play ranked.", "Decisão-chave": "Key decision", "Vender o atalho sem atendimento: conta nível 30, sem ranking, com pagamento confirmado e dados enviados na hora. O catálogo tinha nomes próprios: Smurf, Smurfette, PapaSmurf, PapaSmurf+, Ahri smurf e Duo Smurf, mais uma área VIP.": "Sell the shortcut with no human in the loop: a level 30 unranked account whose login details arrived the moment payment cleared. The catalog had named product lines: Smurf, Smurfette, PapaSmurf, PapaSmurf+, Ahri smurf and Duo Smurf, plus a VIP area.", "A loja vendeu pelo site de junho de 2020 a abril de 2022, sem atendimento humano na compra. Os números estão em Resultados, abaixo.": "The store sold through the site from June 2020 to April 2022, with no human involved in the purchase. The numbers are in Results, below.", "Home do smurfbank.com arquivada no Wayback Machine em 12/01/2022. O site está fora do ar.": "The smurfbank.com home page as archived by the Wayback Machine on Jan 12, 2022. The site is offline.", "smurfbank.com · como funciona": "smurfbank.com · how it works", "smurfbank.com · unidades disponíveis": "smurfbank.com · available units", "A compra em passos e a vitrine. Prints da home arquivada no Wayback Machine em 12/01/2022, sem dados de clientes; no celular, recortes de detalhe.": "The step-by-step purchase and the storefront. Screenshots of the home page archived by the Wayback Machine on Jan 12, 2022, with no customer data; on mobile, detail crops.", "Resultados": "Results", "vendas pagas pelo site, R$ 6.371 de junho de 2020 a abril de 2022, ticket médio de R$ 63,71": "paid orders through the site, R$ 6,371 from June 2020 to April 2022, average order of R$ 63.71", "estimativa minha somando site, Instagram e Twitter; as vendas fora do site não ficaram registradas": "my own estimate adding the site, Instagram and Twitter; sales outside the site weren’t recorded", "Vendas pagas pelo site, por mês. O pico foi em fevereiro de 2021, com 16 vendas, logo depois que baixei a conta básica de R$ 65 para R$ 50.": "Paid orders through the site, by month. The peak was February 2021, with 16 orders, right after I cut the basic account from R$ 65 to R$ 50.", "jun 2020": "Jun 2020", "abr 2022": "Apr 2022", "Bot de WhatsApp que cria figurinhas, com comunidade no Discord e uma assinatura que levava vídeos do Twitter para o WhatsApp. Começou como Cat Sticker (neko é gato em japonês), em 2020.": "A WhatsApp bot that makes stickers, with a Discord community and a subscription that sent Twitter videos to WhatsApp. It started as Cat Sticker (neko means cat in Japanese) in 2020.", "Meu papelSozinho: marca, site, produto, bot e painel": "<b>My role</b>Solo: brand, site, product, bot and dashboard", "CanaisWhatsApp, Discord e Twitter; painel em nekojoin.com": "<b>Channels</b>WhatsApp, Discord and Twitter; dashboard at nekojoin.com", "ModeloGrátis, com assinatura individual ou para grupos": "<b>Model</b>Free, with paid individual or group plans", "Quem assinava no painel nekojoin.com precisava ligar a conta do site ao seu número de WhatsApp, sem código de verificação.": "Subscribers on the nekojoin.com dashboard had to link their site account to their WhatsApp number, without a verification code.", "9.186 visitas e 6.583 visitantes únicos no site do projeto; 485 visualizações na página de cadastro e 267 na de assinatura.": "9,186 visits and 6,583 unique visitors on the project site; 485 views on the sign-up page and 267 on the subscription page.", "1. Registro": "1. Sign-up", "2. Vincular o WhatsApp": "2. Link WhatsApp", "3. Assinatura": "3. Subscription", "Do cadastro à assinatura. Telas recriadas a partir do código do painel arquivado no Wayback Machine (setembro de 2021), com a API simulada e um e-mail de exemplo. O arquivo do logo não foi arquivado, então ele foi substituído pelo gato da marca. Os botões dos planos mostram os rótulos do código; o preço vinha do servidor e não ficou guardado.": "From sign-up to subscription. Screens rebuilt from the dashboard code archived by the Wayback Machine (September 2021), with a mocked API and a sample email. The logo file wasn’t archived, so it was replaced with the brand’s cat. The plan buttons show the labels from the code; the price came from the server and wasn’t saved.", "O que eu construí": "What I built", "Um bot de WhatsApp que cria figurinhas e manda figurinhas de animais por comandos como #CAT, #DOG e #PANDA.": "A WhatsApp bot that makes stickers and sends animal stickers with commands like #CAT, #DOG and #PANDA.", "Uma sincronização paga: a pessoa assinava, conectava o Twitter e o NEKO mandava para o WhatsApp os vídeos que ela marcava com @NEKOsync (anúncio de outubro de 2021).": "A paid sync: people subscribed, connected Twitter, and NEKO sent to WhatsApp the videos they tagged with @NEKOsync (<a href=\"https://twitter.com/NEKOsync/status/1447278937474838530\">announcement from October 2021</a>).", "Um painel em nekojoin.com com cadastro, vínculo do WhatsApp e do Discord, e assinatura.": "A dashboard at nekojoin.com with sign-up, WhatsApp and Discord linking, and subscriptions.", "Visualizações por página": "Views per page", "O que eu faria hoje: mediria quantos passavam do cadastro para a assinatura e conversaria com os assinantes da sincronização para entender o que fazia valer pagar.": "<b style=\"color:var(--ink)\">What I would do today:</b> measure how many went from sign-up to subscription, and talk to sync subscribers to understand what made it worth paying for.", "O gato do NEKO continuou: o logo da Dashcoins usa o mesmo desenho.": "The NEKO cat lived on: the Dashcoins logo uses the same drawing.", "Sobre mim": "About me", "Vamos conversar": "Let’s talk", "© 2026 Lucas Melo. Prints da Dashcoins tirados em 19/12/2026; as imagens do SMURFBANK e as telas do painel do NEKO vêm do Wayback Machine, como dizem as legendas. Marcas de jogos pertencem aos seus donos.": "© 2026 Lucas Melo. Dashcoins screenshots taken on Dec 19, 2026; the SMURFBANK images and the NEKO dashboard screens come from the Wayback Machine, as the captions say. Game trademarks belong to their owners.", "O avatar e o logo, como estavam no site no encerramento. O avatar foi gerado com IA em 2025, a partir do meu logo.": "The avatar and the logo, as they were on the site when it shut down. The avatar was AI-generated in 2025, based on my logo.", "No card do site, o botão continua azul mesmo esgotado, e quem chega quando o estoque acabou vai embora sem deixar contato. Na proposta, o estoque aparece no topo, o preço por coin fica visível, o botão diz o valor e o meio de pagamento, e o estado esgotado registra o interesse com “Me avise quando chegar”. Não chegou a ir ao ar.": "On the live card, the button stays blue even when sold out, and visitors who arrive after stock runs out leave with no way to be notified. In the proposal, stock status sits at the top, the price per coin is visible, the button states the amount and payment method, and the sold-out state captures demand with “Notify me when it’s back”. It never shipped.", "O “antes” foi recriado a partir do site como estava em 19/12/2026. Valores de exemplo, sem dados de clientes.": "The “before” was rebuilt from the site as it was on Dec 19, 2026. Sample values, no customer data. The screens are in Portuguese, like the product.", "dos visitantes únicos compraram (100 de 10.528); 12.334 visitas no total, perto de 18 por dia": "of unique visitors bought (100 of 10,528); 12,334 visits in total, about 18 a day", "Vínculo por mensagem pronta: o botão “Clique aqui para ativar” abria o WhatsApp com #Email e o e-mail da pessoa já escritos para o bot. Ela só tocava em enviar.": "Linking with a prefilled message: the “Clique aqui para ativar” (click here to activate) button opened WhatsApp with <code>#Email</code> and the person’s email already typed for the bot. They only had to tap send.", "Em 2025, o bot e os gráficos de hunt que ele enviava usavam fundo azul quase preto, texto creme e destaques em cobre e vinho. Em 2026, o site passou para fundo claro com azul forte, para parecer uma loja confiável à primeira vista. O gato vem do NEKO e aparece de duas formas: na silhueta azul do logo e no avatar, um gato de chapéu de mago que atende no chat do site e aparece no QR code do Pix e nos pacotes.": "In 2025, the bot and the hunt charts it sent used a near-black navy background, cream text and copper and wine accents. In 2026, the site moved to a light background with a strong blue, so it would look like a trustworthy store at first glance. The cat comes from NEKO and appears in two forms: the blue silhouette in the logo and the avatar, a cat in a wizard hat that greets people in the site chat and appears on the Pix QR code and the bundles.", "Comecei em 2020, sozinho, sem chefe, sem briefing e sem as ferramentas de IA de hoje. Desenhei e programei lojas, bots e comunidades que pessoas reais usaram e pagaram para usar.": "I started in 2020, on my own, with no boss, no brief and none of today’s AI tools. I designed and built stores, bots and communities that real people used and paid for.", "No caminho, aprendi o que um designer de produto precisa saber: entender quem compra, tirar atrito do caminho e medir o que funciona. Hoje quero levar isso para um time de produto.": "Along the way I learned what a product designer needs: understanding who buys, removing friction and measuring what works. Now I want to bring that to a product team.", "Procuro uma vaga de product designer pleno (UI/UX).": "I’m looking for a mid-level product designer (UI/UX) role.", "Quem compra ou vende moeda de jogo tem pressa e medo de golpe. O comprador quer as coins no personagem em minutos, sem expor o nome. O vendedor quer o Pix rápido e certo. Do meu lado, cada pedido era uma conversa manual no WhatsApp, e isso limitava quantos pedidos eu conseguia atender.": "People who buy or sell game currency are in a hurry and afraid of scams. Buyers want the coins on their character within minutes, without exposing their name. Sellers want their Pix payout fast and accurate. On my side, every order was a manual WhatsApp conversation, which capped how many orders I could handle.", "O que eu faria hoje: o estoque esgotava com frequência, e a página esgotada não guardava a procura. Eu colocaria um “me avise quando chegar” e o prazo de reposição à vista.": "<b style=\"color:var(--ink)\">What I would do today:</b> stock sold out often, and the sold-out page didn’t capture demand. I would add a “notify me when it’s back” option and show the restock time.", "Assinaturas individuais e para grupos, com planos de 30, 90 e 120 dias.": "Individual and group subscriptions, with 30-, 90- and 120-day plans.", "Cinco menus de comandos, um manual e uma wiki.": "Five command menus, a manual and a wiki.", "A página do pedido nos três estados. O passo atual mostra o que a pessoa precisa fazer, e a página se atualiza sozinha. Telas do código real do site, com dados de exemplo; o QR code não é um Pix.": "The order page in its three states. The current step shows what the person needs to do, and the page updates on its own. Screens from the site’s real code, with sample data; the QR code is not a real Pix.", "Home do smurfbank.com, na versão arquivada no Wayback Machine em 12/01/2022. Só alinhei os blocos e corrigi alguns erros de português do texto. O site está fora do ar.": "The smurfbank.com home page, as archived by the Wayback Machine on Jan 12, 2022. I only aligned the blocks and fixed a few typos in the Portuguese copy. The site is offline.", "A compra em passos e a vitrine, na versão arquivada em 12/01/2022, sem dados de clientes; no celular, recortes de detalhe. Em janeiro de 2022, a conta básica (Classic Smurf) já custava R$ 40.": "The step-by-step purchase and the storefront, as archived on Jan 12, 2022, with no customer data; on mobile, detail crops. By January 2022 the basic account (Classic Smurf) was down to R$ 40.", "Do cadastro à assinatura. Telas geradas com o código do painel arquivado no Wayback Machine (setembro de 2021), rodando com um e-mail de exemplo. O arquivo do logo não foi arquivado, então ele foi substituído pelo gato da marca. Os botões dos planos mostram os rótulos do código; o preço vinha do servidor e não ficou guardado.": "From sign-up to subscription. Screens generated with the dashboard code archived by the Wayback Machine (September 2021), running with a sample email. The logo file wasn’t archived, so it was replaced with the brand’s cat. The plan buttons show the labels from the code; the price came from the server and wasn’t saved.", "© 2026 Lucas Melo. As telas vêm dos sites e do código originais; as do SMURFBANK e do NEKO, das versões arquivadas no Wayback Machine, como dizem as legendas. Marcas de jogos pertencem aos seus donos.": "© 2026 Lucas Melo. The screens come from the original sites and code; the SMURFBANK and NEKO ones from the versions archived by the Wayback Machine, as the captions say. Game trademarks belong to their owners."}, "a": {"Página inicial da Dashcoins com o título Tibia Coins em menos de 5 min e a calculadora de compra, com o botão Gerar PIX de R$ 198,00": "Dashcoins home page with the headline Tibia Coins in under 5 min and the purchase calculator, with the button to generate a R$ 198.00 Pix", "Trechos do FigJam da Dash: uma mensagem do bot desenhada como conversa, as listas de 5 e de 4 passos da compra, a mensagem de valor inválido e duas notas, sobre o modo de manutenção e sobre avisar os clientes depois da atualização": "Excerpts from the Dash FigJam: a bot message drawn as a chat, the 5-step and 4-step purchase lists, the invalid amount message and two notes, about a maintenance mode and about telling customers after the update", "Seção Sua entrega, gravada ao vivo, com o player da Twitch": "Section about delivery recorded live, with the Twitch player", "Página do pedido no celular em três estados: aguardando pagamento, com o QR code do Pix; pago e entregando, com o botão para assistir a entrega ao vivo; e entregue, com todos os passos marcados": "Order page on a phone in three states: awaiting payment, with the Pix QR code; paid and delivering, with a button to watch the delivery live; and delivered, with every step checked", "Página do pedido em três estados. Role para o lado para ver as outras telas.": "Order page in three states. Scroll sideways to see the other screens.", "Pedido aguardando pagamento, com o QR code do Pix": "Order awaiting payment, with the Pix QR code", "Pedido pago e entregando, com o botão para assistir a entrega ao vivo": "Order paid and delivering, with a button to watch the delivery live", "Pedido entregue, com todos os passos marcados": "Order delivered, with every step checked", "Avatar da Dashcoins: gato de chapéu de mago com uma moeda de Tibia Coins na coleira": "Dashcoins avatar: a cat in a wizard hat with a Tibia Coin on its collar", "Logo da Dashcoins: silhueta de gato": "Dashcoins logo: cat silhouette", "Card de compra: antes e as duas propostas. Role para o lado para ver as outras.": "Purchase card: before and the two proposals. Scroll sideways to see the others.", "Antes: o card de compra do site, com o botão azul Esgotado": "Before: the site's purchase card, with a blue Sold out button", "Proposta com estoque: preço por coin, personagem conferido e botão Pagar R$ 198,00 com Pix": "Proposal in stock: price per coin, character checked and a button to pay R$ 198.00 with Pix", "Proposta esgotada: botão desativado e bloco Me avise quando chegar": "Proposal sold out: disabled button and a Notify me when it's back block", "Três cards lado a lado: o card de compra atual, a proposta com estoque, com o botão Pagar R$ 198,00 com Pix, e a proposta esgotada, com o botão desativado e o bloco Me avise quando chegar": "Three cards side by side: the current purchase card, the in-stock proposal with a button to pay R$ 198.00 with Pix, and the sold-out proposal with a disabled button and a Notify me when it's back block", "Página inicial do SMURFBANK: menu, o título Cansado da mesmice nas filas ranqueadas, blocos de benefícios Smurf nível 30, Recompensas e Unranked, e o vídeo demonstrativo": "SMURFBANK home page: menu, the headline about being tired of the same old ranked queues, benefit blocks for level 30 smurfs, rewards and unranked, and the demo video", "Seção É rápido, fácil e totalmente automático, com os cinco passos da compra em ícones": "Section saying it's fast, easy and fully automatic, with the five purchase steps as icons", "Seção Unidades disponíveis: card da Classic Smurf por R$ 40,00 com os benefícios ao lado e a fila de modelos de smurf abaixo": "Available units section: the Classic Smurf card at R$ 40.00 with its benefits and the row of smurf models below", "Vendas pagas pelo site do SMURFBANK por mês, de junho de 2020 a abril de 2022, com pico de 16 em fevereiro de 2021": "Paid orders through the SMURFBANK site by month, from June 2020 to April 2022, peaking at 16 in February 2021", "Três telas do NEKO no celular: Registro NEKO com e-mail, confirmação e senha; Vincule seu contato, com o botão Clique aqui para ativar; e Assine NEKO, com os planos de 30, 90 e 120 dias": "Three NEKO screens on a phone: NEKO sign-up with email, email confirmation and password; link your contact, with the click here to activate button; and subscribe to NEKO, with 30, 90 and 120-day plans", "Três telas do NEKO. Role para o lado para ver as outras.": "Three NEKO screens. Scroll sideways to see the others.", "Registro NEKO: e-mail, confirmação do e-mail e senha": "NEKO sign-up: email, email confirmation and password", "Vincule seu contato: mensagem #Email com e-mail de exemplo e o botão Clique aqui para ativar": "Link your contact: #Email message with a sample email and the click here to activate button", "Assine NEKO: planos de 30, 90 e 120 dias": "Subscribe to NEKO: 30, 90 and 120-day plans", "Página do NEKO com o gato da marca e os botões WhatsApp, Twitter e Discord": "NEKO page with the brand's cat and WhatsApp, Twitter and Discord buttons", "Conversa de exemplo com o bot da Dashcoins: uma compra de 250 Tibia Coins no Pix": "Sample conversation with the Dashcoins bot: buying 250 Tibia Coins with Pix"}};
+const SEL='nav a, h1, h2, h3, h4, main p, figcaption, main li, .tag, .meta div, .stat span, .big span, .bar span, .trio b, .axis span, .zap-play, footer .wrap';
+const norm=t=>t.replace(/\s+/g,' ').trim();
+const btn=document.getElementById('langBtn');
+const nodes=[];
+document.querySelectorAll(SEL).forEach(el=>{if(el.closest('[data-en]')||el.querySelector('[data-en]'))return;const k=norm(el.textContent);if(I.t[k])nodes.push([el,el.innerHTML,I.t[k]])});
+const leaf=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.getAttribute('data-en')]);
+const attrs=[];
+document.querySelectorAll('[alt],[aria-label]').forEach(el=>['alt','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&I.a[v])attrs.push([el,a,v,I.a[v]])}));
+document.querySelectorAll('[data-en-aria]').forEach(el=>attrs.push([el,'aria-label',el.getAttribute('aria-label'),el.getAttribute('data-en-aria')]));
+const titles={pt:'Lucas Melo · Product Designer',en:'Lucas Melo · Product Designer'};
+function set(L){
+const en=L==='en';
+document.documentElement.lang=en?'en':'pt-BR';
+nodes.forEach(([el,pt,e])=>{el.innerHTML=en?e:pt});
+leaf.forEach(([el,pt,e])=>{el.textContent=en?e:pt});
+attrs.forEach(([el,a,pt,e])=>el.setAttribute(a,en?e:pt));
+document.title=titles[en?'en':'pt'];
+if(window.renderLists)renderLists(en?'en':'pt');
+btn.textContent=en?'PT':'EN';
+btn.setAttribute('aria-label',en?'Ler em português':'Read in English');
+try{localStorage.setItem('lm-lang',L)}catch(e){}
+try{const u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u)}catch(e){}
+}
+let L='pt';
+try{const q=new URL(location.href).searchParams.get('lang');const st=localStorage.getItem('lm-lang');if(q==='en'||q==='pt')L=q;else if(st==='en'||st==='pt')L=st;else if(!/^pt/i.test(navigator.language||'pt'))L='en'}catch(e){}
+if(L==='en')set('en');
+btn.addEventListener('click',()=>set(document.documentElement.lang==='en'?'pt':'en'));
+}
+</script>
+</body>
+</html>
