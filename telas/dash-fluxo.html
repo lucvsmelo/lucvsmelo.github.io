@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-z="0" translate="no"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Editor do fluxo do bot (dados ilustrativos)</title>
+
+<style>
+  
+  :root {
+    --bg: #F2F5FA; --panel: #FFFFFF; --panel-2: #F2F5FA; --header-bg: #FFFFFF;
+    --accent: #1F4FE0; --accent-hover: #1A3FB8; --text: #0E1726; --dim: #5B6080; --dim2: #8A90AB;
+    --border: #E3E6F1; --input: #E3E6F1; --danger: #f15c6d; --warn: #e0b64a; --info: #53bdeb;
+    --wa-bg: #F2F5FA; --wa-in: #FFFFFF; --sheet: #FFFFFF;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.45 var(--font); background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+  #topbar { flex: none; background: var(--header-bg); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; align-items: center; gap: 14px; }
+  #topbar .logo { font-size: 17px; font-weight: 700; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  #topbar .subtitle { font-size: 12px; color: var(--dim); white-space: nowrap; }
+  #topbar .spacer { flex: 1; }
+
+  
+  #ferr { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--panel-2); overflow-x: auto; scrollbar-width: none; }
+  #ferr::-webkit-scrollbar { display: none; }
+  .bt { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); cursor: pointer; white-space: nowrap; font-size: 13px; }
+  .bt:hover { border-color: var(--dim2); }
+  .bt.pri { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .bt.pri:hover { background: var(--accent-hover); }
+  .bt.perigo { color: var(--danger); }
+  .bt[disabled] { opacity: .45; cursor: default; }
+  .bt.on { background: #E6F7F0; border-color: var(--accent); color: var(--accent-hover); }
+  .seg { flex: none; display: inline-flex; background: var(--input); border-radius: 8px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: none; padding: 5px 11px; border-radius: 6px; cursor: pointer; color: var(--dim); font-size: 13px; white-space: nowrap; }
+  .seg button.on { background: var(--accent); color: #fff; font-weight: 700; }
+  #busca { flex: 0 1 220px; min-width: 130px; height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--input); }
+  #estado { flex: none; font-size: 12px; color: var(--dim); white-space: nowrap; margin-left: auto; padding-left: 8px; }
+  #estado.erro { color: var(--danger); }
+  .sep { flex: none; width: 1px; height: 22px; background: var(--border); }
+
+  #chips { flex: none; display: flex; gap: 6px; padding: 7px 14px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  #chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); font-size: 12.5px; cursor: pointer; color: var(--text); }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .chip.off { opacity: .4; }
+  .chip b { font-weight: 700; }
+
+  #corpo { flex: 1; min-height: 0; display: flex; }
+
+  
+  #palco { flex: 1; min-width: 0; position: relative; overflow: hidden; background:
+      radial-gradient(circle, #1c2a33 1px, transparent 1.2px) 0 0 / 24px 24px, var(--bg); touch-action: none; cursor: grab; }
+  #palco.arrastando { cursor: grabbing; }
+  #mundo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #fios { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  #fios path { fill: none; stroke-width: 2; }
+  #fios path.outro { stroke-dasharray: 5 5; opacity: .55; }
+  #fios path.gat { stroke-dasharray: 2 6; stroke-linecap: round; opacity: .8; }
+  #fios path.fraco { opacity: .12; }
+  #fios path.forte { stroke-width: 3.2; opacity: 1; }
+  #fios path.puxando { stroke: var(--accent-hover); stroke-dasharray: 6 4; }
+  .no { position: absolute; width: 250px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.35); user-select: none; -webkit-user-select: none; }
+  .no.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 10px 26px rgba(0,0,0,.5); }
+  .no.apagado { opacity: .25; }
+  .no.achado { box-shadow: 0 0 0 3px var(--warn), 0 10px 26px rgba(0,0,0,.5); }
+  .no.inicio::before { content: 'INÍCIO'; position: absolute; top: -20px; left: 0; font-size: 10px; font-weight: 800; letter-spacing: .6px; color: var(--accent-hover); }
+  .no-cab { display: flex; align-items: center; gap: 8px; padding: 9px 10px 7px; cursor: move; border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; }
+  .cod { flex: none; font: 700 11.5px var(--mono); padding: 2px 6px; border-radius: 5px; color: #04121a; }
+  .no-tit { flex: 1; min-width: 0; font-weight: 650; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .4px; padding: 2px 6px; border-radius: 5px; }
+  .st-mudar { background: #3d3214; color: var(--warn); }
+  .st-novo { background: #E6F7F0; color: var(--accent-hover); }
+  .st-remover { background: #3d1a1f; color: var(--danger); }
+  .st-ok { background: #E7F2FD; color: var(--info); }
+  .no-tipo { padding: 6px 10px 0; font-size: 11.5px; color: var(--dim); }
+  .no-txt { padding: 3px 10px 8px; font-size: 12px; color: #5B6080; max-height: 3.9em; overflow: hidden; white-space: pre-wrap; word-break: break-word; }
+  .no-ops { list-style: none; margin: 0; padding: 0 0 6px; border-top: 1px solid var(--border); }
+  .no-ops li { position: relative; display: flex; align-items: center; gap: 6px; padding: 5px 22px 5px 10px; font-size: 12.5px; min-height: 28px; }
+  .no-ops li + li { border-top: 1px dashed #E3E6F1; }
+  .no-ops .lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .no-ops .pra { flex: none; font: 600 11px var(--mono); color: var(--dim); }
+  .no-ops .pra.vazio { color: var(--danger); }
+  .no-ops li.outro .lb { color: var(--dim); font-style: italic; }
+  .no-ops li.gat .lb { color: var(--warn); }
+  .porta { position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--panel); border: 2px solid var(--dim); cursor: crosshair; touch-action: none; }
+  .porta:hover, .porta.ativa { border-color: var(--accent-hover); background: var(--accent); }
+  .entrada { position: absolute; left: -6px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--dim2); }
+  .no.alvo { border-color: var(--accent-hover); box-shadow: 0 0 0 3px rgba(0,207,157,.45); }
+
+  #zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+  #zoom .bt { width: 38px; justify-content: center; padding: 0; }
+  #dica-mapa { position: absolute; left: 12px; bottom: 12px; z-index: 5; font-size: 12px; color: var(--dim); background: rgba(255,255,255,.85); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; max-width: calc(100% - 80px); }
+
+  
+  #lista { flex: 1; min-width: 0; overflow-y: auto; padding: 14px 16px 90px; display: none; }
+  body.modo-lista #palco { display: none; }
+  body.modo-lista #lista { display: block; }
+  .lj { margin-bottom: 22px; }
+  .lj h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 0 8px; }
+  .lj h2 i { width: 10px; height: 10px; border-radius: 50%; }
+  .lp { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .lp.sel { border-color: var(--accent); }
+  .lp .meio { flex: 1; min-width: 0; }
+  .lp .t { font-weight: 650; }
+  .lp .d { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .lp .ops { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .lp .ops span { font-size: 11.5px; background: var(--input); border-radius: 5px; padding: 1px 6px; color: #5B6080; }
+
+  
+  #editor { flex: none; width: 460px; max-width: 100%; border-left: 1px solid var(--border); background: var(--panel-2); display: none; flex-direction: column; min-height: 0; }
+  body.editando #editor { display: flex; }
+  #ed-cab { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  #ed-cab .no-tit { font-size: 14.5px; }
+  #ed-abas { flex: none; display: flex; gap: 2px; padding: 8px 14px 0; border-bottom: 1px solid var(--border); }
+  #ed-abas button { border: 0; background: none; padding: 7px 12px; border-bottom: 2px solid transparent; color: var(--dim); cursor: pointer; font-weight: 600; font-size: 13px; }
+  #ed-abas button.on { color: var(--text); border-bottom-color: var(--accent); }
+  #ed-corpo { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 30px; }
+  #ed-pe { flex: none; display: flex; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .campo { margin-bottom: 14px; }
+  .campo > label, .campo > .rot { display: block; font-size: 12px; font-weight: 700; color: var(--dim); margin-bottom: 5px; letter-spacing: .2px; }
+  .campo .ajuda { font-size: 11.5px; color: var(--dim2); margin-top: 4px; }
+  .in { width: 100%; background: var(--input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .in:focus { border-color: var(--accent); outline: none; }
+  textarea.in { resize: vertical; min-height: 92px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
+  select.in { padding: 7px 8px; }
+  .lado { display: flex; gap: 8px; }
+  .lado > * { flex: 1; min-width: 0; }
+  .tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tipos button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); cursor: pointer; }
+  .tipos button b { font-size: 12.5px; }
+  .tipos button small { font-size: 10.5px; color: var(--dim); line-height: 1.25; }
+  .tipos button.on { border-color: var(--accent); background: #E6F7F0; }
+  .ops-ed { display: grid; gap: 6px; }
+  .op-ed { display: grid; grid-template-columns: 64px minmax(0, 1fr) 88px 30px; gap: 5px; align-items: start; background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 6px; }
+  .op-ed .in { padding: 6px 7px; font-size: 13px; }
+  .op-ed .mini { display: flex; flex-direction: column; gap: 3px; }
+  .op-ed .x { height: 30px; border: 0; border-radius: 6px; background: none; color: var(--dim); cursor: pointer; font-size: 15px; }
+  .op-ed .x:hover { color: var(--danger); background: #FDECEC; }
+  .op-ed .desc { grid-column: 2 / 4; }
+  .op-ed .mv { display: flex; gap: 2px; grid-column: 4; grid-row: 2; flex-direction: column; }
+  .op-ed .mv button { border: 0; background: none; color: var(--dim); cursor: pointer; padding: 0; font-size: 11px; height: 14px; }
+  .aviso-lim { font-size: 11.5px; color: var(--warn); margin-top: 3px; }
+  .liga { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; margin: 4px 0; }
+  .liga input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .hoje { white-space: pre-wrap; font-size: 12.5px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; color: #5B6080; }
+  .tec { font: 11.5px var(--mono); color: var(--dim); }
+  .gat-ed { display: grid; grid-template-columns: minmax(0, 1fr) 88px 30px; gap: 5px; margin-bottom: 5px; }
+
+  
+  .fone { margin: 0 auto; max-width: 360px; border-radius: 26px; border: 8px solid #2b3940; background: var(--wa-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 4l3 6-3 6-3-6z' fill='%23142229'/%3E%3C/svg%3E"); overflow: hidden; position: relative; }
+  .fone-cab { display: flex; align-items: center; gap: 9px; padding: 9px 12px; background: var(--header-bg); }
+  .fone-cab .av { width: 30px; height: 30px; border-radius: 50%; background: #D5DAEA; display: grid; place-items: center; font-size: 16px; }
+  .fone-cab b { font-size: 13.5px; }
+  .fone-cab small { display: block; font-size: 11px; color: var(--dim); }
+  .conversa { padding: 12px 10px 14px; min-height: 280px; display: flex; flex-direction: column; gap: 6px; }
+  .bolha { align-self: flex-start; max-width: 88%; background: var(--wa-in); border-radius: 0 9px 9px 9px; padding: 6px 9px 6px; font-size: 13.5px; line-height: 1.38; white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.25); }
+  .bolha .hora { display: block; text-align: right; font-size: 10.5px; color: var(--dim); margin-top: 2px; }
+  .bolha code { font-family: var(--mono); font-size: 12.5px; }
+  .bolha blockquote { margin: 0; padding-left: 7px; border-left: 3px solid #4f5f69; color: #5B6080; }
+  .bolha .titulo-int { font-weight: 700; display: block; margin-bottom: 3px; }
+  .bolha .rodape { display: block; font-size: 11.5px; color: var(--dim); margin-top: 3px; }
+  .bt-wa { display: block; text-align: center; color: var(--info); font-size: 13.5px; font-weight: 600; padding: 9px 4px; border-top: 1px solid #D5DAEA; margin: 6px -9px -6px; }
+  .bt-wa + .bt-wa { margin-top: 6px; }
+  .folha { position: relative; margin: 6px -10px -14px; background: var(--sheet); border-radius: 16px 16px 0 0; padding: 8px 14px 14px; box-shadow: 0 -8px 20px rgba(0,0,0,.4); }
+  .folha::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 2px; background: #D5DAEA; margin: 0 auto 10px; }
+  .folha h4 { margin: 0 0 2px; font-size: 15px; }
+  .folha p { margin: 0 0 10px; font-size: 12.5px; color: var(--dim); }
+  .folha .opt { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-top: 1px solid #E3E6F1; font-size: 13.5px; }
+  .folha .opt .rd { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--dim); }
+  .folha .opt .rd.sq { border-radius: 4px; }
+  .folha .opt small { display: block; font-size: 11.5px; color: var(--dim); }
+  .folha .enviar { margin-top: 10px; height: 38px; border-radius: 19px; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 13.5px; }
+  .folha .sec { font-size: 11.5px; font-weight: 700; color: var(--accent-hover); margin: 10px 0 2px; text-transform: uppercase; letter-spacing: .4px; }
+  .enq .o { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+  .enq .o .rd { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--dim); flex: none; }
+  .enq .o .barra { flex: 1; height: 4px; border-radius: 2px; background: #D5DAEA; }
+  .prev-aviso { font-size: 12px; color: var(--dim); text-align: center; margin: 10px 0 0; }
+
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); background: #FFFFFF; border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 10px; opacity: 0; pointer-events: none; transition: .2s; z-index: 100; max-width: calc(100% - 32px); }
+  #toast.on { opacity: 1; transform: translateX(-50%); }
+
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 18px; width: min(460px, calc(100% - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h3 { margin: 0 0 10px; }
+  .versoes { max-height: 50vh; overflow-y: auto; display: grid; gap: 6px; margin: 10px 0; }
+
+  @media (max-width: 900px) {
+    #topbar { padding: 8px 12px; }
+    #topbar .subtitle { display: none; }
+    #editor { position: fixed; inset: 0; width: 100%; z-index: 50; border: 0; }
+    #ferr .grande { display: none; }
+    #dica-mapa { display: none; }
+  }
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root:root {
+  
+  --bg: #F6F8FB;
+  --panel: #FFFFFF; --painel: #FFFFFF; --surface: #FFFFFF; --sidebar-bg: #FFFFFF; --panel-bg: #FFFFFF; --sheet: #FFFFFF; --header-bg: #FFFFFF;
+  --panel-2: #F2F5FA; --painel2: #F2F5FA; --surface2: #F2F5FA; --input-bg: #FFFFFF; --input: #FFFFFF; --tag-bg: #EAF0FF;
+  
+  --border: #E3E6F1; --linha: #E3E6F1; --linha2: #D5DAEA;
+  
+  --text: #0E1726; --texto: #0E1726; --fg: #0E1726;
+  --text-dim: #5B6080; --fraco: #5B6080; --muted: #5B6080; --dim: #5B6080;
+  --text-dim2: #8A90AB; --fraco2: #8A90AB; --dim2: #8A90AB;
+  
+  --accent: #1F4FE0; --accent-hover: #1A3FB8; --save-btn: #1F4FE0;
+  --green: #0E9F6E; --green-hover: #0B8A5F; --verde: #0E9F6E; --verde2: #E6F7F0;
+  --red: #C2282D; --danger: #C2282D; --vermelho: #C2282D; --erro: #C2282D;
+  --yellow: #B45309; --warn: #B45309; --ouro: #B45309;
+  --cyan: #0B6BCB; --azul: #1F4FE0; --azul2: #EAF0FF; --info: #0B6BCB;
+  --purple: #6D4AE0; --roxo: #6D4AE0;
+  
+  --wa-bg: #EFEAE2; --wa-in: #FFFFFF; --wa-out: #D9FDD3;
+  
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --raio: 16px;
+  --tn-sombra: 0 1px 2px rgba(18, 20, 58, .06), 0 8px 24px -12px rgba(18, 20, 58, .18);
+  color-scheme: light;
+}
+body[data-tema="novo"] { background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+body[data-tema="novo"] button, body[data-tema="novo"] input, body[data-tema="novo"] select, body[data-tema="novo"] textarea { font-family: inherit; }
+body[data-tema="novo"] input, body[data-tema="novo"] select, body[data-tema="novo"] textarea { color: var(--text); }
+body[data-tema="novo"] ::placeholder { color: #8A90AB; }
+body[data-tema="novo"] :focus-visible { outline-color: #1F4FE0; }
+body[data-tema="novo"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+body[data-tema="novo"] ::-webkit-scrollbar-thumb { background: #D5DAEA; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+body[data-tema="novo"] ::-webkit-scrollbar-track { background: transparent; }
+</style>
+<style>.dn{display:flex;align-items:center;gap:2px;font:600 12.5px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;position:relative;flex-shrink:0;background:rgba(255,255,255,.045);padding:3px;border-radius:10px}.dn a,.dn button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;margin:0;border-radius:7px;border:0;background:none;color:#8696a0;text-decoration:none;cursor:pointer;white-space:nowrap;font:inherit;transition:background .12s,color .12s;box-shadow:none;width:auto;min-width:0}.dn a:hover,.dn button:hover,.dn button[aria-expanded="true"],.dn button.atual{color:#e9edef;background:rgba(255,255,255,.08)}.dn a:focus-visible,.dn button:focus-visible{outline:2px solid #53bdeb;outline-offset:1px}.dn a[aria-current="page"],.dn a[aria-current="page"]:hover{color:#04231c;background:#00a884;font-weight:700}.dn svg{flex-shrink:0}.dn-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:1000;min-width:260px;padding:6px;border-radius:12px;background:#1f2c34;border:1px solid #2f3f49;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none;flex-direction:column;gap:1px}.dn-pop.aberto{display:flex}.dn .dn-pop a{height:38px;width:100%;font-size:13.5px}.dn-pop small{margin-left:auto;padding-left:14px;color:#5f7280;font-weight:500;font-size:11px}.dn-pop hr{border:0;border-top:1px solid #2f3f49;margin:5px 4px}.dn .dn-so-estreito{display:none}.dn.so-icones>a span,.dn.so-icones>.dn-mais span{display:none}.dn.so-icones>a,.dn.so-icones>.dn-mais{padding:0 10px}.dn.compacto{background:none;padding:0}.dn.compacto>a,.dn.compacto>.dn-mais{display:none}.dn.compacto>.dn-so-estreito,.dn.compacto .dn-pop .dn-so-estreito{display:inline-flex}.dn.compacto .dn-pop hr.dn-so-estreito{display:block}.dn-bar{display:flex;align-items:center;gap:14px;padding:10px 18px;min-height:59px;box-sizing:border-box;background:#202c33;border-bottom:1px solid #2a3942;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}#topbar.dn-bar{padding:10px 18px;gap:14px;min-height:59px}.dn-bar .dn-logo,#topbar.dn-bar .logo{font-size:17px;font-weight:800;letter-spacing:-.2px;color:#00a884;white-space:nowrap;text-decoration:none}.dn-bar .dn-logo span,#topbar.dn-bar .logo span{color:#e9edef}.dn-bar .dn-sub,#topbar.dn-bar .subtitle{font-size:12px;font-weight:500;color:#8696a0;white-space:nowrap}.dn-bar .dn-esp{flex:1}.dn-bar>.dn{margin-left:auto}.dn-bar,#topbar.dn-bar{background:#fff;border-bottom:1px solid #E3E6F1;font-family:"Plus Jakarta Sans",system-ui,sans-serif}.dn{background:#F2F5FA;font-family:"Plus Jakarta Sans",system-ui,sans-serif}.dn a,.dn button{color:#5B6080}.dn a:hover,.dn button:hover,.dn button[aria-expanded="true"]{color:#0E1726;background:#E3E6F1}.dn a[aria-current="page"],.dn a[aria-current="page"]:hover{color:#fff;background:#1F4FE0}.dn-pop{background:#fff;border-color:#E3E6F1;box-shadow:0 14px 40px rgba(14,23,38,.18)}.dn-pop hr{border-top-color:#E3E6F1}.dn-pop small{color:#8A8FA8}.dn-bar .dn-logo,#topbar.dn-bar .logo{color:#0E1726}.dn-bar .dn-logo span,#topbar.dn-bar .logo span{color:#1F4FE0}.dn-bar .dn-sub,#topbar.dn-bar .subtitle{color:#5B6080}</style><meta name="robots" content="noindex"><style>html,body{overflow:hidden!important}*{animation:none!important;transition:none!important}textarea,#editor *{overflow:hidden!important}</style></head>
+<body data-tema="novo" class="editando" inert="">
+
+<div id="topbar" class="dn-bar">
+  <a class="logo">Dash<span>coins</span></a>
+  <div class="subtitle">Fluxo novo · rascunho</div>
+  <div class="spacer"></div>
+  <nav class="dn" aria-label="Painéis da Dash"><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><span>Visão geral</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Atendimento</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M17 8h4M17 12h4M19 16h2"></path></svg><span>Fichas</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Analytics</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg><span>Divulgação</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg><span>Mensagens</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"></path></svg><span>Fluxo</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="16" width="7" height="5" rx="1.5"></rect><path d="M6.5 8v4.5a2 2 0 0 0 2 2h7a2 2 0 0 1 2 2"></path><path d="M17 4h4M19 2v4"></path></svg><span>Fluxo novo</span></a><button type="button" class="dn-mais" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"></circle><circle cx="12" cy="12" r="1.3"></circle><circle cx="19" cy="12" r="1.3"></circle></svg><span>Mais</span></button></nav>
+</div>
+
+<div id="ferr" role="toolbar" aria-label="Ferramentas do fluxo">
+  <div class="seg" role="group" aria-label="Ver como">
+    <button type="button" data-ver="mapa" class="on">🗺️ Mapa</button>
+    <button type="button" data-ver="lista">☰ Lista</button>
+  </div>
+  <button type="button" class="bt pri" id="b-novo">＋ Passo</button>
+  <button type="button" class="bt" id="b-jornada">＋ Jornada</button>
+  <span class="sep"></span>
+  <button type="button" class="bt" id="b-desfazer">↶ Desfazer</button>
+  <button type="button" class="bt" id="b-refazer" disabled="">↷</button>
+  <button type="button" class="bt grande" id="b-organizar">▦ Organizar</button>
+  <button type="button" class="bt grande" id="b-versoes">🕘 Versões</button>
+  <button type="button" class="bt grande" id="b-exportar">⬇ Exportar</button>
+  <input id="busca" type="search" placeholder="Buscar passo, texto, opção…" autocomplete="off" aria-label="Buscar" value="">
+  <span id="estado" role="status">✓ salvo </span>
+</div>
+<div id="chips" aria-label="Jornadas (toque pra mostrar/esconder)"><button type="button" class="chip " data-l="B"><i style="background:#00a884"></i><b>B</b> Começo da conversa <span style="color:var(--dim)">3</span></button><button type="button" class="chip " data-l="C"><i style="background:#3b82f6"></i><b>C</b> Comprar Tibia Coins <span style="color:var(--dim)">6</span></button><button type="button" class="chip " data-l="V"><i style="background:#f0ad4e"></i><b>V</b> Vender Tibia Coins <span style="color:var(--dim)">8</span></button><button type="button" class="chip off" data-l="T"><i style="background:#f59e0b"></i><b>T</b> Trade seguro <span style="color:var(--dim)">4</span></button><button type="button" class="chip off" data-l="M"><i style="background:#a855f7"></i><b>M</b> Menu geral <span style="color:var(--dim)">5</span></button><button type="button" class="chip off" data-l="S"><i style="background:#ef4444"></i><b>S</b> Suporte <span style="color:var(--dim)">2</span></button><button type="button" class="chip off" data-l="F"><i style="background:#14b8a6"></i><b>F</b> Imagem: figurinha e texto <span style="color:var(--dim)">4</span></button><button type="button" class="chip off" data-l="P"><i style="background:#eab308"></i><b>P</b> Depois do pedido: pagamento e entrega <span style="color:var(--dim)">5</span></button><button type="button" class="chip off" data-l="K"><i style="background:#84cc16"></i><b>K</b> Códigos com # <span style="color:var(--dim)">6</span></button><button type="button" class="chip off" data-l="A"><i style="background:#94a3b8"></i><b>A</b> Atalhos <span style="color:var(--dim)">0</span></button><button type="button" class="chip off" data-l="X"><i style="background:#8696a0"></i><b>X</b> Tempo e encerramento <span style="color:var(--dim)">3</span></button><button type="button" class="chip" data-l="*">mostrar todas</button></div>
+
+<div id="corpo">
+  <div id="palco" aria-label="Mapa do fluxo">
+    <div id="mundo" style="transform: translate(22px, 6px) scale(0.74); transition: none;"><svg id="fios"><path class=" fraco" stroke="#00a884" d="M290,160 C380,160 380,309 164,309 S-52,249 38,249"></path><path class=" fraco" stroke="#00a884" d="M290,348 C350,348 308,61 368,61"></path><path class=" fraco" stroke="#00a884" d="M290,376.5 C473.6,376.5 514.4,61 698,61"></path><path class=" forte" stroke="#3b82f6" d="M620,160 C710,160 710,513 494,513 S278,453 368,453"></path><path class=" forte" stroke="#3b82f6" d="M620,188.5 C710,188.5 710,513 494,513 S278,453 368,453"></path><path class=" forte" stroke="#3b82f6" d="M620,218.5 C710,218.5 710,513 494,513 S278,453 368,453"></path><path class=" forte" stroke="#3b82f6" d="M620,247.5 C710,247.5 710,513 494,513 S278,453 368,453"></path><path class=" forte" stroke="#3b82f6" d="M620,276.5 C710,276.5 710,513 494,513 S278,453 368,453"></path><path class=" forte" stroke="#3b82f6" d="M620,305.5 C710,305.5 710,513 494,513 S278,453 368,453"></path><path class=" forte" stroke="#3b82f6" d="M620,552 C710,552 710,789 494,789 S278,729 368,729"></path><path class=" forte" stroke="#3b82f6" d="M620,580.5 C710,580.5 710,789 494,789 S278,729 368,729"></path><path class=" forte" stroke="#3b82f6" d="M620,610.5 C710,610.5 710,789 494,789 S278,729 368,729"></path><path class="gat fraco" stroke="#e0b64a" d="M620,886.5 C710,886.5 710,1036 494,1036 S278,976 368,976"></path><path class=" fraco" stroke="#3b82f6" d="M620,1569 C710,1569 710,1629 494,1629 S278,976 368,976"></path><path class=" fraco" stroke="#3b82f6" d="M620,1597.5 C710,1597.5 710,1657.5 494,1657.5 S278,729 368,729"></path><path class=" fraco" stroke="#3b82f6" d="M620,1075 C710,1075 710,1283 494,1283 S278,1223 368,1223"></path><path class=" fraco" stroke="#f0ad4e" d="M950,160 C1040,160 1040,484 824,484 S608,424 698,424"></path><path class=" fraco" stroke="#f0ad4e" d="M950,188.5 C1040,188.5 1040,484 824,484 S608,424 698,424"></path><path class=" fraco" stroke="#f0ad4e" d="M950,218.5 C1040,218.5 1040,484 824,484 S608,424 698,424"></path><path class=" fraco" stroke="#f0ad4e" d="M950,247.5 C1040,247.5 1040,484 824,484 S608,424 698,424"></path><path class=" fraco" stroke="#f0ad4e" d="M950,276.5 C1040,276.5 1040,484 824,484 S608,424 698,424"></path><path class=" fraco" stroke="#f0ad4e" d="M950,523 C1040,523 1040,731 824,731 S608,671 698,671"></path><path class=" fraco" stroke="#f0ad4e" d="M950,551.5 C1040,551.5 1040,919 824,919 S608,859 698,859"></path><path class=" fraco" stroke="#f0ad4e" d="M950,770 C1040,770 1040,1107 824,1107 S608,1047 698,1047"></path><path class=" fraco" stroke="#f0ad4e" d="M950,1146 C1040,1146 1040,1354 824,1354 S608,1294 698,1294"></path><path class=" fraco" stroke="#f0ad4e" d="M950,1174.5 C1040,1174.5 1040,1234.5 824,1234.5 S608,671 698,671"></path><path class=" fraco" stroke="#f0ad4e" d="M950,958 C1040,958 1040,1354 824,1354 S608,1294 698,1294"></path><path class=" fraco" stroke="#f0ad4e" d="M950,1640 C1040,1640 1040,1700 824,1700 S608,1294 698,1294"></path><path class=" fraco" stroke="#00a884" d="M290,653 C380,653 380,713 164,713 S-52,61 38,61"></path><path class=" fraco" stroke="#00a884" d="M290,681.5 C380,681.5 380,741.5 164,741.5 S-52,61 38,61"></path><path class=" fraco" stroke="#00a884" d="M290,711.5 C380,711.5 380,771.5 164,771.5 S-52,61 38,61"></path></svg><div class="no" data-id="B1" style="left: 40px; top: 40px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#00a88422,transparent)"><span class="cod" style="background:#00a884">B1</span><span class="no-tit">Primeira mensagem de um número novo</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto · 1 opção</div><div class="no-txt">😸 *`BEM-VINDO(A) À DASH`*
+
+ ฅ(•˕ •マ.  𝐷𝐴𝑆𝐻𝐶𝑂𝐼𝑁𝑆.𝑐𝑜𝑚.𝑏𝑟 
+&gt; Compra e venda de Tibia Coins
+&gt; Transferência 100% humana.
+&gt; Todas as suas compras e ve</div><ul class="no-ops"><li data-op="0"><span class="lb">Qualquer resposta</span><span class="pra ">→ B2</span><span class="porta" data-porta="0"></span></li></ul></div><div class="no inicio" data-id="B2" style="left: 40px; top: 228px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#00a88422,transparent)"><span class="cod" style="background:#00a884">B2</span><span class="no-tit">Menu principal</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 4 opções</div><div class="no-txt">&gt; 🧙 {user}
+&gt; └ [Nível {level_num}]
+
+`Digite e envie:`
+
+*1* → Comprar [TIBIA COINS]
+
+*2* → Vender [TIBIA COINS]
+
+*3* → Trade seguro [ITENS]
+
+*4* → Acessar [MENU</div><ul class="no-ops"><li data-op="0"><span class="lb">🪙 Comprar Tibia Coins</span><span class="pra ">→ C1</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">💰 Vender Tibia Coins</span><span class="pra ">→ V1</span><span class="porta" data-porta="1"></span></li><li data-op="2"><span class="lb">🤝 Trade seguro de itens</span><span class="pra ">→ T1</span><span class="porta" data-porta="2"></span></li><li data-op="3"><span class="lb">📋 Menu geral</span><span class="pra ">→ M1</span><span class="porta" data-porta="3"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="C1" style="left: 370px; top: 40px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#3b82f622,transparent)"><span class="cod" style="background:#3b82f6">C1</span><span class="no-tit">Quantas coins?</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 6 opções</div><div class="no-txt">😸 *`COMPRAR [TIBIA COINS]`*
+
+💎 `CADA` *`[250 TC]:`*
+├ R$ {compra_250_brl}
+├ $ {compra_250_usd}
+└ € {compra_250_eur}
+
+💳 *`MÉTODOS DE PAGAMENTO:`*
+├ [PIX]
+├ [B</div><ul class="no-ops"><li data-op="0"><span class="lb">250 TC</span><span class="pra ">→ C2</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">500 TC</span><span class="pra ">→ C2</span><span class="porta" data-porta="1"></span></li><li data-op="2"><span class="lb">750 TC</span><span class="pra ">→ C2</span><span class="porta" data-porta="2"></span></li><li data-op="3"><span class="lb">1.000 TC</span><span class="pra ">→ C2</span><span class="porta" data-porta="3"></span></li><li data-op="4"><span class="lb">2.000 TC</span><span class="pra ">→ C2</span><span class="porta" data-porta="4"></span></li><li data-op="5"><span class="lb">5.000 TC</span><span class="pra ">→ C2</span><span class="porta" data-porta="5"></span></li><li data-op="dig"><span class="lb">✏️ Digitar outra quantidade</span><span class="pra">✏️</span><span class="porta" data-porta="dig"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no sel" data-id="C2" style="left: 370px; top: 432px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#3b82f622,transparent)"><span class="cod" style="background:#3b82f6">C2</span><span class="no-tit">Forma de pagamento</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 3 opções</div><div class="no-txt">🏦 *`MÉTODO DE PAGAMENTO`*
+
+💎 *`Quantidade:`*
+└ [{quantity} TIBIA COINS]
+
+*1* → PIX
+└ R$ {price}
+
+*2* → Binance
+├ $ {price_usd}
+└ € {price_eur}
+
+*3* → Crédito
+</div><ul class="no-ops"><li data-op="0"><span class="lb">PIX (R$)</span><span class="pra ">→ C3</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">Binance (US$)</span><span class="pra ">→ C3</span><span class="porta" data-porta="1"></span></li><li data-op="2"><span class="lb">Crédito (R$)</span><span class="pra ">→ C3</span><span class="porta" data-porta="2"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="C3" style="left: 370px; top: 708px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#3b82f622,transparent)"><span class="cod" style="background:#3b82f6">C3</span><span class="no-tit">Nome do personagem</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário</div><div class="no-txt">👤 *`PERSONAGEM`*
+
+💎 *`Quantidade:`*
+└ [{quantity} TIBIA COINS]
+
+🏦 *`Pagamento:`*
+├ [{price}]
+└ [{payment_method}]
+
+ᓚ₍ ^. .^₎ 💬     ³⁄₅
+&gt; → *`{user}, qual o </div><ul class="no-ops"><li data-op="dig"><span class="lb">✏️ Digitar o nome do personagem</span><span class="pra">✏️</span><span class="porta" data-porta="dig"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li><li class="gat" data-op="g0"><span class="lb">⚡ TibiaData fora do ar</span><span class="pra">→ C5</span><span class="porta" data-porta="g0"></span></li></ul></div><div class="no" data-id="C4" style="left: 370px; top: 1449px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#3b82f622,transparent)"><span class="cod" style="background:#3b82f6">C4</span><span class="no-tit">Confirmar o personagem</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 2 opções</div><div class="no-txt">✅ *`PERSONAGEM ENCONTRADO!`*
+
+👤 *`NICK:`*
+└ [{name}]
+
+⭐️ *`NÍVEL:`*
+└ [{level}]
+
+🌐 *`MUNDO:`*
+└ [{world}]
+
+🧙 *`VOCAÇÃO:`*
+└ [{vocation}]
+
+ᓚ₍ ^. .^₎ 💬     ⁴⁄</div><ul class="no-ops"><li data-op="0"><span class="lb">✅ Sim, é esse</span><span class="pra ">→ C5</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">✏️ Não, corrigir</span><span class="pra ">→ C3</span><span class="porta" data-porta="1"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="C5" style="left: 370px; top: 955px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#3b82f622,transparent)"><span class="cod" style="background:#3b82f6">C5</span><span class="no-tit">Resumo do pedido</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 2 opções</div><div class="no-txt">😺 *`CONFIRMAÇÃO DO PEDIDO`*
+
+💎 *`Quantidade a receber:`*
+└ [{quantity} TIBIA COINS]
+
+🏦 *`Método de pagamento:`*
+└ [PIX] → [R$ {price}]
+
+👤 *`Personagem:`*
+└ </div><ul class="no-ops"><li data-op="0"><span class="lb">✅ Confirmar pedido</span><span class="pra ">→ C6</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">✖️ Cancelar</span><span class="pra ">→ X2</span><span class="porta" data-porta="1"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="C6" style="left: 370px; top: 1202px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#3b82f622,transparent)"><span class="cod" style="background:#3b82f6">C6</span><span class="no-tit">Pedido criado: aguardando atendente</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto</div><div class="no-txt">
+&gt; 💎 `TIBIA COINS:`
+⁠ └ [{quantity} TC]
+
+&gt; 💴 `VALOR A PAGAR:`
+⁠ └ [PIX - R$ {price}]
+
+&gt; 👤 `PERSONAGEM:`
+⁠ └  [{name}]
+
+&gt; 📺 `ACOMPANHE AO VIVO:`
+⁠ ├ [Anônimo</div><ul class="no-ops"><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li><li class="gat" data-op="g0"><span class="lb">⚡ Atendente aperta "QR" (PIX)</span><span class="pra">→ P1</span><span class="porta" data-porta="g0"></span></li><li class="gat" data-op="g1"><span class="lb">⚡ Atendente aperta "Pago"</span><span class="pra">→ P4</span><span class="porta" data-porta="g1"></span></li></ul></div><div class="no" data-id="V1" style="left: 700px; top: 40px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V1</span><span class="no-tit">Quantas coins vender?</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 5 opções</div><div class="no-txt">😸 *`VENDER [TIBIA COINS]`*
+
+💎 `PAGAMOS CADA` *`[250 TC]:`*
+├ R$ {venda_250_brl}
+├ $ {venda_250_usd}
+└ € {venda_250_eur}
+
+💳 *`FORMAS DE RECEBIMENTO:`*
+├ [PIX]</div><ul class="no-ops"><li data-op="0"><span class="lb">250 TC</span><span class="pra ">→ V2</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">500 TC</span><span class="pra ">→ V2</span><span class="porta" data-porta="1"></span></li><li data-op="2"><span class="lb">1.000 TC</span><span class="pra ">→ V2</span><span class="porta" data-porta="2"></span></li><li data-op="3"><span class="lb">2.000 TC</span><span class="pra ">→ V2</span><span class="porta" data-porta="3"></span></li><li data-op="4"><span class="lb">5.000 TC</span><span class="pra ">→ V2</span><span class="porta" data-porta="4"></span></li><li data-op="dig"><span class="lb">✏️ Digitar outra quantidade</span><span class="pra">✏️</span><span class="porta" data-porta="dig"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="V2" style="left: 700px; top: 403px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V2</span><span class="no-tit">Forma de recebimento</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 2 opções</div><div class="no-txt">🏦 *`COMO QUER RECEBER?`*
+
+💎 *`Coins para vender:`*
+└ [{quantity} TIBIA COINS]
+
+*1* → PIX
+└ R$ {price}
+
+*2* → Binance
+├ $ {price_usd}
+└ € {price_eur}
+
+ᓚ₍ ^. .^</div><ul class="no-ops"><li data-op="0"><span class="lb">PIX (R$)</span><span class="pra ">→ V3</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">Binance (US$)</span><span class="pra ">→ V5</span><span class="porta" data-porta="1"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="V3" style="left: 700px; top: 650px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V3</span><span class="no-tit">Chave PIX</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto · 1 opção</div><div class="no-txt">🗝️ *`[CHAVE PIX]`*
+
+💎 *`Coins para vender:`*
+└ [{quantity} Tibia Coins]
+
+💲 *`Valor a receber via PIX:`*
+└ [R$ {price}]
+
+ᓚ₍ ^. .^₎ 💬     ³⁄₅
+&gt; *`→ {user}, me</div><ul class="no-ops"><li data-op="0"><span class="lb">Qualquer texto</span><span class="pra ">→ V4</span><span class="porta" data-porta="0"></span></li></ul></div><div class="no" data-id="V4" style="left: 700px; top: 1026px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V4</span><span class="no-tit">Confirmar a chave PIX</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 2 opções</div><div class="no-txt">🗝️ *`CONFIRME SUA CHAVE`*
+
+🗝️ *`Você enviou:`*
+└ [{pix_key}]
+
+ᓚ₍ ^. .^₎ 💬     ⁴⁄₅
+&gt; *`→ {user}, essa chave está correta?`*
+
+&gt; *SIM* ou *1* para continuar.
+&gt; </div><ul class="no-ops"><li data-op="0"><span class="lb">✅ Sim, confirmar</span><span class="pra ">→ V7</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">✏️ Não, corrigir</span><span class="pra ">→ V3</span><span class="porta" data-porta="1"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="V5" style="left: 700px; top: 838px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V5</span><span class="no-tit">Binance ID</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto · 1 opção</div><div class="no-txt">🗝️ *`[BINANCE ID]`*
+
+💎 *`Coins para vender:`*
+└ [{quantity} Tibia Coins]
+
+💲 *`Valor a receber via BINANCE:`*
+├ [$ {price_usd}]
+└ [€ {price_eur}]
+
+ᓚ₍ ^. .^₎ �</div><ul class="no-ops"><li data-op="0"><span class="lb">Qualquer texto</span><span class="pra ">→ V7</span><span class="porta" data-porta="0"></span></li></ul></div><div class="no" data-id="V6" style="left: 700px; top: 1520px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V6</span><span class="no-tit">RevTag (Revolut)</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto · 1 opção</div><div class="no-txt">🗝️ *`[REVTAG]`*
+
+💎 *`Coins para vender:`*
+└ [{quantity} Tibia Coins]
+
+💲 *`Valor a receber via REVOLUT:`*
+├ [$ {price_usd}]
+└ [€ {price_eur}]
+
+ᓚ₍ ^. .^₎ 💬   </div><ul class="no-ops"><li data-op="0"><span class="lb">Qualquer texto</span><span class="pra ">→ V7</span><span class="porta" data-porta="0"></span></li></ul></div><div class="no" data-id="V7" style="left: 700px; top: 1273px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V7</span><span class="no-tit">Pedido de venda: aguardando atendente</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto</div><div class="no-txt">
+&gt; 💎 `TIBIA COINS:`
+⁠ └ [{quantity} TC]
+
+&gt; 💴 `VALOR A RECEBER:`
+⁠ └ [PIX - R$ {price}]
+
+&gt; 📺 `ACOMPANHE AO VIVO:`
+⁠ ├ [Anônimo na live]
+⁠ └ ☝️
+
+ᓚ₍ ^. .^₎ 💬
+&gt;</div><ul class="no-ops"><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li><li class="gat" data-op="g0"><span class="lb">⚡ Atendente aperta "Venda"</span><span class="pra">→ P3</span><span class="porta" data-porta="g0"></span></li><li class="gat" data-op="g1"><span class="lb">⚡ Atendente aperta "Pago"</span><span class="pra">→ P4</span><span class="porta" data-porta="g1"></span></li></ul></div><div class="no" data-id="B0" style="left: 40px; top: 533px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#00a88422,transparent)"><span class="cod" style="background:#00a884">B0</span><span class="no-tit">Escolher idioma (número de fora do Brasil)</span></div><span class="entrada"></span><div class="no-tipo">📋 Formulário · 3 opções</div><div class="no-txt">🌎 *`LANGUAGE / IDIOMA`*
+
+ᓚ₍ ^. .^₎ 💬
+&gt; Choose your language · Elige tu idioma · Escolha o idioma
+
+*1* → English
+*2* → Español
+*3* → Português</div><ul class="no-ops"><li data-op="0"><span class="lb">🇺🇸 English</span><span class="pra ">→ B1</span><span class="porta" data-porta="0"></span></li><li data-op="1"><span class="lb">🇪🇸 Español</span><span class="pra ">→ B1</span><span class="porta" data-porta="1"></span></li><li data-op="2"><span class="lb">🇧🇷 Português</span><span class="pra ">→ B1</span><span class="porta" data-porta="2"></span></li><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div><div class="no" data-id="V8" style="left: 700px; top: 1708px;"><div class="no-cab" data-arrasta="1" style="background:linear-gradient(90deg,#f0ad4e22,transparent)"><span class="cod" style="background:#f0ad4e">V8</span><span class="no-tit">Print do histórico de transferência (venda acima de 500 coins — todo mundo)</span></div><span class="entrada"></span><div class="no-tipo">💬 Texto</div><div class="no-txt">📸 *`COMPROVANTE DAS COINS`*
+
+ᓚ₍ ^. .^₎ 💬
+&gt; Pra vendas acima de *500 coins*, manda um *print ou foto do seu histórico de transferências* de Tibia Coins.
+&gt; É só</div><ul class="no-ops"><li class="outro" data-op="outro"><span class="lb">digitou outra coisa</span><span class="pra">↺</span><span class="porta" data-porta="outro"></span></li></ul></div></div>
+    <div id="zoom">
+      <button type="button" class="bt" id="z-mais" aria-label="Aproximar">＋</button>
+      <button type="button" class="bt" id="z-menos" aria-label="Afastar">－</button>
+      <button type="button" class="bt" id="z-tudo" aria-label="Ver tudo">⤢</button>
+    </div>
+    <div id="dica-mapa">Arraste o fundo pra andar · roda do mouse = zoom · arraste a bolinha de uma opção até outro passo pra ligar · duplo clique no fundo cria passo</div>
+  </div>
+  
+
+  <aside id="editor" aria-label="Editar passo">
+    <div id="ed-cab"><span class="cod" style="background:#3b82f6">C2</span><span class="no-tit">Forma de pagamento</span></div>
+    <div id="ed-abas" role="tablist">
+      <button type="button" data-aba="editar" class="on" role="tab">Editar</button>
+      <button type="button" data-aba="previa" role="tab">📱 Prévia</button>
+      <button type="button" data-aba="hoje" role="tab">Como é hoje</button>
+    </div>
+    <div id="ed-corpo">
+    <div class="campo lado">
+      <div><label for="f-titulo">Nome do passo</label><input class="in" id="f-titulo" data-k="titulo" value="Forma de pagamento"></div>
+      <div style="flex:0 0 96px"><label for="f-id">Código</label><input class="in" id="f-id" value="C2" style="font-family:var(--mono)"></div>
+    </div>
+    <div class="campo lado">
+      <div><label for="f-jor">Jornada</label><select class="in" id="f-jor" data-k="jornada"><option>C · Comprar Tibia Coins</option></select></div>
+      <div><label for="f-st">Situação</label><select class="in" id="f-st" data-k="status"><option>Manter</option></select></div>
+    </div>
+    <div class="campo"><span class="rot">Como o cliente responde</span>
+      <div class="tipos"><button type="button" data-tipo="texto" class=""><b>💬 Texto</b><small>Mensagem comum. O cliente digita a resposta.</small></button><button type="button" data-tipo="formulario" class="on"><b>📋 Formulário</b><small>Sobe por baixo e cobre o chat. O cliente toca e envia.</small></button><button type="button" data-tipo="lista" class=""><b>☰ Lista</b><small>Botão "abrir opções" que mostra uma lista.</small></button><button type="button" data-tipo="link" class=""><b>🔗 Botão de link</b><small>Botões que abrem um site (live, pagamento…).</small></button><button type="button" data-tipo="enquete" class=""><b>📊 Enquete</b><small>Votação no chat. Fica visível na conversa.</small></button><button type="button" data-tipo="auto" class=""><b>⚙️ Automático</b><small>Sem mensagem: o bot faz algo sozinho.</small></button></div>
+    </div>
+    <div class="campo"><label for="f-texto">Texto que vai junto</label><textarea class="in" id="f-texto" data-k="texto" rows="6">🏦 *`MÉTODO DE PAGAMENTO`*
+
+💎 *`Quantidade:`*
+```└ [{quantity} TIBIA COINS]```
+
+*1* ```→ PIX```
+```└ R$ {price}```
+
+*2* ```→ Binance```
+```├ $ {price_usd}```
+```└ € {price_eur}```
+
+*3* ```→ Crédito```
+```└ R$ {price_credito}```
+
+ᓚ₍ ^. .^₎ 💬     ²⁄₅
+&gt; *`→ {user}, como você quer pagar? Envie 1, 2 ou 3.`*</textarea>
+      <div class="ajuda">*negrito* _itálico_ ```mono``` · {user}, {level_num}… são trocados pelo bot</div></div>
+    <div class="campo lado"><div><label for="f-tf">Título do formulário</label><input class="in" id="f-tf" data-k="titulo_form" value="Forma de pagamento"></div></div>
+      <div class="campo"><label for="f-perg">Pergunta</label><input class="in" id="f-perg" data-k="pergunta" value="Como você vai pagar?"></div>
+    
+    
+    <div class="campo"><span class="rot">Opções <span style="font-weight:500;color:var(--dim2)">· máx. 10</span></span>
+      <div class="ops-ed" id="ops-ed"><div class="op-ed" data-i="0">
+    <div class="mini"><input class="in" data-o="0" data-ok="id" value="1" aria-label="Código da opção" style="font-family:var(--mono)"></div>
+    <div><input class="in" data-o="0" data-ok="label" value="PIX (R$)" aria-label="Texto da opção"></div>
+    <select class="in" data-o="0" data-ok="vai" aria-label="Vai para"><option>C3 · Nome do personagem</option></select>
+    <button type="button" class="x" data-ox="0" aria-label="Remover opção">✕</button>
+    
+    
+    <div class="mv"><button type="button" data-mv="0" data-d="-1" aria-label="Subir">▲</button><button type="button" data-mv="0" data-d="1" aria-label="Descer">▼</button></div>
+  </div><div class="op-ed" data-i="1">
+    <div class="mini"><input class="in" data-o="1" data-ok="id" value="2" aria-label="Código da opção" style="font-family:var(--mono)"></div>
+    <div><input class="in" data-o="1" data-ok="label" value="Binance (US$)" aria-label="Texto da opção"></div>
+    <select class="in" data-o="1" data-ok="vai" aria-label="Vai para"><option>C3 · Nome do personagem</option></select>
+    <button type="button" class="x" data-ox="1" aria-label="Remover opção">✕</button>
+    
+    
+    <div class="mv"><button type="button" data-mv="1" data-d="-1" aria-label="Subir">▲</button><button type="button" data-mv="1" data-d="1" aria-label="Descer">▼</button></div>
+  </div><div class="op-ed" data-i="2">
+    <div class="mini"><input class="in" data-o="2" data-ok="id" value="3" aria-label="Código da opção" style="font-family:var(--mono)"></div>
+    <div><input class="in" data-o="2" data-ok="label" value="Crédito (R$)" aria-label="Texto da opção"></div>
+    <select class="in" data-o="2" data-ok="vai" aria-label="Vai para"><option>C3 · Nome do personagem</option></select>
+    <button type="button" class="x" data-ox="2" aria-label="Remover opção">✕</button>
+    
+    
+    <div class="mv"><button type="button" data-mv="2" data-d="-1" aria-label="Subir">▲</button><button type="button" data-mv="2" data-d="1" aria-label="Descer">▼</button></div>
+  </div></div>
+      <button type="button" class="bt" id="b-addop" style="margin-top:6px">＋ Opção</button>
+      
+    </div>
+    <div class="campo"><span class="rot">Extras</span>
+      <label class="liga"><input type="checkbox" id="f-dig" value="on"> opção "digitar outro valor"</label>
+      
+      <label class="liga"><input type="checkbox" id="f-precos" value="on"> mostrar o preço de cada quantidade</label>
+      
+      <label class="liga"><input type="checkbox" id="f-pers" value="on"> pôr os personagens que o cliente já usou</label>
+    </div>
+    <div class="campo"><span class="rot">Se o cliente digitar outra coisa</span>
+      <div class="lado"><select class="in" id="f-outro-vai" aria-label="vai para"><option>C2 · Forma de pagamento</option></select>
+      <input class="in" id="f-outro-obs" value="Outra coisa" placeholder="o que acontece (ex.: repete o passo)"></div></div>
+    <div class="campo"><span class="rot">Gatilhos (atendente / automático)</span>
+      <div id="gat-ed"></div>
+      <button type="button" class="bt" id="b-addg">＋ Gatilho</button>
+    </div>
+    <div class="campo"><label for="f-nota">📝 Nota pro Claude (o que você quer nesse passo)</label><textarea class="in" id="f-nota" data-k="nota" rows="3" style="font-family:var(--font);font-size:13.5px" placeholder="ex.: aqui quero que mostre o preço com desconto e um botão pra live"></textarea></div>
+    <div class="campo"><label class="liga"><input type="checkbox" id="f-inicio" value="on"> este é o primeiro passo do atendimento</label></div></div>
+    <div id="ed-pe">
+      <button type="button" class="bt pri" id="b-testar">📲 Testar no meu WhatsApp</button>
+      <button type="button" class="bt" id="b-duplicar">⧉ Duplicar</button>
+      <button type="button" class="bt perigo" id="b-apagar">🗑 Apagar</button>
+      <button type="button" class="bt" id="b-fechar" style="margin-left:auto">Fechar</button>
+    </div>
+  </aside>
+</div>
+
+
+
+
+
+
+
+
+</body></html>

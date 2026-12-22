@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-z="0" translate="no"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor de mensagens (dados ilustrativos)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  
+  :root {
+    --bg: #F6F8FB; --card: #FFFFFF; --ink: #0E1726; --muted: #5B6080; --muted2: #8A90AB; --line: #E3E6F1; --soft: #F2F5FA;
+    --primary: #1F4FE0; --primary-2: #1A3FB8; --primary-soft: #EAF0FF; --ok: #0E9F6E; --ok-soft: #E6F7F0;
+    --alerta: #B45309; --alerta-soft: #FFF6E0; --erro: #C2282D; --erro-soft: #FDECEC;
+    --r: 18px; --sombra: 0 1px 2px rgba(18, 20, 58, .06), 0 8px 24px -12px rgba(18, 20, 58, .18);
+    --fonte: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    --wa-bg: #EFEAE2; --wa-in: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 14.5px/1.5 var(--fonte); -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  #topbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  #topbar .spacer { flex: 1; }
+
+  .emb { max-width: 1600px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 36px) 60px; }
+  .cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin: 26px 0 18px; flex-wrap: wrap; }
+  .cab h1 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .cab h1 b { color: var(--primary); }
+  .cab p { margin: 6px 0 0; color: var(--muted); max-width: 620px; }
+  .cab-acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); }
+  .seg button { border: 0; background: transparent; border-radius: 10px; padding: 8px 14px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .btn:hover { border-color: #C9D0E6; }
+  .btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-p:hover { background: var(--primary-2); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .estado { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .estado.ok { color: var(--ok); } .estado.erro { color: var(--erro); }
+
+  .layout { display: grid; grid-template-columns: 250px 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .cartao { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sombra); min-width: 0; }
+
+  
+  .secoes { padding: 10px; position: sticky; top: 12px; }
+  .busca { position: relative; margin: 2px 2px 8px; }
+  .busca input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px 9px 34px; background: var(--soft); }
+  .busca svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted2); }
+  .sec { width: 100%; border: 0; background: transparent; text-align: left; border-radius: 12px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; color: var(--ink); }
+  .sec:hover { background: var(--soft); }
+  .sec[aria-current="true"] { background: var(--primary-soft); color: var(--primary-2); }
+  .sec .n { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--muted2); font-variant-numeric: tabular-nums; }
+  .sec .mud { width: 7px; height: 7px; border-radius: 50%; background: var(--alerta); flex: none; }
+  .sec-sep { height: 1px; background: var(--line); margin: 8px 6px; }
+  .sec.fraca { color: var(--muted); font-weight: 500; }
+
+  
+  .lista { padding: 8px; display: grid; gap: 4px; max-height: calc(100vh - 150px); overflow: auto; position: sticky; top: 12px; align-content: start; }
+  .lista-cab { padding: 10px 10px 6px; }
+  .lista-cab b { display: block; font-size: 15px; }
+  .lista-cab small { color: var(--muted); font-size: 12.5px; }
+  .item { border: 1px solid transparent; background: transparent; text-align: left; border-radius: 14px; padding: 10px 12px; cursor: pointer; display: grid; gap: 3px; }
+  .item:hover { background: var(--soft); }
+  .item[aria-current="true"] { background: var(--primary-soft); border-color: #C9D6FF; }
+  .item-top { display: flex; align-items: center; gap: 6px; }
+  .item-top b { font-size: 13.5px; font-weight: 700; flex: 1; min-width: 0; }
+  .item p { margin: 0; font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+  .tag.passo { background: var(--primary-soft); color: var(--primary-2); }
+  .tag.form { background: #EEF0FF; color: #4B47C9; }
+  .tag.botao { background: var(--ok-soft); color: var(--ok); }
+  .tag.mud { background: var(--alerta-soft); color: var(--alerta); }
+  .tag.falta { background: var(--erro-soft); color: var(--erro); }
+  .vazio { padding: 40px 16px; text-align: center; color: var(--muted); }
+
+  
+  .editor { display: grid; gap: 16px; }
+  .ed-cab { padding: 18px 20px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .ed-cab h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+  .ed-cab .chave { font: 12px var(--mono); color: var(--muted2); margin-top: 2px; }
+  .ed-cab .desc { color: var(--muted); font-size: 13px; margin: 4px 0 0; max-width: 560px; }
+  .ed-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; padding: 16px 20px 20px; }
+  .campo { display: grid; gap: 6px; }
+  .campo > label, .rot { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .ferr { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .ferr button { border: 1px solid var(--line); background: var(--card); border-radius: 9px; min-width: 34px; height: 32px; padding: 0 9px; cursor: pointer; font-weight: 700; color: var(--muted); }
+  .ferr button:hover { color: var(--ink); border-color: #C9D0E6; }
+  .ferr .div { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+  textarea.texto { width: 100%; min-height: 300px; resize: vertical; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font: 14px/1.55 var(--mono); background: #FCFDFE; tab-size: 2; }
+  textarea.texto:focus { border-color: #A9BBF5; outline: none; box-shadow: 0 0 0 3px var(--primary-soft); }
+  .info-linha { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted2); flex-wrap: wrap; }
+  .vars { display: flex; gap: 6px; flex-wrap: wrap; }
+  .var { border: 1px solid #D5DEFB; background: var(--primary-soft); color: var(--primary-2); border-radius: 8px; padding: 3px 8px; font: 600 12px var(--mono); cursor: pointer; }
+  .var:hover { background: #DCE6FF; }
+  .aviso { border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+  .aviso.erro { background: var(--erro-soft); color: var(--erro); }
+  .aviso.alerta { background: var(--alerta-soft); color: var(--alerta); }
+  .grupo { border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; background: var(--soft); }
+  .grupo h3 { margin: 0; font-size: 14px; }
+  .grupo .sub { margin: -6px 0 0; font-size: 12.5px; color: var(--muted); }
+  .grupo code { font-family: var(--mono); font-size: 11.5px; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+  .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grupo input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; background: var(--card); }
+  .grupo input:focus { border-color: #A9BBF5; outline: none; box-shadow: 0 0 0 3px var(--primary-soft); }
+  .opc { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center; }
+  .opc span { font: 700 12px var(--mono); color: var(--muted); text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 0; }
+  .acoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid var(--line); padding: 14px 20px; }
+  .acoes .esq { margin-right: auto; display: flex; gap: 10px; }
+
+  
+  .previa { position: sticky; top: 12px; display: grid; gap: 8px; align-content: start; }
+  .tel { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--wa-bg); }
+  .tel-cab { background: #F0F2F5; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #E2E5E9; }
+  .tel-cab img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  .tel-cab b { display: block; font-size: 14px; line-height: 1.2; }
+  .tel-cab small { color: var(--muted); font-size: 12px; }
+  .tel-chat { padding: 14px 12px 18px; min-height: 360px; max-height: calc(100vh - 230px); overflow: auto; display: grid; gap: 8px; align-content: start;
+    background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size: 14px 14px; }
+  .bolha { background: var(--wa-in); border-radius: 4px 12px 12px 12px; padding: 7px 9px 6px; max-width: 94%; box-shadow: 0 1px .5px rgba(11,20,26,.13); font-size: 13.6px; line-height: 1.42; color: #111B21; word-wrap: break-word; justify-self: start; min-width: 60%; }
+  .bolha .linha { min-height: 1.42em; white-space: pre-wrap; }
+  .bolha .cita { border-left: 3px solid #25D366; background: rgba(0,0,0,.04); padding: 1px 8px; margin: 1px 0; border-radius: 3px; }
+  .bolha code { font-family: var(--mono); font-size: 12.5px; background: rgba(0,0,0,.05); border-radius: 4px; padding: 0 3px; }
+  .bolha .mono { font-family: var(--mono); font-size: 12.5px; }
+  .bolha .hora { display: block; text-align: right; font-size: 10.5px; color: #667781; margin-top: 2px; }
+  .bolha .vx { color: var(--primary); background: var(--primary-soft); border-radius: 4px; padding: 0 2px; }
+  .bolha .vx.ruim { color: var(--erro); background: var(--erro-soft); }
+  .bolha .img { margin: -4px -6px 6px; border-radius: 8px; overflow: hidden; background: var(--soft); }
+  .bolha .img img { display: block; width: 100%; aspect-ratio: 1280 / 488; object-fit: cover; }
+  .bolha .tit { font-weight: 700; margin-bottom: 2px; }
+  .bolha .rod { font-size: 12px; color: #667781; margin-top: 4px; }
+  .bolha .botoes { margin: 6px -9px -6px; border-top: 1px solid #E9EDEF; display: grid; }
+  .bolha .botoes span { text-align: center; color: #027EB5; font-weight: 600; font-size: 13.5px; padding: 9px 6px; border-top: 1px solid #E9EDEF; }
+  .bolha .botoes span:first-child { border-top: 0; }
+  .previa-nota { font-size: 12px; color: var(--muted); padding: 0 4px; margin: 0; }
+  .modos { display: flex; gap: 6px; }
+  .modos button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .modos button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  
+  .tipos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tipos button { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 11px; text-align: left; cursor: pointer; display: grid; gap: 3px; align-content: start; }
+  .tipos button b { font-size: 13.5px; display: flex; align-items: center; gap: 7px; }
+  .tipos button span { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .tipos button svg { color: var(--muted2); flex: none; }
+  .tipos button[aria-checked="true"] { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .tipos button[aria-checked="true"] svg { color: var(--primary); }
+  .tipo-fixo { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
+  .tipo-fixo b { color: var(--ink); }
+  .opc { grid-template-columns: 64px 1fr 34px; }
+  .opc input.id { font: 700 12.5px var(--mono); text-align: center; padding: 8px 4px; }
+  .opc .rm { border: 1px solid var(--line); background: var(--card); border-radius: 9px; height: 36px; cursor: pointer; color: var(--muted); font-size: 16px; }
+  .opc .rm:hover { color: var(--erro); border-color: #F2C4C4; }
+  .add { justify-self: start; border: 1px dashed #B9C6EE; background: transparent; color: var(--primary-2); border-radius: 10px; padding: 7px 12px; font-weight: 700; cursor: pointer; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: var(--primary); }
+  .dica { font-size: 12px; color: var(--muted); margin: 0; }
+  
+  .ao-tocar { font-size: 11px; font-weight: 700; color: #667781; text-transform: uppercase; letter-spacing: .05em; margin: 6px 4px 0; }
+  .folha { background: #fff; border-radius: 14px 14px 10px 10px; box-shadow: 0 -1px 0 #E9EDEF, 0 2px 6px rgba(11,20,26,.12); padding: 10px 12px 12px; display: grid; gap: 8px; font-size: 13.5px; color: #111B21; }
+  .folha .puxador { width: 34px; height: 4px; border-radius: 2px; background: #D1D7DB; justify-self: center; }
+  .folha .f-tit { font-weight: 700; text-align: center; font-size: 14px; }
+  .folha .f-perg { font-size: 12.5px; color: #54656F; font-weight: 600; }
+  .folha .f-op { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #F0F2F5; }
+  .folha .f-op small { display: block; color: #667781; font-size: 12px; }
+  .folha .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #8696A0; flex: none; }
+  .folha .f-op:first-of-type .radio.marca { border-color: #00A884; box-shadow: inset 0 0 0 3px #fff; background: #00A884; }
+  .folha .f-outro { border: 1px solid #D1D7DB; border-radius: 8px; padding: 7px 10px; color: #8696A0; font-size: 13px; }
+  .folha .f-enviar { background: #00A884; color: #fff; border-radius: 20px; text-align: center; font-weight: 700; padding: 9px; }
+  .folha .f-sec { font-size: 12px; color: #00A884; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  @media (max-width: 720px) { .tipos { grid-template-columns: 1fr 1fr; } }
+  #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
+  #toast.on { opacity: 1; transform: translateX(-50%); }
+  #toast.erro { background: var(--erro); }
+
+  @media (max-width: 1500px) { .ed-corpo { grid-template-columns: 1fr; } .previa { position: static; } .tel-chat { max-height: none; min-height: 0; } }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 220px minmax(0, 1fr); } .lista { position: static; max-height: 380px; } .editor { grid-column: 1 / -1; } }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .secoes, .lista { position: static; } .grade2 { grid-template-columns: 1fr; } .acoes .esq { margin-right: 0; } }
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root:root {
+  
+  --bg: #F6F8FB;
+  --panel: #FFFFFF; --painel: #FFFFFF; --surface: #FFFFFF; --sidebar-bg: #FFFFFF; --panel-bg: #FFFFFF; --sheet: #FFFFFF; --header-bg: #FFFFFF;
+  --panel-2: #F2F5FA; --painel2: #F2F5FA; --surface2: #F2F5FA; --input-bg: #FFFFFF; --input: #FFFFFF; --tag-bg: #EAF0FF;
+  
+  --border: #E3E6F1; --linha: #E3E6F1; --linha2: #D5DAEA;
+  
+  --text: #0E1726; --texto: #0E1726; --fg: #0E1726;
+  --text-dim: #5B6080; --fraco: #5B6080; --muted: #5B6080; --dim: #5B6080;
+  --text-dim2: #8A90AB; --fraco2: #8A90AB; --dim2: #8A90AB;
+  
+  --accent: #1F4FE0; --accent-hover: #1A3FB8; --save-btn: #1F4FE0;
+  --green: #0E9F6E; --green-hover: #0B8A5F; --verde: #0E9F6E; --verde2: #E6F7F0;
+  --red: #C2282D; --danger: #C2282D; --vermelho: #C2282D; --erro: #C2282D;
+  --yellow: #B45309; --warn: #B45309; --ouro: #B45309;
+  --cyan: #0B6BCB; --azul: #1F4FE0; --azul2: #EAF0FF; --info: #0B6BCB;
+  --purple: #6D4AE0; --roxo: #6D4AE0;
+  
+  --wa-bg: #EFEAE2; --wa-in: #FFFFFF; --wa-out: #D9FDD3;
+  
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --raio: 16px;
+  --tn-sombra: 0 1px 2px rgba(18, 20, 58, .06), 0 8px 24px -12px rgba(18, 20, 58, .18);
+  color-scheme: light;
+}
+body[data-tema="novo"] { background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+body[data-tema="novo"] button, body[data-tema="novo"] input, body[data-tema="novo"] select, body[data-tema="novo"] textarea { font-family: inherit; }
+body[data-tema="novo"] input, body[data-tema="novo"] select, body[data-tema="novo"] textarea { color: var(--text); }
+body[data-tema="novo"] ::placeholder { color: #8A90AB; }
+body[data-tema="novo"] :focus-visible { outline-color: #1F4FE0; }
+body[data-tema="novo"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+body[data-tema="novo"] ::-webkit-scrollbar-thumb { background: #D5DAEA; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+body[data-tema="novo"] ::-webkit-scrollbar-track { background: transparent; }
+</style>
+<style>.dn{display:flex;align-items:center;gap:2px;font:600 12.5px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;position:relative;flex-shrink:0;background:rgba(255,255,255,.045);padding:3px;border-radius:10px}.dn a,.dn button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;margin:0;border-radius:7px;border:0;background:none;color:#8696a0;text-decoration:none;cursor:pointer;white-space:nowrap;font:inherit;transition:background .12s,color .12s;box-shadow:none;width:auto;min-width:0}.dn a:hover,.dn button:hover,.dn button[aria-expanded="true"],.dn button.atual{color:#e9edef;background:rgba(255,255,255,.08)}.dn a:focus-visible,.dn button:focus-visible{outline:2px solid #53bdeb;outline-offset:1px}.dn a[aria-current="page"],.dn a[aria-current="page"]:hover{color:#04231c;background:#00a884;font-weight:700}.dn svg{flex-shrink:0}.dn-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:1000;min-width:260px;padding:6px;border-radius:12px;background:#1f2c34;border:1px solid #2f3f49;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none;flex-direction:column;gap:1px}.dn-pop.aberto{display:flex}.dn .dn-pop a{height:38px;width:100%;font-size:13.5px}.dn-pop small{margin-left:auto;padding-left:14px;color:#5f7280;font-weight:500;font-size:11px}.dn-pop hr{border:0;border-top:1px solid #2f3f49;margin:5px 4px}.dn .dn-so-estreito{display:none}.dn.so-icones>a span,.dn.so-icones>.dn-mais span{display:none}.dn.so-icones>a,.dn.so-icones>.dn-mais{padding:0 10px}.dn.compacto{background:none;padding:0}.dn.compacto>a,.dn.compacto>.dn-mais{display:none}.dn.compacto>.dn-so-estreito,.dn.compacto .dn-pop .dn-so-estreito{display:inline-flex}.dn.compacto .dn-pop hr.dn-so-estreito{display:block}.dn-bar{display:flex;align-items:center;gap:14px;padding:10px 18px;min-height:59px;box-sizing:border-box;background:#202c33;border-bottom:1px solid #2a3942;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}#topbar.dn-bar{padding:10px 18px;gap:14px;min-height:59px}.dn-bar .dn-logo,#topbar.dn-bar .logo{font-size:17px;font-weight:800;letter-spacing:-.2px;color:#00a884;white-space:nowrap;text-decoration:none}.dn-bar .dn-logo span,#topbar.dn-bar .logo span{color:#e9edef}.dn-bar .dn-sub,#topbar.dn-bar .subtitle{font-size:12px;font-weight:500;color:#8696a0;white-space:nowrap}.dn-bar .dn-esp{flex:1}.dn-bar>.dn{margin-left:auto}.dn-bar,#topbar.dn-bar{background:#fff;border-bottom:1px solid #E3E6F1;font-family:"Plus Jakarta Sans",system-ui,sans-serif}.dn{background:#F2F5FA;font-family:"Plus Jakarta Sans",system-ui,sans-serif}.dn a,.dn button{color:#5B6080}.dn a:hover,.dn button:hover,.dn button[aria-expanded="true"]{color:#0E1726;background:#E3E6F1}.dn a[aria-current="page"],.dn a[aria-current="page"]:hover{color:#fff;background:#1F4FE0}.dn-pop{background:#fff;border-color:#E3E6F1;box-shadow:0 14px 40px rgba(14,23,38,.18)}.dn-pop hr{border-top-color:#E3E6F1}.dn-pop small{color:#8A8FA8}.dn-bar .dn-logo,#topbar.dn-bar .logo{color:#0E1726}.dn-bar .dn-logo span,#topbar.dn-bar .logo span{color:#1F4FE0}.dn-bar .dn-sub,#topbar.dn-bar .subtitle{color:#5B6080}</style><meta name="robots" content="noindex"><style>html,body{overflow:hidden!important}*{animation:none!important;transition:none!important}.lista{overflow:hidden!important}</style></head>
+<body data-tema="novo" inert="">
+<div id="topbar" class="dn-bar">
+  <a class="logo">Dash<span>coins</span></a>
+  <div class="subtitle">Mensagens</div>
+  <div class="spacer"></div>
+  <nav class="dn" aria-label="Painéis da Dash"><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><span>Visão geral</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Atendimento</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M17 8h4M17 12h4M19 16h2"></path></svg><span>Fichas</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Analytics</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg><span>Divulgação</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg><span>Mensagens</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"></path></svg><span>Fluxo</span></a><a><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="16" width="7" height="5" rx="1.5"></rect><path d="M6.5 8v4.5a2 2 0 0 0 2 2h7a2 2 0 0 1 2 2"></path><path d="M17 4h4M19 2v4"></path></svg><span>Fluxo novo</span></a><button type="button" class="dn-mais" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"></circle><circle cx="12" cy="12" r="1.3"></circle><circle cx="19" cy="12" r="1.3"></circle></svg><span>Mais</span></button></nav>
+</div>
+
+<div class="emb">
+  <header class="cab">
+    <div>
+      <h1>Mensagens <b>do WhatsApp</b></h1>
+      <p>O que a Dash responde em cada passo do atendimento. Edite, veja como fica no celular e salve: vale na hora, sem reiniciar nada.</p>
+    </div>
+    <div class="cab-acoes">
+      <span class="estado" id="estado" aria-live="polite"></span>
+      <div class="seg" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">Português</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+      <button type="button" class="btn btn-p" id="salvarTudo" disabled="">Salvar alterações</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="cartao secoes" aria-label="Seções">
+      <div class="busca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" id="busca" placeholder="Buscar mensagem" aria-label="Buscar mensagens" value="">
+      </div>
+      <div id="secoes"><button class="sec" type="button" aria-current="false"><span>Primeiro contato</span><span class="n">3</span></button><button class="sec" type="button" aria-current="false"><span>Menu principal</span><span class="n">6</span></button><button class="sec" type="button" aria-current="true"><span>Compra</span><span class="n">15</span></button><button class="sec" type="button" aria-current="false"><span>Venda</span><span class="n">12</span></button><button class="sec" type="button" aria-current="false"><span>Pagamento e entrega</span><span class="n">8</span></button><button class="sec" type="button" aria-current="false"><span>Trade seguro</span><span class="n">6</span></button><button class="sec" type="button" aria-current="false"><span>Menu geral</span><span class="n">9</span></button><button class="sec" type="button" aria-current="false"><span>Site e códigos</span><span class="n">21</span></button><button class="sec" type="button" aria-current="false"><span>Avisos da conversa</span><span class="n">10</span></button><div class="sec-sep"></div><button class="sec fraca" type="button" aria-current="false"><span>Outras</span><span class="n">9</span></button></div>
+    </nav>
+
+    <section class="cartao lista" id="lista" aria-label="Mensagens da seção"><div class="lista-cab"><b>Compra</b><small>Comprar Tibia Coins pelo WhatsApp, passo a passo.</small></div><button class="item" type="button" data-k="compra.ask_quantity" aria-current="false"><div class="item-top"><b>Quantas coins?</b><span class="tag passo">Passo 1 de 4</span><span class="tag form">Opções</span></div><p>🪙 COMPRAR TIBIA COINS 250 TC por R$ 57,50 no PIX A partir de 500 TC o preço cai Quantas coins você quer, Jogador?</p></button><button class="item" type="button" data-k="compra.invalid_quantity_message" aria-current="false"><div class="item-top"><b>Quantidade inválida</b><span class="tag passo">Passo 1 de 4</span><span class="tag form">Opções</span></div><p>😿 QUANTIDADE INVÁLIDA Manda só o número Em múltiplos de 25 Ex.: 250, 1000 ou 2500.</p></button><button class="item" type="button" data-k="compra.ask_payment_message" aria-current="true"><div class="item-top"><b>Como vai pagar?</b><span class="tag passo">Passo 2 de 4</span><span class="tag form">Opções</span></div><p>💳 COMO PREFERE PAGAR? 1.000 TC PIX: R$ 198,00 Binance: US$ 44,00 ou € 39,20 Cartão: R$ 208,40 em até 12x, no site 1 → PIX 2 → Binance (USDT</p></button><button class="item" type="button" data-k="compra.invalid_payment_method_message" aria-current="false"><div class="item-top"><b>Pagamento inválido</b><span class="tag passo">Passo 2 de 4</span><span class="tag form">Opções</span></div><p>😿 NÃO ENTENDI, Jogador Escolhe como prefere pagar 1 → PIX 2 → Binance (USDT/EURC) 3 → Cartão (no site)</p></button><button class="item" type="button" data-k="compra.cartao_so_site_botao" aria-current="false"><div class="item-top"><b>Escolheu cartão</b><span class="tag passo">Passo 2 de 4</span><span class="tag botao">Botão</span></div><p>💳 CARTÃO É PELO SITE 1.000 TC R$ 208,40 em até 12x Você paga sozinho, sem esperar atendente Toque no botão abaixo. Prefere aqui? Responde 1</p></button><button class="item" type="button" data-k="compra.cartao_so_site" aria-current="false"><div class="item-top"><b>Escolheu cartão (reserva)</b><span class="tag passo">Passo 2 de 4</span></div><p>💳 CARTÃO É PELO SITE 1.000 TC R$ 208,40 em até 12x Você paga sozinho, sem esperar atendente dashcoins.com.br/#comprar?q=1000&amp;m=cartao Prefe</p></button><button class="item" type="button" data-k="compra.ask_character_primeira" aria-current="false"><div class="item-top"><b>Nome do personagem (1ª compra)</b><span class="tag passo">Passo 3 de 4</span><span class="tag form">Opções</span></div><p>👤 QUAL O NOME DO SEU PERSONAGEM? Ele recebe as 1.000 TC PIX · 198,00 Escreve aqui embaixo, igual ao do jogo.</p></button><button class="item" type="button" data-k="compra.ask_character_message" aria-current="false"><div class="item-top"><b>Qual personagem?</b><span class="tag passo">Passo 3 de 4</span><span class="tag form">Opções</span></div><p>👤 QUEM RECEBE AS COINS? 1.000 TC PIX · 198,00 Manda o nome igual ao do jogo.</p></button><button class="item" type="button" data-k="compra.invalid_character_name_message" aria-current="false"><div class="item-top"><b>Personagem não encontrado</b><span class="tag passo">Passo 3 de 4</span><span class="tag form">Opções</span></div><p>😿 PERSONAGEM NÃO ACHADO Não achei Nome Exemplo no Tibia Confere a grafia e manda de novo Se o nome estiver certo, manda igual outra vez que</p></button><button class="item" type="button" data-k="compra.confirm_character_message" aria-current="false"><div class="item-top"><b>Confirma o personagem</b><span class="tag passo">Passo 3 de 4</span><span class="tag form">Opções</span></div><p>👤 É ESSE PERSONAGEM? Nome Exemplo Level 312 Elite Knight · Antica 1 → Sim, é esse └ Não é? Digita o nome certo</p></button><button class="item" type="button" data-k="compra.overview_message_pix" aria-current="false"><div class="item-top"><b>Resumo · PIX</b><span class="tag passo">Passo 4 de 4</span><span class="tag form">Opções</span></div><p>🧾 CONFERE O PEDIDO 1.000 TC Para Nome Exemplo PIX · R$ 198,00 Confirmando, um atendente te passa o PIX na hora. 1 → Confirmar 2 → Cancelar</p></button><button class="item" type="button" data-k="compra.overview_message_binance" aria-current="false"><div class="item-top"><b>Resumo · Binance</b><span class="tag passo">Passo 4 de 4</span><span class="tag form">Opções</span></div><p>🧾 CONFERE O PEDIDO 1.000 TC Para Nome Exemplo Binance · US$ 44,00 ou € 39,20 Confirmando, um atendente te passa os dados da Binance. 1 → Co</p></button><button class="item" type="button" data-k="compra.invalid_response_message" aria-current="false"><div class="item-top"><b>Não entendi (sim/não)</b><span class="tag passo">Passo 3–4</span><span class="tag form">Opções</span></div><p>😿 NÃO ENTENDI 1 pra sim 2 pra não</p></button><button class="item" type="button" data-k="compra.wait_attendant_message_pix" aria-current="false"><div class="item-top"><b>Pedido feito · PIX</b><span class="tag botao">Card</span></div><p>✅ PEDIDO FEITO, Jogador! 1.000 TC Para Nome Exemplo PIX · R$ 198,00 Um atendente já vem te passar o PIX. Pagou? Manda o print do comprovante</p></button><button class="item" type="button" data-k="compra.wait_attendant_message_binance" aria-current="false"><div class="item-top"><b>Pedido feito · Binance</b><span class="tag botao">Card</span></div><p>✅ PEDIDO FEITO, Jogador! 1.000 TC Para Nome Exemplo Binance · US$ 44,00 ou € 39,20 Um atendente já vem te passar os dados da Binance. Pagou?</p></button></section>
+
+    <section class="editor" id="editor" aria-label="Editar mensagem">
+      
+      <div class="cartao" id="edCartao">
+        <div class="ed-cab">
+          <div>
+            <h2 id="edNome">Como vai pagar?</h2>
+            <div class="chave" id="edChave">compra.ask_payment_message</div>
+            
+          </div>
+          <div class="vars" id="edTags"><span class="tag passo">Passo 2 de 4</span><span class="tag form">Opções</span></div>
+        </div>
+        <div class="ed-corpo">
+          <div style="display:grid;gap:14px;align-content:start;min-width:0">
+            <div class="campo">
+              <label for="edTexto">Texto da mensagem</label>
+              <div class="ferr" role="toolbar" aria-label="Formatação">
+                <button type="button" data-f="*"><b>B</b></button>
+                <button type="button" data-f="_"><i>I</i></button>
+                <button type="button" data-f="~"><s>S</s></button>
+                <button type="button" data-f="```" style="font-family:var(--mono);font-size:12px">{ }</button>
+                <span class="div"></span>
+                <button type="button" data-ins="· ">· Lista</button>
+                <button type="button" data-ins="&gt; ">❝</button>
+              </div>
+              <textarea class="texto" id="edTexto" spellcheck="true" placeholder="" style="min-height: 214px; height: 214px; overflow: hidden;">💳 COMO PREFERE PAGAR?
+
+&gt; *{quantity} TC*
+&gt; PIX: *R$ {price}*
+&gt; Binance: *US$ {price_usd}* ou *€ {price_eur}*
+&gt; Cartão: *R$ {price_credito}* em até 12x, no site
+
+*1* ```→ PIX```
+*2* ```→ Binance (USDT/EURC)```
+*3* ```→ Cartão (no site)```</textarea>
+              <div class="info-linha"><span id="edConta">238 caracteres · 10 linhas</span><span>Ctrl+S salva tudo</span></div>
+            </div>
+            <div id="edAvisos" style="display:grid;gap:8px"></div>
+            <div class="campo">
+              <span class="rot">Variáveis (toque pra inserir)</span>
+              <div class="vars" id="edVars"><button class="var" type="button">{quantity}</button><button class="var" type="button">{price}</button><button class="var" type="button">{price_usd}</button><button class="var" type="button">{price_eur}</button><button class="var" type="button">{price_credito}</button><button class="var" type="button">{user}</button><button class="var" type="button">{compra_250_brl}</button></div>
+            </div>
+            <div class="grupo" id="edTipo">
+              <h3>Tipo da mensagem</h3>
+              <div class="tipos" id="tipos" role="radiogroup" aria-label="Tipo da mensagem">
+                <button type="button" role="radio" data-tipo="texto" aria-checked="false"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Texto</b><span>Mensagem comum. O cliente responde digitando.</span></button>
+                <button type="button" role="radio" data-tipo="opcoes" aria-checked="true"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="7" r="2"></circle><circle cx="6" cy="17" r="2"></circle><path d="M11 7h9M11 17h9"></path></svg>Opções</b><span>Formulário que abre por cima da conversa, com as escolhas.</span></button>
+                <button type="button" role="radio" data-tipo="lista" aria-checked="false"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>Lista</b><span>Botão "Ver opções" que abre uma lista (até 10).</span></button>
+                <button type="button" role="radio" data-tipo="botao" aria-checked="false"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>Botão de link</b><span>Foto da Dash e 1 botão que abre o site.</span></button>
+              </div>
+              
+              <div id="cfgOpcoes" style="display:grid;gap:12px">
+                <div class="grade2">
+                  <div class="campo"><label for="fmTitulo">Título</label><input id="fmTitulo" maxlength="60" value="Forma de pagamento"></div>
+                  <div class="campo"><label for="fmRodape">Rodapé</label><input id="fmRodape" maxlength="60" placeholder="dashcoins.com.br" value="Compra · passo 2 de 4"></div>
+                </div>
+                <div class="campo"><label for="fmPergunta" id="fmPerguntaRot">Pergunta (em cima das opções)</label><input id="fmPergunta" maxlength="200" value="Como você vai pagar?"></div>
+                <div class="campo">
+                  <span class="rot">Opções · número que o bot recebe e o nome que o cliente vê</span>
+                  <div id="fmOpcoes" style="display:grid;gap:6px"><div class="opc"><input class="id" maxlength="12" aria-label="Número da opção 1" value="1"><input maxlength="60" aria-label="Nome da opção 1" value="PIX (R$)"><button class="rm" type="button">×</button></div><div class="opc"><input class="id" maxlength="12" aria-label="Número da opção 2" value="2"><input maxlength="60" aria-label="Nome da opção 2" value="Binance (USDT/EURC)"><button class="rm" type="button">×</button></div><div class="opc"><input class="id" maxlength="12" aria-label="Número da opção 3" value="3"><input maxlength="60" aria-label="Nome da opção 3" value="Cartão (no site)"><button class="rm" type="button">×</button></div></div>
+                  
+                  <button type="button" class="add" id="fmAdd">+ Adicionar opção</button>
+                </div>
+                <label class="check" id="fmOutroRot"><input type="checkbox" id="fmOutro" value="on"> Deixar o cliente digitar outra resposta</label>
+                <p class="dica">As linhas de opção do texto (<code>*1* ```→ …```</code>) não aparecem no formulário nem na lista: são a reserva pra quando não abre no aparelho.</p>
+              </div>
+              
+            </div>
+          </div>
+          <aside class="previa" aria-label="Prévia no WhatsApp">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px">
+              <span class="rot">Como fica no celular</span>
+              <div class="modos" id="modos">
+                <button type="button" data-modo="form" aria-pressed="true">Como chega</button>
+                <button type="button" data-modo="texto" aria-pressed="false">Se não abrir</button>
+              </div>
+            </div>
+            <div class="tel">
+              <div class="tel-cab"><img src="data:image/webp;base64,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" alt=""><div><b>Dash</b><small>online</small></div></div>
+              <div class="tel-chat" id="telChat"><div class="bolha"><div class="tit">Forma de pagamento</div><div class="linha">💳 COMO PREFERE PAGAR?</div><div class="linha"></div><div class="linha cita"><b><span class="vx">1.000</span> TC</b></div><div class="linha cita">PIX: <b>R$ <span class="vx">198,00</span></b></div><div class="linha cita">Binance: <b>US$ <span class="vx">44,00</span></b> ou <b>€ <span class="vx">39,20</span></b></div><div class="linha cita">Cartão: <b>R$ <span class="vx">208,40</span></b> em até 12x, no site</div><div class="rod">Compra · passo 2 de 4</div><span class="hora">14:32</span><div class="botoes"><span>☰ Como você vai pagar?</span></div></div><div class="ao-tocar">Ao tocar, abre:</div><div class="folha"><div class="puxador"></div><div class="f-tit">Forma de pagamento</div><div class="f-perg">Como você vai pagar?</div><div class="f-op"><div><span>PIX (R$)</span></div><span class="radio marca"></span></div><div class="f-op"><div><span>Binance (USDT/EURC)</span></div><span class="radio"></span></div><div class="f-op"><div><span>Cartão (no site)</span></div><span class="radio"></span></div><div class="f-enviar">Enviar</div></div></div>
+            </div>
+            <p class="previa-nota">Variáveis com valores de exemplo (os preços são os de verdade).</p>
+          </aside>
+        </div>
+        <div class="acoes">
+          <div class="esq"><button type="button" class="btn" id="edDesfazer" disabled="">Desfazer</button></div>
+          <button type="button" class="btn" id="edTestar">Testar no meu WhatsApp</button>
+          <button type="button" class="btn btn-p" id="edSalvar" disabled="">Salvar esta</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+
+
+
+
+</body></html>
