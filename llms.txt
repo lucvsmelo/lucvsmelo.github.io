@@ -10,6 +10,8 @@
 - What he does: mobile app and website UI, user flows, clickable prototypes, checkout and payment flows, conversational design for WhatsApp chatbots, brand identity and logos
 - Tools: Figma, FigJam, HTML/CSS, Wix, WordPress, Shopify, Adobe Creative Cloud
 - Contact: lucvsmelo@gmail.com, https://www.linkedin.com/in/lucvsmelo/
+- Freelance: https://www.fiverr.com/lucvsmelo
+- Résumé (PDF): https://lucvsmelo.github.io/cv/Lucas-Melo-Resume.pdf (English), https://lucvsmelo.github.io/cv/Lucas-Melo-Curriculo.pdf (Portuguese)
 - Code: https://github.com/lucvsmelo
 
 ## Case studies
@@ -20,7 +22,7 @@
 
 ## Resumo em português
 
-Lucas Melo é product designer UI/UX em Curitiba (PR), aberto a trabalho remoto. Fala português (nativo), inglês (avançado) e espanhol (intermediário). Trabalha no Figma e no FigJam e desenha UI de app mobile e de site, fluxos de checkout e pagamento, chatbots de WhatsApp e identidade visual. Procura vaga de product designer pleno e faz projetos freelance. Contato: lucvsmelo@gmail.com ou LinkedIn (linkedin.com/in/lucvsmelo).
+Lucas Melo é product designer UI/UX em Curitiba (PR), aberto a trabalho remoto. Fala português (nativo), inglês (avançado) e espanhol (intermediário). Trabalha no Figma e no FigJam e desenha UI de app mobile e de site, fluxos de checkout e pagamento, chatbots de WhatsApp e identidade visual. Procura vaga de product designer pleno e faz projetos freelance. Contato: lucvsmelo@gmail.com, LinkedIn (linkedin.com/in/lucvsmelo) ou Fiverr (fiverr.com/lucvsmelo). Currículo em PDF: https://lucvsmelo.github.io/cv/Lucas-Melo-Curriculo.pdf
 
 ## Optional
 
