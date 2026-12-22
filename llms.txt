@@ -1,0 +1,28 @@
+# Lucas Melo (Lucas de Melo Alexandre)
+
+> UI/UX and product designer based in Curitiba, Brazil (UTC-3), open to remote work. Self-taught, he designed, built and ran three products of his own, from brand and first sketch to checkout and payments. Looking for a mid-level product designer role, and takes freelance UI projects for mobile apps and websites.
+
+## At a glance
+
+- Role: end-to-end UI/UX and product designer
+- Location: Curitiba, Paraná, Brazil; open to remote work
+- Languages: Portuguese (native), English (advanced), Spanish (intermediate)
+- What he does: mobile app and website UI, user flows, clickable prototypes, checkout and payment flows, conversational design for WhatsApp chatbots, brand identity and logos
+- Tools: Figma, FigJam, HTML/CSS, Wix, WordPress, Shopify, Adobe Creative Cloud
+- Contact: lucvsmelo@gmail.com, https://www.linkedin.com/in/lucvsmelo/
+- Code: https://github.com/lucvsmelo
+
+## Case studies
+
+- [Dashcoins](https://lucvsmelo.github.io/#dashcoins): marketplace for buying and selling Tibia Coins (2024 to December 2026). Moved ordering from manual chats to a five-step WhatsApp bot, then to a website checkout with a price calculator, three visible order stages and a Pix QR code generated on the page, with live delivery. Solo: brand, interface, bot, payments and operations. 183 completed transactions on the site alone (public counter); most sales happened on WhatsApp.
+- [SMURFBANK](https://lucvsmelo.github.io/#smurfbank): store for ready-to-play League of Legends accounts, built on Wix (2020 to 2022). Login details were sent automatically the moment payment cleared, so it sold around the clock with no one on duty. Solo: brand, site, catalog, pricing and support. Over 100 sales across the site and WhatsApp; the site alone brought in R$ 6,371.
+- [NEKO Project](https://lucvsmelo.github.io/#neko): WhatsApp assistant for group chats (2020 to 2022) that made stickers, sped-up audio and downloads by command, with a Discord community, a dashboard at nekojoin.com and a paid subscription. It started as Cat Sticker. Brand, site, product, bot and dashboard, with a colleague. The bot reached over 1 million people on WhatsApp.
+
+## Resumo em português
+
+Lucas Melo é product designer UI/UX em Curitiba (PR), aberto a trabalho remoto. Fala português (nativo), inglês (avançado) e espanhol (intermediário). Trabalha no Figma e no FigJam e desenha UI de app mobile e de site, fluxos de checkout e pagamento, chatbots de WhatsApp e identidade visual. Procura vaga de product designer pleno e faz projetos freelance. Contato: lucvsmelo@gmail.com ou LinkedIn (linkedin.com/in/lucvsmelo).
+
+## Optional
+
+- [Portfolio, Portuguese](https://lucvsmelo.github.io/)
+- [Portfolio, English](https://lucvsmelo.github.io/?lang=en)
