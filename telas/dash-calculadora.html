@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js-rev" style="--topo-h: 73px;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calculadora da Dashcoins</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FFFFFF; --card: #FFFFFF; --ink: #0E1726; --muted: #5B6080; --line: #E3E6F1; --soft: #F2F5FA; --primary: #1F4FE0; --primary-2: #1A3FB8; --primary-soft: #EAF0FF; --on-primary: #FFFFFF; --coin: #F2A900; --ok: #0E9F6E; --ok-soft: #E6F7F0; --r: 16px; --r-s: 10px; --sombra: 0 1px 2px rgba(18, 20, 58, .06), 0 8px 24px -12px rgba(18, 20, 58, .18); --fonte: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --largura: 1180px; }
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: var(--bg); color: var(--ink); font: 400 16px / 1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.embrulho { width: 100%; max-width: var(--largura); margin: 0px auto; padding: 0px 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0px 22px; border-radius: 12px; border: 1px solid transparent; font: 700 15px / 1 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; white-space: nowrap; }
+.btn-p { background: var(--primary); color: var(--on-primary); box-shadow: rgba(58, 54, 240, 0.8) 0px 8px 20px -10px; }
+.btn-p:hover { background: var(--primary-2); }
+.btn:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: rgba(58, 54, 240, 0.35) solid 3px; outline-offset: 2px; }
+.hero { padding: 56px 0px 72px; }
+.hero .embrulho { display: grid; grid-template-columns: minmax(0px, 1.05fr) minmax(0px, 0.95fr); gap: 56px; align-items: center; }
+.calc { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--sombra); padding: 18px; max-width: 560px; }
+.abas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--soft); border-radius: 12px; padding: 4px; }
+.abas button { height: 42px; border: 0px; border-radius: 9px; background: transparent; font: 700 15px "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--muted); cursor: pointer; }
+.abas button[aria-selected="true"] { background: var(--card); color: var(--primary); box-shadow: rgba(18, 20, 58, 0.12) 0px 1px 3px; }
+.campos { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: end; gap: 10px; margin-top: 16px; }
+.campo label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.caixa { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: rgb(251, 251, 254); height: 56px; padding: 0px 14px; gap: 8px; }
+.caixa:focus-within { border-color: var(--primary); background: rgb(255, 255, 255); }
+.caixa input { flex: 1 1 0%; min-width: 0px; border: 0px; background: transparent; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 800; font-stretch: normal; font-size: 22px; line-height: normal; font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); outline: none; }
+.caixa span { font-weight: 700; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.caixa .moeda-tc { display: inline-flex; align-items: center; gap: 6px; }
+.metodos { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.metodos button { height: 36px; padding: 0px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: 700 13.5px "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--muted); cursor: pointer; }
+.metodos button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.calc-pe { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+.calc .info { font-size: 13px; color: var(--muted); }
+.calc .info b { color: var(--ok); }
+@media (max-width: 1020px){.hero .embrulho { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }
+.btn, .comu { transition: none; }
+}
+body { background: rgb(246, 248, 251); }
+.hero { background: linear-gradient(rgb(255, 255, 255) 0%, rgb(246, 248, 251) 100%); border-bottom: 1px solid var(--line); padding: 64px 0px 72px; }
+.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 470px; gap: 64px; }
+.calc { margin-top: 0px; max-width: none; padding: 24px; border-radius: 22px; box-shadow: rgba(14, 23, 38, 0.05) 0px 1px 2px, rgba(14, 23, 38, 0.28) 0px 24px 48px -24px; border-color: var(--line); }
+.pacotes-rap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.pacotes-rap button { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: rgb(255, 255, 255); font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 700; font-stretch: normal; font-size: 14px; line-height: normal; font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); cursor: pointer; }
+.pacotes-rap button:hover { border-color: var(--primary); }
+.pacotes-rap button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.campos { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+.caixa { height: 60px; }
+.caixa input { font-size: 24px; }
+.calc-pe { display: block; margin-top: 12px; }
+.calc-pe .btn { width: 100%; height: 56px; font-size: 17px; margin-top: 12px; }
+.calc .info { display: block; text-align: center; }
+.abas { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1020px){.hero .embrulho, .ao-vivo { grid-template-columns: 1fr; }
+}
+.pacotes-rap { margin-top: 18px; }
+.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 420px; gap: 56px; }
+.calc { padding: 20px; }
+.caixa { height: 54px; }
+.caixa input { font-size: 22px; }
+.calc-pe .btn { height: 52px; font-size: 16px; }
+@media (max-width: 1100px){.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 380px; gap: 40px; }
+}
+@media (min-width: 761px) and (max-width: 1020px){.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 350px; gap: 28px; }
+}
+@media (max-width: 760px){.embrulho { max-width: 600px; }
+.hero .embrulho, .ao-vivo { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 760px){}
+@media (max-width: 560px){}
+@media (max-width: 560px){}
+@media (max-width: 900px){.hero .embrulho { grid-template-columns: 1fr; gap: 32px; max-width: 600px; }
+}
+.campos { grid-template-columns: minmax(0px, 1fr); }
+.campos > * { min-width: 0px; }
+.hero { position: relative; overflow: hidden; min-height: calc(100svh - var(--topo-h, 73px)); display: flex; align-items: center; --onda-h: clamp(100px, 18vh, 190px); padding: 12px 0 var(--onda-h); border-bottom: 0px; background: linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 55%, rgb(243, 246, 255) 100%); }
+.hero > .embrulho { width: 100%; position: relative; z-index: 2; }
+@media (max-width: 900px){.hero { min-height: 0px; padding-bottom: 130px; }
+}
+.calc .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.calc .caixa { height: 54px; }
+.calc .caixa input { font-size: 21px; }
+.cx-rot { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin: 12px 0px 6px; }
+.calc .campos label { font-size: 12.5px; }
+.calc .caixa.txt { height: 48px; }
+.calc .caixa.txt input { font-size: 16px; font-weight: 700; }
+.cx-pico { color: var(--muted); flex-shrink: 0; }
+.cx-nota { font-size: 12.5px; color: var(--muted); margin: 5px 0px 0px; min-height: 0px; }
+.cx-nota:empty { display: none; }
+.calc .metodos { margin-top: 12px; }
+.calc-pe .btn { margin-top: 10px; }
+.cx-selos { list-style: none; margin: 12px 0px 0px; padding: 0px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.cx-selos li { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cx-selos svg { color: var(--ok); }
+@media (max-width: 420px){.calc .campos { grid-template-columns: 1fr; }
+}
+:root { --largura: 1680px; --respiro: clamp(20px, 5vw, 88px); }
+.embrulho { padding: 0 var(--respiro); }
+.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 440px; gap: clamp(40px, 6vw, 120px); }
+@media (max-width: 1100px){.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 380px; gap: 40px; }
+}
+.cx-passo { display: flex; flex-direction: column; gap: 2px; margin-left: 2px; }
+.cx-passo button { width: 26px; height: 20px; display: grid; place-items: center; padding: 0px; border: 1px solid var(--line); border-radius: 6px; background: rgb(255, 255, 255); color: var(--primary); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.cx-passo button:hover { background: var(--primary-soft); border-color: var(--primary); }
+.cx-passo button:active { transform: translateY(1px); }
+.hero .calc { padding: 28px; }
+.hero .calc .pacotes-rap { margin-top: 18px; }
+.hero .calc .campos { margin-top: 18px; gap: 12px; }
+.hero .calc .cx-rot { margin: 16px 0px 8px; }
+.cx-nota, .cx-nota:empty { display: block; height: 18px; min-height: 18px; margin: 6px 0px 0px; line-height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero .calc .metodos { margin-top: 14px; }
+.hero .calc .calc-pe { margin-top: 16px; }
+.hero .calc .cx-selos { margin-top: 14px; }
+@media (max-height: 820px) and (min-width: 901px){.hero { padding-bottom: calc(var(--onda-h) * .62); }
+.hero .calc { padding: 22px 24px; }
+.hero .calc .pacotes-rap { margin-top: 14px; }
+.hero .calc .campos { margin-top: 14px; }
+.hero .calc .cx-rot { margin: 12px 0px 6px; }
+.hero .calc .caixa { height: 50px; }
+.hero .calc .caixa.txt { height: 46px; }
+.hero .calc .calc-pe { margin-top: 12px; }
+}
+.hero { flex-direction: column; align-items: stretch; padding: 12px 0px 0px; --onda-z: 110px; }
+.hero > .embrulho { flex: 1 1 0%; align-content: center; z-index: 3; }
+@media (max-height: 820px) and (min-width: 901px){.hero { --onda-z: 90px; }
+}
+@media (max-width: 900px){.hero { padding-bottom: 0px; }
+}
+@media (max-height: 860px) and (min-width: 901px){.hero { --onda-z: 86px; }
+}
+@media (max-width: 760px){.hero .embrulho { grid-template-columns: 1fr; gap: 28px; }
+.hero .calc { width: 100%; max-width: none; }
+}
+@media (max-width: 1020px){.hero .embrulho { grid-template-columns: 1fr; gap: 28px; }
+.hero .calc { width: 100%; max-width: 560px; justify-self: center; }
+}
+@media (min-width: 1021px) and (max-width: 1100px){.hero .embrulho { grid-template-columns: minmax(0px, 1fr) 420px; gap: 36px; }
+}
+@media (max-width: 1020px){.hero .embrulho { grid-template-columns: minmax(0px, 1fr); }
+}
+html { scroll-padding-top: 88px; }
+.calc { position: relative; }
+.hero, .hero-pm { --onda-z: 110px; }
+.hero { min-height: calc(100svh - var(--topo-h, 73px)); padding: 12px 0 calc(var(--onda-z) + 12px); }
+@media (max-height: 860px) and (min-width: 901px){.hero, .hero-pm { --onda-z: 86px; }
+}
+@media (max-width: 900px){.hero { min-height: 0px; padding-bottom: calc(var(--onda-z) + 24px); }
+.hero, .hero-pm { --onda-z: 80px; }
+}
+@media (max-width: 560px){.calc .campos .caixa { padding: 0px 10px; gap: 5px; }
+.calc .campos .caixa .moeda-tc { font-size: 14px; font-weight: 700; color: var(--muted); }
+.calc .campos .caixa input { font-size: 20px; }
+.calc .cx-passo { margin-left: 0px; }
+}
+@media (max-width: 360px){.calc .campos .caixa input { font-size: 18px; }
+.calc .cx-passo button { width: 24px; }
+}
+
+html,body{min-height:0!important;height:auto!important;background:#F3F6FE!important}body{padding:18px!important;margin:0}body :has(#calculadora){background:none!important;padding:0!important;margin:0!important}#calculadora{margin:0 auto!important;max-width:440px}button,a,input{pointer-events:none}.pacotes-rap button{pointer-events:auto;cursor:pointer}
+*,*::before,*::after{animation-play-state:running}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<main>
+  <section class="hero">
+    <div class="embrulho">
+      
+      <div class="calc" id="calculadora">
+       <div id="cxForm">
+        <div class="abas" role="tablist" aria-label="Comprar ou vender">
+          <button tabindex="-1" type="button" role="tab" data-modo="compra" aria-selected="true" tabindex="-1">Comprar</button>
+          <button tabindex="-1" type="button" role="tab" data-modo="venda" aria-selected="false" tabindex="-1">Vender</button>
+        </div>
+        <div class="pacotes-rap" role="group" aria-label="Pacotes">
+          <button type="button" data-q="250" aria-pressed="false" tabindex="-1">250</button><button type="button" data-q="500" aria-pressed="false" tabindex="-1">500</button><button type="button" data-q="1000" aria-pressed="true" tabindex="-1">1.000</button><button type="button" data-q="2000" aria-pressed="false" tabindex="-1">2.000</button><button type="button" data-q="5000" aria-pressed="false" tabindex="-1">5.000</button>
+        </div>
+        
+        
+        <div class="campos">
+          <div class="campo"><label for="cTc" id="rotTc">Você recebe</label>
+            <div class="caixa"><input tabindex="-1" id="cTc" inputmode="numeric" maxlength="9" value="1.000" readonly="" tabindex="-1"><span class="moeda-tc">TC</span><span class="cx-passo"><button tabindex="-1" type="button" data-passo-tc="25" aria-label="Mais 25 TC" tabindex="-1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button tabindex="-1" type="button" data-passo-tc="-25" aria-label="Menos 25 TC" tabindex="-1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></span></div></div>
+          <div class="campo"><label for="cValor" id="rotValor">Você paga</label>
+            <div class="caixa"><input tabindex="-1" id="cValor" inputmode="decimal" value="198,00" readonly="" tabindex="-1"><span id="cMoeda">R$</span></div></div>
+        </div>
+        <div class="cx-per" id="cxPerBloco">
+          <label for="cxPer" class="cx-rot" id="cxPerRot">Personagem que recebe</label>
+          <div class="caixa txt"><svg class="cx-pico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><input tabindex="-1" id="cxPer" spellcheck="false" maxlength="30" placeholder="Nome exato no Tibia" value="" readonly="" tabindex="-1"></div>
+          <p class="cx-nota" id="cxPerNota"></p>
+          
+        </div>
+        
+        
+        <div class="metodos" role="group" aria-label="Forma de pagamento">
+          <button tabindex="-1" type="button" data-metodo="PIX" aria-pressed="true" tabindex="-1">PIX</button>
+          <button tabindex="-1" type="button" data-metodo="Binance" aria-pressed="false" tabindex="-1">Binance</button>
+          <button tabindex="-1" type="button" data-metodo="Crédito" aria-pressed="false" tabindex="-1">Crédito</button>
+        </div>
+        
+        
+        
+        
+        
+        <div class="calc-pe"><span class="info" id="cInfo">✓ <b>Combo Caçador</b> −2,9%</span><a tabindex="-1" class="btn btn-p" id="cIr">Gerar PIX de R$ 198,00</a></div>
+        <ul class="cx-selos">
+          <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Pagamento seguro</li>
+          <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>Menos de 5 min</li>
+          <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Entrega ao vivo</li>
+        </ul>
+       </div>
+
+       
+       
+
+       
+       
+
+       
+       
+      </div>
+    </div>
+    
+  </section>
+
+  
+  
+
+  
+
+  
+  
+
+  
+
+  
+
+  
+  
+
+  
+  
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+// Valores calculados pelo código original da loja para cada pacote
+const P={"250":{"tc":"250","v":"51,00","i":"Entrega em menos de 5 min, ao vivo.","b":"Gerar PIX de R$ 51,00"},"500":{"tc":"500","v":"99,80","i":"✓ <b>Combo Aventureiro</b> −2,2%","b":"Gerar PIX de R$ 99,80"},"1000":{"tc":"1.000","v":"198,00","i":"✓ <b>Combo Caçador</b> −2,9%","b":"Gerar PIX de R$ 198,00"},"2000":{"tc":"2.000","v":"396,00","i":"+500 TC = <b>Combo Veterano −3,9%</b>","b":"Gerar PIX de R$ 396,00"},"5000":{"tc":"5.000","v":"975,00","i":"✓ <b>Combo Guild</b> −4,4%","b":"Gerar PIX de R$ 975,00"}};
+const $=s=>document.querySelector(s),B=[...document.querySelectorAll('.pacotes-rap button')];
+B.forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.q];B.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cTc').value=p.tc;$('#cValor').value=p.v;$('#cInfo').innerHTML=p.i;$('#cIr').textContent=p.b}));
+</script>
+</body>
+</html>

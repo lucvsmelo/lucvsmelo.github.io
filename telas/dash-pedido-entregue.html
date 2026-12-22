@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página do pedido da Dashcoins (dados de exemplo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FFFFFF; --card: #FFFFFF; --ink: #0E1726; --muted: #5B6080; --line: #E3E6F1; --soft: #F2F5FA; --primary: #1F4FE0; --primary-2: #1A3FB8; --primary-soft: #EAF0FF; --on-primary: #FFFFFF; --coin: #F2A900; --ok: #0E9F6E; --ok-soft: #E6F7F0; --r: 16px; --r-s: 10px; --sombra: 0 1px 2px rgba(18, 20, 58, .06), 0 8px 24px -12px rgba(18, 20, 58, .18); --fonte: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --largura: 1180px; }
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: var(--bg); color: var(--ink); font: 400 16px / 1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.embrulho { width: 100%; max-width: var(--largura); margin: 0px auto; padding: 0px 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0px 22px; border-radius: 12px; border: 1px solid transparent; font: 700 15px / 1 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; white-space: nowrap; }
+.btn-c { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-c:hover { border-color: var(--primary); color: var(--primary); }
+.btn:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: rgba(58, 54, 240, 0.35) solid 3px; outline-offset: 2px; }
+.topo { position: sticky; top: 0px; z-index: 20; background: rgba(245, 246, 251, 0.97); border-bottom: 1px solid transparent; }
+.topo .embrulho { display: flex; align-items: center; gap: 28px; height: 72px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.marca b { color: var(--primary); }
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }
+.btn, .comu { transition: none; }
+}
+body { background: rgb(246, 248, 251); }
+.topo { background: rgba(255, 255, 255, 0.92); }
+@media (max-width: 760px){.embrulho { max-width: 600px; }
+}
+@media (max-width: 760px){}
+.marca .logo { width: 30px; height: 30px; color: var(--primary); flex-shrink: 0; }
+@media (max-width: 560px){}
+.marca .logo { width: 40px; height: 31px; }
+@media (max-width: 560px){}
+.marca .logo { width: 31px; height: 31px; }
+.cx-chip { font-weight: 800; font-size: 12px; padding: 6px 11px; border-radius: 999px; white-space: nowrap; background: var(--soft); color: var(--muted); }
+.cx-chip.ok { background: var(--ok-soft); color: var(--ok); }
+.topo { background: rgba(255, 255, 255, 0.97); backdrop-filter: none; }
+:root { --largura: 1680px; --respiro: clamp(20px, 5vw, 88px); }
+.embrulho { padding: 0 var(--respiro); }
+@media (max-width: 480px){.topo .embrulho { gap: 12px; }
+}
+@media (max-width: 360px){.marca span { font-size: 17px; }
+}
+html { scroll-padding-top: 88px; }
+.pg { padding: 40px 0px 0px; }
+@media (max-width: 760px){.pg { padding-top: 24px; }
+.topo .embrulho { gap: 12px; }
+}
+.ped { padding: 40px 0px 64px; }
+.ped .embrulho { max-width: 620px; }
+.ped-caixa { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--sombra); padding: 24px; display: grid; gap: 20px; }
+.ped-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ped-cab small { display: block; color: var(--muted); font-weight: 700; font-size: 13px; }
+.ped-cab b { font-size: 26px; letter-spacing: 0.02em; }
+.ped-resumo { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 14px; padding: 14px 16px; font-weight: 700; }
+.ped-resumo img { width: 28px; height: 28px; flex-shrink: 0; }
+.ped-resumo span { color: var(--muted); font-weight: 600; }
+.ped-passos { list-style: none; margin: 0px; padding: 0px; display: grid; }
+.ped-passos li { position: relative; display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding-bottom: 22px; }
+.ped-passos li:last-child { padding-bottom: 0px; }
+.ped-passos li::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0px; width: 2px; background: var(--line); }
+.ped-passos li:last-child::before { display: none; }
+.ped-passos li.feito::before { background: var(--ok); }
+.ped-bola { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--soft); color: var(--muted); border: 2px solid var(--line); position: relative; z-index: 1; }
+.ped-passos li.feito .ped-bola { background: var(--ok); border-color: var(--ok); color: rgb(255, 255, 255); }
+.ped-passos li > div > b { display: block; font-size: 16px; line-height: 32px; }
+.ped-passos li > div > p { margin: 0px; color: var(--muted); font-size: 14.5px; }
+.ped-acao { display: grid; gap: 10px; }
+.ped-acao .btn { width: 100%; justify-content: center; }
+@media (max-width: 480px){.ped { padding-top: 24px; }
+.ped-caixa { padding: 18px; border-radius: 16px; }
+.ped-cab b { font-size: 22px; }
+}
+@media (max-width: 420px){.ped-passos li { gap: 10px; }
+}
+.ped-acao .btn, .ped-acao input { scroll-margin: 96px 0px 24px; }
+
+html,body{min-height:0!important;height:auto!important}button,a,textarea{pointer-events:none}
+*,*::before,*::after{animation-play-state:running}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="embrulho">
+    <a tabindex="-1" class="marca"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="5.6 7.0 89.4 88.1" fill="currentColor"><path d="M 87.8 79.1 C 83.8 84.6 78.7 87.0 74.3 89.0 C 62.9 94.1 52.7 94.0 49.9 93.9 C 45.5 93.7 37.6 93.4 29.0 89.0 C 25.3 87.1 10.1 79.3 8.2 65.6 C 6.6 54.9 14.4 47.8 18.0 36.2 C 18.3 35.0 18.8 30.7 22.4 27.9 C 22.4 27.9 23.1 27.4 23.6 26.7 C 23.6 26.7 23.6 26.7 23.6 26.7 C 23.7 26.5 26.4 23.1 31.4 21.4 C 33.6 20.8 38.5 19.6 51.0 19.0 C 56.1 19.1 63.8 19.9 71.9 23.9 C 73.0 24.5 74.4 25.2 76.0 26.2 C 76.0 26.2 77.0 26.8 78.0 27.6 C 84.8 32.6 87.8 37.4 87.8 37.4 C 90.0 40.9 91.0 44.1 91.5 46.0 C 91.7 46.6 92.4 49.2 92.9 53.4 C 93.4 58.8 94.0 64.9 91.6 71.8 C 91.1 73.3 90.1 76.1 87.8 79.1 Z"></path><path d="M 35.2 25.1 C 36.0 34.7 22.5 43.4 18.0 41.1 C 15.6 39.8 17.4 36.2 15.0 26.4 C 12.7 17.2 9.1 12.4 11.0 10.7 C 12.2 9.5 15.2 10.2 19.5 11.2 C 20.7 11.4 21.9 11.8 22.6 12.0 C 26.3 13.3 34.5 18.1 35.2 25.1 Z"></path><path d="M 87.8 42.3 C 86.1 42.6 85.3 36.6 78.9 31.9 C 74.2 28.3 70.4 28.0 70.1 25.3 C 70.0 24.5 70.3 24.2 74.6 18.1 C 76.7 15.1 76.4 15.5 79.7 11.8 C 82.0 9.2 83.2 8.0 83.6 8.0 C 88.3 8.2 91.5 41.5 87.8 42.3 Z"></path></svg><span>Dash<b>Coins</b></span></a>
+    
+    
+  </div>
+</header>
+
+<main class="pg ped">
+  <div class="embrulho">
+    <div class="ped-caixa" id="ped">
+      <div class="ped-cab"><div><small>Pedido</small><b id="pedCod">#B2N6W</b></div><span class="cx-chip ok" id="pedChip">Entregue</span></div>
+      <div class="ped-resumo" id="pedResumo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACLklEQVR42u2Wv2vbQBTHPzIm6iIoJJsgRH+AQxcvmbx4UbwUQrKVQkKHuktpA/Gkig5tsSF0aCeb7ungpfYiKJ28FEogQ0clBUOGBAJeYgioQ6JDp571w3am+rudTnff73v3fXcPFvjfoc2wNpjHXtq0pMGgDsCp1wbAcsZT7avlIQ6Gb29HZ+eCWIWIGG0eAoI48bMPWwCYhiX9aNealFfh5x8orwoh2iwCbskjxJf6BQDrS2UADo8PuL66oVFpiUXO82ZmEdqs5H33BK/bE4uGIx/TsDKLKKTlP0q+vlTm1c4bKfI4TMNiOPJxP++L40hCIS36KDkgRTsJUREAvquryhaAYlr0sCXGh8cH0vyDh0Vsp4TtlKTvLx+9l8ZJWZjkgcB3dcnt7368zlSvjUqL4ciXsmHXmmx31D4oKtM/qP9T541Ki+rjTWynxPXVDd8//pbmvW5PIo7jaFdnuzMO4iKKea5Br9sT6U7zwqV+wfJ4BSDRjIU0M2VFUvTTVEGuzcP5UHB4X0wrQNM2PuWOPM2ok0yYmAG71kw9BtOwJPIw+uXxCqZh8eWXnri+mCdS07DouyfYTkkZ7ebGzlz7gSAY1PnaadP/ti/54OmTF6IcVeRS9Gfn3B2plluA7+qsVfeUIqLlFiUOjyUkP/XaiY9R6nMcF5FUFaFfspJnbkiiIgAhJA5huIzkuVuyu1dNYK26p3i85t+SKZvSo11dVef31pTeW1u+wAJ/AfShIEsF+hmqAAAAAElFTkSuQmCC" alt=""><div>500 TC <span>para</span> Nome Exemplo</div></div>
+      <ol class="ped-passos" id="pedPassos"><li class="feito"><span class="ped-bola">✓</span><div><b>Pedido feito</b><p>Às 13:32.</p></div></li><li class="feito"><span class="ped-bola">✓</span><div><b>Pagamento</b><p>Aprovado às 13:37.</p></div></li><li class="feito"><span class="ped-bola">✓</span><div><b>Entrega ao vivo</b><p>Entregue às 13:41. Confira no Tibia!</p></div></li></ol>
+      
+      <div class="ped-acao" id="pedAcao"><a tabindex="-1" class="btn btn-c">Assistir a entrega ao vivo</a></div>
+    </div>
+    
+  </div>
+</main>
+
+
+
+
+
+
+
+</body>
+</html>

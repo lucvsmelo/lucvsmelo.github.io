@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel de atendimento (dados ilustrativos)</title>
+<style>
+*, ::before, ::after { box-sizing: border-box; margin: 0px; padding: 0px; }
+:root { --bg: #F2F5FA; --surface: #FFFFFF; --surface2: #F2F5FA; --border: #E3E6F1; --green: #0E9F6E; --green-hover: #0B8A5F; --red: #D92D20; --yellow: #E9A100; --cyan: #1F4FE0; --purple: #6D4AE0; --primary: #1F4FE0; --primary-soft: #EAF0FF; --ok-soft: #E6F7F0; --red-soft: #FDECEA; --yellow-soft: #FFF6E0; --fg: #0E1726; --muted: #5B6080; --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.4; overflow: hidden; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+button { font: inherit; color: inherit; border: 0px; background: none; cursor: pointer; user-select: none; touch-action: manipulation; }
+button:disabled { opacity: 0.5; cursor: default; }
+#topo { height: 44px; display: flex; align-items: center; gap: 14px; padding: 0px 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+#topo h1 { font-size: 16px; font-weight: 700; }
+#topo h1 span { color: var(--green); }
+#contagem { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface2); color: var(--muted); }
+#contagem.tem { background: rgba(241, 92, 109, 0.18); color: var(--red); }
+#topo .lado { margin-left: auto; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; }
+#topo a { color: var(--cyan); text-decoration: none; padding: 8px 4px; }
+#relogio { font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; }
+#grade { display: grid; grid-template-columns: 290px minmax(0px, 1fr) 350px; height: calc(-44px + 100vh); }
+.coluna { min-height: 0px; display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+.coluna:last-child { border-right: 0px; }
+#inicio { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 8px; background: var(--surface2); color: var(--fg); }
+#fila .grupo-t { background: rgb(247, 249, 252); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; }
+#fila > .grupo-t:first-child { margin-top: 0px; border-top: 0px; }
+#fila .item { border-bottom: 1px solid rgb(233, 237, 245); }
+#fila { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 20px; }
+.grupo-t { position: sticky; top: 0px; z-index: 1; background: var(--bg); padding: 10px 14px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+.grupo-t.esperando { color: var(--red); }
+button.grupo-t { width: 100%; min-height: 40px; align-items: center; border-top: 1px solid var(--border); }
+.item { width: 100%; text-align: left; display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; min-height: 64px; border-left: 3px solid transparent; }
+.item:active { background: var(--surface2); }
+.item.ativo { background: var(--surface); border-left-color: var(--green); }
+.item .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--surface2); color: var(--cyan); font-size: 16px; }
+.item.esperando .av { background: rgba(241, 92, 109, 0.2); color: var(--red); }
+.item .nm { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .tempo { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+#cab { padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border); min-height: 64px; display: grid; gap: 4px; }
+#cab .linha1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+#cab .nome { font-size: 18px; font-weight: 800; }
+.chip { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; padding: 2px 9px; border-radius: 999px; background: var(--surface2); color: var(--cyan); text-transform: uppercase; }
+.chip.compra { color: var(--green); }
+.chip.pausado { color: var(--purple); }
+#cab .fatos { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+#cab .fatos b { color: var(--fg); }
+#cab .fatos span { color: var(--muted); }
+#msgs { flex: 1 1 0%; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.msg { max-width: 78%; padding: 7px 11px 5px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: break-word; font-size: 14.5px; }
+.msg .hora { display: block; text-align: right; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.msg.cliente { align-self: flex-start; background: var(--surface); border-top-left-radius: 2px; }
+.msg.dash { align-self: flex-end; background: rgb(230, 238, 255); border-top-right-radius: 2px; }
+.msg.bot { align-self: flex-end; background: rgb(238, 241, 247); color: rgb(59, 66, 96); border-top-right-radius: 2px; font-size: 13px; max-height: 190px; overflow: hidden; position: relative; }
+.msg.bot::before { content: "BOT"; display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: var(--purple); margin-bottom: 2px; }
+.msg.bot:not(.aberta)::after { content: ""; position: absolute; left: 0px; right: 0px; bottom: 0px; height: 36px; background: linear-gradient(transparent, rgb(238, 241, 247)); }
+.msg.dash::before { content: "VOCÊ"; display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: rgb(31, 79, 224); margin-bottom: 2px; }
+#compor { border-top: 1px solid var(--border); background: var(--surface); padding: 10px 12px; display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
+#texto { width: 100%; height: 84px; resize: none; background: var(--surface2); color: var(--fg); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 15px; outline: none; }
+#texto:focus { border-color: var(--green); }
+#enviar { border-radius: 10px; background: var(--green); color: rgb(255, 255, 255); font-weight: 800; font-size: 17px; display: grid; place-items: center; gap: 2px; }
+#enviar small { font-size: 10.5px; font-weight: 600; opacity: 0.75; }
+#enviar:active { background: var(--green-hover); }
+#painel { overflow-y: auto; overscroll-behavior: contain; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+.bloco-t { font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; }
+#disse { font-size: 13px; color: var(--muted); background: var(--surface); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-style: italic; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.sug { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; display: grid; gap: 3px; min-height: 56px; }
+.sug:active { border-color: var(--green); background: var(--surface2); }
+.sug .r { display: flex; justify-content: space-between; font-weight: 700; font-size: 13.5px; }
+.sug .t { font-size: 13px; color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.btn-mais { width: 100%; min-height: 44px; border-radius: 10px; border: 1px dashed var(--border); color: var(--cyan); font-weight: 700; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acao { min-height: 52px; border-radius: 10px; font-weight: 800; font-size: 14px; background: var(--surface2); padding: 6px; }
+.acao.largo { grid-column: 1 / -1; }
+.acao.verde { background: var(--green); color: rgb(255, 255, 255); }
+.acao.amarelo { background: rgba(240, 180, 41, 0.18); color: var(--yellow); }
+.acao.roxo { background: rgba(163, 148, 240, 0.18); color: var(--purple); }
+.acao.azul { background: rgba(83, 189, 235, 0.16); color: var(--cyan); }
+.acao.vermelho { background: rgba(241, 92, 109, 0.16); color: var(--red); }
+.passo { font-size: 13px; color: var(--muted); background: var(--surface); border-radius: 8px; padding: 8px 10px; }
+.passo b { color: var(--fg); }
+.grupo-t.site { color: var(--green); }
+.item.site .av { background: rgba(0, 168, 132, 0.2); color: var(--green); }
+.item.quente .sub { color: var(--yellow); font-weight: 700; }
+@media (max-width: 1100px){#grade { grid-template-columns: 220px minmax(0px, 1fr) 280px; }
+#topo { gap: 10px; padding: 0px 10px; }
+#topo .lado > a, #mod-info { display: none; }
+#topo h1, #contagem, #site-info, #extrato, #som { white-space: nowrap; }
+#topo h1 span { display: none; }
+.item { grid-template-columns: 34px 1fr auto; gap: 8px; padding: 8px 10px; }
+.item .av { width: 34px; height: 34px; font-size: 14px; }
+#cab { padding: 8px 12px; }
+#cab .nome { font-size: 16px; }
+#cab .fatos { gap: 10px; font-size: 13px; }
+#msgs { padding: 10px 12px; }
+.msg { max-width: 88%; font-size: 14px; }
+#compor { grid-template-columns: 1fr 96px; padding: 8px 10px; gap: 8px; }
+#texto { height: 76px; }
+#painel { padding: 10px; gap: 12px; }
+.acao { font-size: 13px; min-height: 50px; }
+}
+#grade { height: calc(100dvh - 44px); }
+#topo { overflow-x: auto; scrollbar-width: none; }
+#topo::-webkit-scrollbar { display: none; }
+@media (min-width: 1600px){body { font-size: 16px; }
+#grade { grid-template-columns: 340px minmax(0px, 1fr) 420px; }
+}
+@media (max-width: 900px){#grade, #grade.casa { grid-template-columns: 230px minmax(0px, 1fr); }
+#grade > aside { position: fixed; right: 0px; top: 44px; bottom: 0px; width: min(380px, 92vw); z-index: 30; background: var(--bg); border-left: 1px solid var(--border); box-shadow: rgba(0, 0, 0, 0.5) -14px 0px 30px; transform: translateX(105%); transition: transform 0.2s; }
+}
+@media (max-width: 640px){#grade, #grade.casa { grid-template-columns: minmax(0px, 1fr); }
+#grade:not(.casa) > section[aria-label="Fila"] { display: none; }
+}
+@media (pointer: coarse){.card .lin, .card .bt, .acao, #topo button, .item { min-height: 44px; }
+}
+#topo { height: 52px; box-shadow: 0 1px 0 var(--border); }
+#topo h1 span { color: var(--primary); }
+#grade { height: calc(-52px + 100vh); }
+.msg.dash { color: var(--fg); }
+#topo { gap: 10px; padding: 0px 12px; overflow: hidden; }
+#topo > *, #topo .lado > * { white-space: nowrap; flex-shrink: 0; }
+#topo h1 { font-size: 15px; }
+#topo .lado { gap: 6px; font-size: 12.5px; }
+#topo .lado button, #topo .lado a { font-size: 12.5px; text-decoration: none; padding: 7px 11px !important; border-radius: 999px !important; font-weight: 700 !important; background: var(--surface2) !important; color: var(--fg) !important; border: 1px solid var(--border) !important; }
+#topo .lado button:hover, #topo .lado a:hover { border-color: rgb(201, 214, 250) !important; }
+#contagem, #vivo-info, #site-info { font-size: 12.5px !important; }
+@media (max-width: 1100px){#relogio { display: none !important; }
+}
+
+button,a,input,textarea,select{pointer-events:none}
+</style>
+</head>
+<body>
+<header id="topo">
+  <h1>Atendimento <span>Dash</span></h1>
+  <button type="button" id="inicio" class="" title="Volta pra tela inicial (Esc)" tabindex="-1">🏠 Início</button>
+  <span id="contagem" class="tem">2 esperando · 2 do site</span>
+  
+  
+  <div class="lado">
+    
+    
+    
+    
+    
+    
+    <a title="Dashboard completa">📊 Dashboard</a>
+    <span id="relogio" style="visibility: hidden;">13:56:31</span>
+  </div>
+</header>
+
+<div id="grade" class="">
+  <section class="coluna" aria-label="Fila"><div id="fila"><div class="grupo-t site"><span>Chat do site</span><span>1</span></div><button type="button" class="item quente" data-chat="c1" tabindex="-1"><span class="av">💬</span><span style="min-width:0"><span class="nm" style="display:block">Cliente H <small style="color:var(--red)">● 1</small></span><span class="sub" style="display:block">A entrega aparece na live mesmo?</span></span><span class="tempo " data-desde="1797958461">2min</span></button><div class="grupo-t site"><span>Pedidos do site</span><span>2</span></div><button type="button" class="item site quente" data-site="0001" tabindex="-1"><span class="av">🛒</span><span style="min-width:0"><span class="nm" style="display:block">Cliente F <small style="color:var(--muted)">#0001</small></span><span class="sub" style="display:block">250 TC · R$ 57,50 · pago: entregar</span></span><span class="tempo " data-desde="1797958321" data-esp="1">4min</span></button><button type="button" class="item site" data-site="0002" tabindex="-1"><span class="av">🛒</span><span style="min-width:0"><span class="nm" style="display:block">Cliente G <small style="color:var(--muted)">#0002</small></span><span class="sub" style="display:block">500 TC · R$ 115,00 · esperando o PIX</span></span><span class="tempo " data-desde="1797958491" data-esp="1">1min</span></button><div class="grupo-t esperando"><span>Esperando atendente</span><span>2</span></div><button type="button" class="item esperando ativo" data-phone="a" tabindex="-1"><span class="av">C</span><span style="min-width:0"><span class="nm" style="display:block">Cliente A</span><span class="sub" style="display:block">Compra · 500 TC · R$ 115,00 · bot pausado</span></span><span class="tempo " data-desde="1797958411" data-esp="1">3min</span></button><button type="button" class="item esperando" data-phone="b" tabindex="-1"><span class="av">C</span><span style="min-width:0"><span class="nm" style="display:block">Cliente B</span><span class="sub" style="display:block">Suporte</span></span><span class="tempo " data-desde="1797958511" data-esp="1">1min</span></button><div class="grupo-t andamento"><span>Em andamento</span><span>1</span></div><button type="button" class="item andamento" data-phone="c" tabindex="-1"><span class="av">C</span><span style="min-width:0"><span class="nm" style="display:block">Cliente C</span><span class="sub" style="display:block">Compra · 1.000 TC · R$ 198,00</span></span><span class="tempo " data-desde="1797958161" data-esp="0">7min</span></button><button type="button" class="grupo-t outras" data-outras="1" tabindex="-1"><span>Com o bot ▸</span><span>2</span></button></div></section>
+  
+
+  <section class="coluna" aria-label="Conversa">
+    <div id="cab"><div class="linha1"><span class="nome">Cliente A</span><span class="chip compra">Compra</span><span class="chip pausado">bot pausado</span></div><div class="fatos"><span>Quer</span> <b>500 TC</b><span>Valor</span> <b>R$ 115,00</b> <span>(PIX)</span><span>Char</span> <b>Personagem Exemplo</b></div></div>
+    <div id="msgs" data-aberto="1"><div class="msg cliente">1<span class="hora">13:52</span></div><div class="msg bot">✅ PEDIDO FEITO, Cliente A!
+
+<b>500 TC</b>
+Para <b>Personagem Exemplo</b>
+PIX · <b>R$ 115,00</b>
+
+Um atendente já vem te passar o PIX.
+Pagou? Manda o print do comprovante aqui.<span class="hora">13:53</span></div><div class="msg dash">Oi! Segue o QR do PIX de <b>R$ 115,00</b> 👇<span class="hora">13:54</span></div><div class="msg cliente">Paguei, segue o comprovante<span class="hora">13:55</span></div></div>
+    <div id="compor">
+      <textarea id="texto" placeholder="Escreva ou toque numa resposta pronta → (Ctrl+Enter envia)" tabindex="-1"></textarea>
+      <button id="enviar" type="button" tabindex="-1">Enviar<small>Ctrl+Enter</small></button>
+      
+    </div>
+  </section>
+
+  <aside class="coluna" aria-label="Respostas e ações"><div id="painel"><div><div class="bloco-t"><span>Respostas sugeridas</span></div><div id="disse">“Paguei, segue o comprovante”</div><button type="button" class="sug" data-int="pago" data-i="0" tabindex="-1"><span class="r"><span>Pagamento confirmado</span></span><span class="t">Pagamento confirmado! A entrega começa agora, ao vivo na Twitch.</span></button><button type="button" class="sug" data-int="comprovante" data-i="1" tabindex="-1"><span class="r"><span>Pedir comprovante</span></span><span class="t">Pode mandar o print do comprovante aqui?</span></button><button type="button" class="sug" data-int="prazo" data-i="2" tabindex="-1"><span class="r"><span>Prazo de entrega</span></span><span class="t">Em até 5 minutos depois da confirmação, ao vivo na Twitch.</span></button><button type="button" class="btn-mais" id="mais" tabindex="-1">Todas as respostas prontas</button></div><div><div class="bloco-t"><span>Atendimento</span></div><div class="passo">QR do PIX enviado / você no atendimento. Confira <b>R$ 115,00</b> no banco; caiu → entregue na live → <b>Pago</b>. Desistiu? <b>Não pago</b>.</div></div><div class="acoes"><button type="button" class="acao azul largo" data-acao="qr" tabindex="-1">📲 Enviar QR do PIX</button><button type="button" class="acao verde" data-acao="pago" tabindex="-1">✅ Pago</button><button type="button" class="acao amarelo" data-acao="naopago" tabindex="-1">Não pago</button><button type="button" class="acao roxo" data-acao="pausa" tabindex="-1">▶️ Retomar bot</button><button type="button" class="acao vermelho" data-acao="excluir" tabindex="-1">Excluir sessão</button></div></div></aside>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
