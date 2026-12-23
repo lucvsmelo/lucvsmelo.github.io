@@ -494,6 +494,17 @@ p{max-width:none}
 .graf .bars i.top{background:#2563eb}
 .graf .bars i.top::after{content:"16";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:700 1.05cqw system-ui,sans-serif;color:#2563eb;margin-bottom:2px}
 @media (max-width:400px){nav a.opt{display:none}nav .wrap{gap:10px}}
+/* topo no celular: etiqueta em duas linhas, botões lado a lado, vitrine na largura toda */
+@media (max-width:600px){
+.tag.hire{display:flex;flex-direction:column;gap:2px;background:none;padding:0 0 0 14px;border-radius:0;margin-bottom:16px;position:relative;font-size:13.5px;line-height:1.35}
+.tag.hire::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.tag.hire .sep{display:none}
+.tag.hire span+span+span{color:var(--mute);font-weight:500}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
+.cta a{justify-content:center;padding:0 10px;white-space:nowrap}
+.vitrine{max-width:none;margin:28px 0 0}
+.vh{width:124%;margin:-10% 0 -15.6% -10.8%}
+}
 </style>
 </head>
 <body>
@@ -501,7 +512,7 @@ p{max-width:none}
 <main>
 <header class="band"><div class="wrap hero">
 <div>
-<span class="tag" data-en="Open to a mid-level product designer role · Curitiba or remote">Aberto a vagas de product designer pleno · Curitiba ou remoto</span>
+<span class="tag hire"><span data-en="Open to a mid-level product designer role">Aberto a vagas de product designer pleno</span><span class="sep" aria-hidden="true"> · </span><span data-en="Curitiba or remote">Curitiba ou remoto</span></span>
 <h1>Desenho produtos que vendem.</h1>
 <p data-en="End-to-end UI/UX product designer. 8 years designing and running three products of my own, with real customers and revenue.">Product designer UI/UX de ponta a ponta. 8 anos desenhando e operando três produtos meus, com clientes reais e receita.</p>
 <div class="stats two-stats">
