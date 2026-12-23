@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashcoins: redesenho do card de compra</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* tokens do estilo.css de dashcoins.com.br */
+:root{--ink:#0E1726;--muted:#5B6080;--line:#E3E6F1;--soft:#F2F5FA;--primary:#1F4FE0;--primary-soft:#EAF0FF;--ok:#0E9F6E;--ok-soft:#E6F7F0;--fonte:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden}
+body{background:#F0F2F7;color:var(--ink);font:400 15px/1.4 var(--fonte);-webkit-font-smoothing:antialiased}
+.grade{display:grid;grid-template-columns:repeat(3,484px);gap:40px;padding:14px 16px 16px;width:1568px}
+body.um .grade{grid-template-columns:484px;width:504px;padding:14px 10px 16px}
+body.um .col{display:none}
+body.um .col.on{display:block}
+.cab{display:flex;justify-content:space-between;align-items:baseline;height:20px;margin-bottom:12px}
+.cab b{font-size:15px;font-weight:700}
+.cab span{font-size:13px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(18,20,58,.06),0 8px 24px -12px rgba(18,20,58,.18)}
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.abas i{font-style:normal;height:34px;display:grid;place-items:center;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted)}
+.abas i.on{background:#fff;color:var(--primary);box-shadow:rgba(18,20,58,.12) 0 1px 3px}
+.p2 .abas i.on,.p3 .abas i.on{color:var(--ink)}
+.topo{display:flex;justify-content:space-between;align-items:center}
+.topo .abas{width:220px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--ok-soft);color:#0b7a55}
+.chip.fim{background:#FFF1E6;color:#C2410C}
+.rot{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+.lbl{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin:0 0 8px}
+.pac{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
+.rot+.pac{margin-top:0}
+.pac i{font-style:normal;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:500}
+.pac i.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.cx{height:50px;border:1px solid var(--line);background:var(--soft);border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:20px;font-weight:700}
+.cx small{font-size:13px;font-weight:500;color:var(--muted)}
+.cx.txt{font-size:15px;font-weight:400;color:#9AA1B9}
+.cx.txt.cheio{background:#fff;border:1.5px solid var(--primary);color:var(--ink)}
+.met{display:flex;gap:8px;margin-top:20px}
+.rot+.met{margin-top:0}
+.met i{font-style:normal;height:36px;padding:0 16px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500}
+.met i.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.nota{font-size:13px;color:var(--muted);text-align:center;margin-top:16px}
+.achou{font-size:13px;color:#0b7a55;margin-top:8px}
+.bt{height:50px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;margin-top:8px}
+.bt.off{background:#E3E8F0;color:#9AA3B5;margin-top:20px}
+.p2 .bt{margin-top:22px}
+.selos{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--muted);margin-top:12px}
+.resumo{border:1px solid var(--line);background:#F7F8FB;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;margin-top:22px}
+.resumo .l small,.resumo .r small{display:block;font-size:13px;color:var(--muted)}
+.resumo .l b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.resumo .l em{font-style:normal;font-size:13px;color:var(--muted)}
+.resumo .r{text-align:right}
+.resumo .r b{display:block;font-size:20px;font-weight:800;margin-top:2px}
+.aviso{border:1.5px dashed #F2C26B;background:#FFFBF0;border-radius:12px;padding:16px;margin-top:16px}
+.aviso b{display:block;font-size:15px;font-weight:700}
+.aviso p{font-size:13px;color:var(--muted);margin-top:2px}
+.aviso .lin{display:flex;gap:8px;margin-top:12px}
+.aviso .cx{flex:1;background:#fff;font-size:15px;font-weight:400;color:#9AA1B9;height:44px}
+.aviso .av{height:44px;padding:0 16px;border:1.5px solid var(--primary);color:var(--primary);border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;background:#fff}
+</style>
+</head>
+<body>
+<!-- Antes: o card como estava no site em 19/12/2026. Depois: as duas propostas desenhadas no Figma. Valores de exemplo. -->
+<div class="grade">
+ <section class="col p1">
+  <div class="cab"><b>Antes</b><span>recriado do site no ar, 19/12/2026</span></div>
+  <div class="card">
+   <div class="abas"><i class="on">Comprar</i><i>Vender</i></div>
+   <div class="pac"><i>250</i><i>500</i><i class="on">1.000</i><i>2.000</i><i>5.000</i></div>
+   <div class="campos">
+    <div><span class="lbl">Você recebe</span><div class="cx">1.000<small>TC</small></div></div>
+    <div><span class="lbl">Você paga</span><div class="cx">198,00<small>R$</small></div></div>
+   </div>
+   <span class="lbl" style="margin-top:18px">Personagem que recebe</span>
+   <div class="cx txt">Nome exato no Tibia</div>
+   <div class="met"><i class="on">PIX</i><i>Binance</i><i>Crédito</i></div>
+   <p class="nota">Tibia Coins esgotadas no momento.</p>
+   <div class="bt">Esgotado</div>
+   <div class="selos"><span>Pagamento seguro</span><span>Menos de 5 min</span><span>Entrega ao vivo</span></div>
+  </div>
+ </section>
+ <section class="col p2">
+  <div class="cab"><b>Depois · com estoque</b><span>proposta</span></div>
+  <div class="card">
+   <div class="topo"><div class="abas"><i class="on">Comprar</i><i>Vender</i></div><span class="chip ok">Em estoque</span></div>
+   <span class="rot">Quantidade</span>
+   <div class="pac"><i>250</i><i>500</i><i class="on">1.000</i><i>2.000</i><i>5.000</i></div>
+   <div class="resumo"><div class="l"><small>Você paga</small><b>R$ 198,00</b><em>R$ 0,198 por coin</em></div><div class="r"><small>Você recebe</small><b>1.000 TC</b></div></div>
+   <span class="rot">Personagem que recebe</span>
+   <div class="cx txt cheio">Nome Exemplo</div>
+   <p class="achou">Personagem encontrado: nível 312 · Antica · Knight</p>
+   <span class="rot">Pagamento</span>
+   <div class="met"><i class="on">Pix</i><i>Binance</i><i>Crédito</i></div>
+   <div class="bt">Pagar R$ 198,00 com Pix</div>
+   <div class="selos"><span>Pagamento seguro</span><span>Entrega em até 5 min</span><span>Ao vivo na Twitch</span></div>
+  </div>
+ </section>
+ <section class="col p3">
+  <div class="cab"><b>Depois · esgotado</b><span>proposta</span></div>
+  <div class="card">
+   <div class="topo"><div class="abas"><i class="on">Comprar</i><i>Vender</i></div><span class="chip fim">Esgotado agora</span></div>
+   <span class="rot">Quantidade</span>
+   <div class="pac"><i>250</i><i>500</i><i class="on">1.000</i><i>2.000</i><i>5.000</i></div>
+   <div class="resumo"><div class="l"><small>Você pagaria</small><b>R$ 198,00</b><em>R$ 0,198 por coin</em></div><div class="r"><small>Você receberia</small><b>1.000 TC</b></div></div>
+   <div class="bt off">Sem coins no momento</div>
+   <div class="aviso"><b>Me avise quando chegar</b><p>Mando uma mensagem no WhatsApp assim que as coins voltarem, com este pedido já montado.</p>
+    <div class="lin"><div class="cx">(00) 00000-0000</div><span class="av">Avisar</span></div></div>
+   <div class="selos"><span>Pagamento seguro</span><span>Entrega em até 5 min</span><span>Ao vivo na Twitch</span></div>
+  </div>
+ </section>
+</div>
+<script>
+// #1, #2 ou #3 mostra um card só (versão do celular)
+const n=+location.hash.slice(1);if(n){document.body.classList.add('um');document.querySelectorAll('.col')[n-1].classList.add('on')}
+</script>
+</body>
+</html>

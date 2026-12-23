@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashcoins: sua entrega, gravada ao vivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* CSS copiado do estilo.css de dashcoins.com.br (seção "ao vivo"), sem as regras de outras seções */
+:root { --bg: #FFFFFF; --card: #FFFFFF; --ink: #0E1726; --muted: #5B6080; --line: #E3E6F1; --soft: #F2F5FA; --primary: #1F4FE0; --primary-2: #1A3FB8; --primary-soft: #EAF0FF; --on-primary: #FFFFFF; --ok: #0E9F6E; --ok-soft: #E6F7F0; --fonte: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --largura: 1180px; }
+*, ::before, ::after { box-sizing: border-box; }
+html, body { overflow: hidden; }
+body { margin: 0; background: rgb(246, 248, 251); color: var(--ink); font: 400 16px/1.55 var(--fonte); -webkit-font-smoothing: antialiased; }
+.embrulho { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
+h2 { margin: 0; letter-spacing: -0.02em; line-height: 1.1; font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; }
+.sub { color: var(--muted); font-size: 17px; margin: 12px 0 0; }
+.secao { padding: 40px 0 64px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid transparent; font: 700 15px/1 var(--fonte); text-decoration: none; white-space: nowrap; }
+.btn-p { background: var(--primary); color: var(--on-primary); box-shadow: rgba(58, 54, 240, 0.8) 0 8px 20px -10px; }
+.palco { position: relative; }
+.palco .tela { border-radius: 24px; overflow: hidden; padding: 14px; }
+.palco .quadro { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: center center / cover no-repeat rgb(15, 16, 48); }
+.palco .quadro .tag { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 7px; color: #fff; font: 800 12px var(--fonte); letter-spacing: 0.06em; padding: 7px 10px; border-radius: 999px; }
+.palco .quadro .play { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; }
+.palco .quadro .play span { background: #fff; color: var(--primary); font-weight: 800; padding: 12px 18px; border-radius: 999px; box-shadow: rgba(0, 0, 0, 0.3) 0 10px 30px; }
+.ponto { width: 8px; height: 8px; border-radius: 50%; background: rgb(239, 61, 78); box-shadow: rgba(239, 61, 78, 0.15) 0 0 0 4px; }
+.ao-vivo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.ao-vivo h2 { font-size: 40px; }
+.lv-selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: rgb(253, 236, 236); color: rgb(194, 40, 45); font-weight: 800; font-size: 13px; letter-spacing: 0.01em; }
+.lv-rec { width: 8px; height: 8px; border-radius: 50%; background: rgb(229, 72, 77); box-shadow: rgba(229, 72, 77, 0.2) 0 0 0 3px; animation: 1.6s ease-in-out 0s infinite lvRec; }
+@keyframes lvRec { 50% { opacity: 0.35; } }
+.ao-vivo .lv-tit { font-size: clamp(36px, 3.8vw, 56px); line-height: 1.05; letter-spacing: -0.035em; margin-top: 16px; }
+.lv-tit mark { background: linear-gradient(transparent 62%, rgb(214, 225, 255) 62%, rgb(214, 225, 255) 92%, transparent 92%); color: var(--primary); }
+.lv-txt .sub { max-width: 460px; }
+.lv-lista { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+.lv-lista li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+.lv-lista li span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); flex-shrink: 0; }
+.lv-bt { margin-top: 26px; height: 52px; padding: 0 24px; }
+.ao-vivo .lv-palco .tela { background: #fff; border: 1px solid var(--line); padding: 10px; border-radius: 22px; box-shadow: rgba(14, 23, 38, 0.05) 0 1px 2px, rgba(14, 23, 38, 0.28) 0 24px 48px -24px; }
+.lv-palco .quadro .tag { background: rgb(229, 72, 77); }
+.lv-gravando { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px; background: rgba(15, 16, 48, 0.72); color: #fff; font: 800 12px var(--fonte); letter-spacing: 0.08em; }
+.lv-gravando .lv-rec { box-shadow: none; }
+.lv-palco .quadro .play span { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.lv-rodape { display: flex; justify-content: space-between; gap: 12px; padding: 12px 6px 0; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.lv-rodape span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 700; }
+@media (min-width: 761px) and (max-width: 1020px) { .ao-vivo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; } .ao-vivo h2 { font-size: 32px; } }
+@media (max-width: 900px) { .ao-vivo { grid-template-columns: 1fr; gap: 24px; max-width: 600px; } }
+@media (max-width: 760px) { .embrulho { max-width: 600px; } .secao { padding: 20px 0 24px; } }
+@media (max-width: 560px) { .lv-rodape span:last-child { display: none; } }
+</style>
+</head>
+<body>
+<!-- HTML copiado da seção "ao vivo" de dashcoins.com.br; a prévia do player vem da própria Twitch -->
+<section class="secao">
+ <div class="embrulho ao-vivo">
+  <div class="lv-txt">
+   <span class="lv-selo"><span class="lv-rec" aria-hidden="true"></span>Gravado do começo ao fim</span>
+   <h2 class="lv-tit">Sua entrega,<br><mark>gravada ao vivo.</mark></h2>
+   <p class="sub">A transferência das suas coins acontece na live da Twitch. Você assiste e fica com a prova.</p>
+   <ul class="lv-lista">
+    <li><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Transferência filmada na hora</li>
+    <li><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Prova pública, 24h por dia</li>
+    <li><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Seu nome nunca aparece</li>
+   </ul>
+   <span class="btn btn-p lv-bt"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Assistir agora</span>
+  </div>
+  <div class="palco lv-palco">
+   <div class="tela">
+    <div class="quadro" style="background-image:url('https://static-cdn.jtvnw.net/ttv-static/404_preview-1280x720.jpg')">
+     <span class="tag"><span class="ponto" aria-hidden="true"></span>AO VIVO 24H</span>
+     <span class="lv-gravando" aria-hidden="true"><span class="lv-rec"></span>REC</span>
+     <span class="play"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Assistir</span></span>
+    </div>
+   </div>
+   <div class="lv-rodape"><span><svg viewBox="0 0 24 24" width="15" height="15" fill="#9146FF" aria-hidden="true"><path d="M4 3 3 6v13h4v3h3l3-3h4l5-5V3H4zm16 10-3 3h-4l-3 3v-3H6V5h14v8zm-4-5h-2v5h2V8zm-5 0H9v5h2V8z"></path></svg>twitch.tv/dashcoins</span><span>Todas as entregas ficam gravadas</span></div>
+  </div>
+ </div>
+</section>
+</body>
+</html>
