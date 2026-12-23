@@ -22,12 +22,12 @@
   }
   function doText(n) {
     if (en) {
-      if (n.__pt !== undefined && n.nodeValue === n.__en) return;
+      if (n.__en !== undefined && n.nodeValue === n.__en) return;
       var v = look(n.nodeValue);
       if (v === null) return;
       var lead = n.nodeValue.match(/^\s*/)[0], trail = n.nodeValue.match(/\s*$/)[0];
-      n.__pt = n.nodeValue; n.__en = lead + v + trail; n.nodeValue = n.__en;
-    } else if (n.__pt !== undefined) { n.nodeValue = n.__pt; delete n.__pt; }
+      var nv = lead + v + trail; if (nv === n.nodeValue) return; n.__pt = n.nodeValue; n.__en = nv; n.nodeValue = nv;
+    } else if (n.__pt !== undefined) { n.nodeValue = n.__pt; delete n.__pt; delete n.__en; }
   }
   function doEl(e) {
     for (var i = 0; i < ATTRS.length; i++) {
@@ -59,15 +59,24 @@
   window.setLang = function (isEn) {
     en = !!isEn;
     document.documentElement.lang = en ? 'en' : 'pt-BR';
-    walk(document.body);
+    mo.disconnect(); walk(document.body); mo.takeRecords(); watch();
   };
-  new MutationObserver(function (ms) {
-    if (guard || !en) return;
+  // O observador fica desligado enquanto a própria tradução escreve, para não reagir às suas mudanças.
+  var mo = new MutationObserver(function (ms) {
+    if (!en) return;
+    mo.disconnect();
     ms.forEach(function (m) {
-      if (m.type === 'characterData') { delete m.target.__pt; doText(m.target); }
-      else m.addedNodes.forEach(walk);
+      if (m.type === 'characterData') {
+        var t = m.target;
+        if (t.__en !== undefined && t.nodeValue === t.__en) return;
+        delete t.__pt; doText(t);
+      } else m.addedNodes.forEach(walk);
     });
-  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    mo.takeRecords();
+    watch();
+  });
+  function watch() { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  watch();
   var start = /[?&]lang=en\b/.test(location.search);
   try { start = start || /^en/.test(parent.document.documentElement.lang); } catch (e) {}
   if (start) window.setLang(true);
