@@ -35,7 +35,7 @@ a { color: inherit; }
 .metodos button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 .calc-pe { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
 .calc .info { font-size: 13px; color: var(--muted); }
-.calc .info b { color: var(--ok); }
+.calc .info b { color: #047857; }
 @media (max-width: 1020px){.hero .embrulho { grid-template-columns: 1fr; gap: 40px; }
 }
 @media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }
@@ -296,9 +296,9 @@ h1.impacto mark{background:linear-gradient(transparent 60%,rgb(214,225,255) 60%,
 // Valores calculados pelo código original da loja para cada pacote
 const P={"250":{"tc":"250","v":"51,00","i":"Entrega em menos de 5 min, ao vivo.","b":"Gerar PIX de R$ 51,00"},"500":{"tc":"500","v":"99,80","i":"✓ <b>Combo Aventureiro</b> −2,2%","b":"Gerar PIX de R$ 99,80"},"1000":{"tc":"1.000","v":"198,00","i":"✓ <b>Combo Caçador</b> −2,9%","b":"Gerar PIX de R$ 198,00"},"2000":{"tc":"2.000","v":"396,00","i":"+500 TC = <b>Combo Veterano −3,9%</b>","b":"Gerar PIX de R$ 396,00"},"5000":{"tc":"5.000","v":"975,00","i":"✓ <b>Combo Guild</b> −4,4%","b":"Gerar PIX de R$ 975,00"}};
 const $=s=>document.querySelector(s),B=[...document.querySelectorAll('.pacotes-rap button')];
-B.forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.q];B.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cTc').value=p.tc;$('#cValor').value=p.v;$('#cInfo').innerHTML=p.i;$('#cIr').textContent=p.b}));
+B.forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.q];B.forEach(x=>x.setAttribute('aria-pressed',x===b));const n=t=>/^en/.test(document.documentElement.lang)?t.replace(/[.,]/g,c=>c=='.'?',':'.'):t;$('#cTc').value=n(p.tc);$('#cValor').value=n(p.v);$('#cInfo').innerHTML=p.i;$('#cIr').textContent=p.b}));
 </script>
 
-<script id="i18n-en" type="application/json">{"1.000": "1,000", "198,00": "198.00", "Ao vivo": "Live", "Combo Caçador": "Hunter combo", "Comprar": "Buy", "Comprar ou vender": "Buy or sell", "Crédito": "Credit card", "Entrega ao vivo": "Live delivery", "Forma de pagamento": "Payment method", "Gerar PIX de R$ 198,00": "Generate a R$ 198.00 Pix", "Grupos": "Groups", "Mais 25 TC": "25 TC more", "Menos 25 TC": "25 TC less", "Menos de 5 min": "Under 5 min", "Minha conta": "My account", "Nome exato no Tibia": "Exact name in Tibia", "Pacotes": "Bundles", "Pagamento seguro": "Secure payment", "Personagem que recebe": "Receiving character", "Transações concluídas: atualmente com": "Completed transactions so far:", "Vender": "Sell", "Você paga": "You pay", "Você recebe": "You get", "entregue por": "delivered by a", "humano": "human"}</script><script src="i18n.js"></script>
+<script id="i18n-en" type="application/json">{"1.000": "1,000", "198,00": "198.00", "2.000": "2,000", "5.000": "5,000", "Ao vivo": "Live", "Combo Caçador": "Hunter combo", "Comprar": "Buy", "Comprar ou vender": "Buy or sell", "Crédito": "Credit card", "Entrega ao vivo": "Live delivery", "Forma de pagamento": "Payment method", "Gerar PIX de R$ 198,00": "Generate a R$ 198.00 Pix", "Grupos": "Groups", "Mais 25 TC": "Add 25 TC", "Menos 25 TC": "Remove 25 TC", "Menos de 5 min": "Under 5 min", "Minha conta": "My account", "Nome exato no Tibia": "Exact name in Tibia", "Pacotes": "Packs", "Pagamento seguro": "Secure payment", "Personagem que recebe": "Receiving character", "Transações concluídas: atualmente com": "Completed transactions so far:", "Vender": "Sell", "Você paga": "You pay", "Você recebe": "You get", "entregue por": "delivered by a", "humano": "human"}</script><script src="i18n.js"></script>
 </body>
 </html>

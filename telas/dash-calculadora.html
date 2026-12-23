@@ -35,7 +35,7 @@ a { color: inherit; }
 .metodos button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 .calc-pe { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
 .calc .info { font-size: 13px; color: var(--muted); }
-.calc .info b { color: var(--ok); }
+.calc .info b { color: #047857; }
 @media (max-width: 1020px){.hero .embrulho { grid-template-columns: 1fr; gap: 40px; }
 }
 @media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }
@@ -175,32 +175,32 @@ html,body{min-height:0!important;height:auto!important;background:#F3F6FE!import
       <div class="calc" id="calculadora">
        <div id="cxForm">
         <div class="abas" role="tablist" aria-label="Comprar ou vender">
-          <button tabindex="-1" type="button" role="tab" data-modo="compra" aria-selected="true" tabindex="-1">Comprar</button>
-          <button tabindex="-1" type="button" role="tab" data-modo="venda" aria-selected="false" tabindex="-1">Vender</button>
+          <button type="button" role="tab" data-modo="compra" aria-selected="true">Comprar</button>
+          <button type="button" role="tab" data-modo="venda" aria-selected="false">Vender</button>
         </div>
         <div class="pacotes-rap" role="group" aria-label="Pacotes">
-          <button type="button" data-q="250" aria-pressed="false" tabindex="-1">250</button><button type="button" data-q="500" aria-pressed="false" tabindex="-1">500</button><button type="button" data-q="1000" aria-pressed="true" tabindex="-1">1.000</button><button type="button" data-q="2000" aria-pressed="false" tabindex="-1">2.000</button><button type="button" data-q="5000" aria-pressed="false" tabindex="-1">5.000</button>
+          <button type="button" data-q="250" aria-pressed="false">250</button><button type="button" data-q="500" aria-pressed="false">500</button><button type="button" data-q="1000" aria-pressed="true">1.000</button><button type="button" data-q="2000" aria-pressed="false">2.000</button><button type="button" data-q="5000" aria-pressed="false">5.000</button>
         </div>
         
         
         <div class="campos">
           <div class="campo"><label for="cTc" id="rotTc">Você recebe</label>
-            <div class="caixa"><input tabindex="-1" id="cTc" inputmode="numeric" maxlength="9" value="1.000" readonly="" tabindex="-1"><span class="moeda-tc">TC</span><span class="cx-passo"><button tabindex="-1" type="button" data-passo-tc="25" aria-label="Mais 25 TC" tabindex="-1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button tabindex="-1" type="button" data-passo-tc="-25" aria-label="Menos 25 TC" tabindex="-1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></span></div></div>
+            <div class="caixa"><input id="cTc" inputmode="numeric" maxlength="9" value="1.000" readonly="" tabindex="-1"><span class="moeda-tc">TC</span><span class="cx-passo"><button type="button" data-passo-tc="25" aria-label="Mais 25 TC" tabindex="-1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button type="button" data-passo-tc="-25" aria-label="Menos 25 TC" tabindex="-1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></span></div></div>
           <div class="campo"><label for="cValor" id="rotValor">Você paga</label>
-            <div class="caixa"><input tabindex="-1" id="cValor" inputmode="decimal" value="198,00" readonly="" tabindex="-1"><span id="cMoeda">R$</span></div></div>
+            <div class="caixa"><input id="cValor" inputmode="decimal" value="198,00" readonly="" tabindex="-1"><span id="cMoeda">R$</span></div></div>
         </div>
         <div class="cx-per" id="cxPerBloco">
           <label for="cxPer" class="cx-rot" id="cxPerRot">Personagem que recebe</label>
-          <div class="caixa txt"><svg class="cx-pico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><input tabindex="-1" id="cxPer" spellcheck="false" maxlength="30" placeholder="Nome exato no Tibia" value="" readonly="" tabindex="-1"></div>
+          <div class="caixa txt"><svg class="cx-pico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><input id="cxPer" spellcheck="false" maxlength="30" placeholder="Nome exato no Tibia" value="" readonly="" tabindex="-1"></div>
           <p class="cx-nota" id="cxPerNota"></p>
           
         </div>
         
         
         <div class="metodos" role="group" aria-label="Forma de pagamento">
-          <button tabindex="-1" type="button" data-metodo="PIX" aria-pressed="true" tabindex="-1">PIX</button>
-          <button tabindex="-1" type="button" data-metodo="Binance" aria-pressed="false" tabindex="-1">Binance</button>
-          <button tabindex="-1" type="button" data-metodo="Crédito" aria-pressed="false" tabindex="-1">Crédito</button>
+          <button type="button" data-metodo="PIX" aria-pressed="true">PIX</button>
+          <button type="button" data-metodo="Binance" aria-pressed="false">Binance</button>
+          <button type="button" data-metodo="Crédito" aria-pressed="false">Crédito</button>
         </div>
         
         
@@ -267,9 +267,9 @@ html,body{min-height:0!important;height:auto!important;background:#F3F6FE!import
 // Valores calculados pelo código original da loja para cada pacote
 const P={"250":{"tc":"250","v":"51,00","i":"Entrega em menos de 5 min, ao vivo.","b":"Gerar PIX de R$ 51,00"},"500":{"tc":"500","v":"99,80","i":"✓ <b>Combo Aventureiro</b> −2,2%","b":"Gerar PIX de R$ 99,80"},"1000":{"tc":"1.000","v":"198,00","i":"✓ <b>Combo Caçador</b> −2,9%","b":"Gerar PIX de R$ 198,00"},"2000":{"tc":"2.000","v":"396,00","i":"+500 TC = <b>Combo Veterano −3,9%</b>","b":"Gerar PIX de R$ 396,00"},"5000":{"tc":"5.000","v":"975,00","i":"✓ <b>Combo Guild</b> −4,4%","b":"Gerar PIX de R$ 975,00"}};
 const $=s=>document.querySelector(s),B=[...document.querySelectorAll('.pacotes-rap button')];
-B.forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.q];B.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cTc').value=p.tc;$('#cValor').value=p.v;$('#cInfo').innerHTML=p.i;$('#cIr').textContent=p.b}));
+B.forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.q];B.forEach(x=>x.setAttribute('aria-pressed',x===b));const n=t=>/^en/.test(document.documentElement.lang)?t.replace(/[.,]/g,c=>c=='.'?',':'.'):t;$('#cTc').value=n(p.tc);$('#cValor').value=n(p.v);$('#cInfo').innerHTML=p.i;$('#cIr').textContent=p.b}));
 </script>
 
-<script id="i18n-en" type="application/json">{"1.000": "1,000", "198,00": "198.00", "Combo Caçador": "Hunter combo", "Comprar": "Buy", "Comprar ou vender": "Buy or sell", "Crédito": "Credit card", "Entrega ao vivo": "Live delivery", "Forma de pagamento": "Payment method", "Gerar PIX de R$ 198,00": "Generate a R$ 198.00 Pix", "Mais 25 TC": "25 TC more", "Menos 25 TC": "25 TC less", "Menos de 5 min": "Under 5 min", "Nome exato no Tibia": "Exact name in Tibia", "Pacotes": "Bundles", "Pagamento seguro": "Secure payment", "Personagem que recebe": "Receiving character", "Vender": "Sell", "Você paga": "You pay", "Você recebe": "You get"}</script><script src="i18n.js"></script>
+<script id="i18n-en" type="application/json">{"1.000": "1,000", "198,00": "198.00", "2.000": "2,000", "5.000": "5,000", "Combo Caçador": "Hunter combo", "Comprar": "Buy", "Comprar ou vender": "Buy or sell", "Crédito": "Credit card", "Entrega ao vivo": "Live delivery", "Forma de pagamento": "Payment method", "Gerar PIX de R$ 198,00": "Generate a R$ 198.00 Pix", "Mais 25 TC": "Add 25 TC", "Menos 25 TC": "Remove 25 TC", "Menos de 5 min": "Under 5 min", "Nome exato no Tibia": "Exact name in Tibia", "Pacotes": "Packs", "Pagamento seguro": "Secure payment", "Personagem que recebe": "Receiving character", "Vender": "Sell", "Você paga": "You pay", "Você recebe": "You get"}</script><script src="i18n.js"></script>
 </body>
 </html>

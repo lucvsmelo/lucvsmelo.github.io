@@ -13,7 +13,7 @@
 html,body{overflow:hidden}
 body{background:#F0F2F7;color:var(--ink);font:400 15px/1.4 var(--fonte);-webkit-font-smoothing:antialiased}
 .grade{display:grid;grid-template-columns:repeat(3,484px);gap:40px;padding:14px 16px 16px;width:1568px}
-body.um .grade{grid-template-columns:484px;width:504px;padding:14px 10px 16px}
+body.um .grade{grid-template-columns:minmax(0,1fr);width:100%;padding:14px 10px 16px}
 body.um .col{display:none}
 body.um .col.on{display:block}
 .cab{display:flex;justify-content:space-between;align-items:baseline;height:20px;margin-bottom:12px}
@@ -66,7 +66,7 @@ body.um .col.on{display:block}
 </style>
 </head>
 <body>
-<!-- Antes: o card como estava no site em 19/12/2026. Depois: as duas propostas desenhadas no Figma. Valores de exemplo. -->
+<!-- Antes: o card como estava no site em 19/12/2026. Proposta: as duas propostas desenhadas no Figma. Valores de exemplo. -->
 <div class="grade">
  <section class="col p1">
   <div class="cab"><b>Antes</b><span>recriado do site no ar, 19/12/2026</span></div>
@@ -86,7 +86,7 @@ body.um .col.on{display:block}
   </div>
  </section>
  <section class="col p2">
-  <div class="cab"><b>Depois · com estoque</b><span>proposta</span></div>
+  <div class="cab"><b>Proposta · com estoque</b><span>desenhada no Figma</span></div>
   <div class="card">
    <div class="topo"><div class="abas"><i class="on">Comprar</i><i>Vender</i></div><span class="chip ok">Em estoque</span></div>
    <span class="rot">Quantidade</span>
@@ -102,7 +102,7 @@ body.um .col.on{display:block}
   </div>
  </section>
  <section class="col p3">
-  <div class="cab"><b>Depois · esgotado</b><span>proposta</span></div>
+  <div class="cab"><b>Proposta · esgotado</b><span>desenhada no Figma</span></div>
   <div class="card">
    <div class="topo"><div class="abas"><i class="on">Comprar</i><i>Vender</i></div><span class="chip fim">Esgotado agora</span></div>
    <span class="rot">Quantidade</span>
@@ -120,6 +120,6 @@ body.um .col.on{display:block}
 const n=+location.hash.slice(1);if(n){document.body.classList.add('um');document.querySelectorAll('.col')[n-1].classList.add('on')}
 </script>
 
-<script id="i18n-en" type="application/json">{"1.000": "1,000", "198,00": "198.00", "Antes": "Before", "Ao vivo na Twitch": "Live on Twitch", "Avisar": "Notify me", "Comprar": "Buy", "Crédito": "Credit card", "Depois · com estoque": "After · in stock", "Depois · esgotado": "After · sold out", "Em estoque": "In stock", "Entrega ao vivo": "Live delivery", "Entrega em até 5 min": "Delivery within 5 min", "Esgotado": "Sold out", "Esgotado agora": "Sold out now", "Mando uma mensagem no WhatsApp assim que as coins voltarem, com este pedido já montado.": "I’ll message you on WhatsApp as soon as coins are back, with this order ready to go.", "Me avise quando chegar": "Notify me when it’s back", "Menos de 5 min": "Under 5 min", "Nome Exemplo": "Sample Name", "Nome exato no Tibia": "Exact name in Tibia", "Pagamento": "Payment", "Pagamento seguro": "Secure payment", "Pagar R$ 198,00 com Pix": "Pay R$ 198.00 with Pix", "Personagem encontrado: nível 312 · Antica · Knight": "Character found: level 312 · Antica · Knight", "Personagem que recebe": "Receiving character", "Quantidade": "Amount", "R$ 0,198 por coin": "R$ 0.198 per coin", "R$ 198,00": "R$ 198.00", "Sem coins no momento": "No coins right now", "Tibia Coins esgotadas no momento.": "Tibia Coins are sold out right now.", "Vender": "Sell", "Você paga": "You pay", "Você pagaria": "You would pay", "Você recebe": "You get", "Você receberia": "You would get", "proposta": "proposal", "recriado do site no ar, 19/12/2026": "rebuilt from the live site, Dec 19, 2026"}</script><script src="i18n.js"></script>
+<script id="i18n-en" type="application/json">{"1.000": "1,000", "1.000 TC": "1,000 TC", "198,00": "198.00", "2.000": "2,000", "5.000": "5,000", "Antes": "Before", "Ao vivo na Twitch": "Live on Twitch", "Avisar": "Notify me", "Comprar": "Buy", "Crédito": "Credit card", "Em estoque": "In stock", "Entrega ao vivo": "Live delivery", "Entrega em até 5 min": "Delivery within 5 min", "Esgotado": "Sold out", "Esgotado agora": "Sold out now", "Mando uma mensagem no WhatsApp assim que as coins voltarem, com este pedido já montado.": "I’ll message you on WhatsApp as soon as coins are back, with this order ready to go.", "Me avise quando chegar": "Notify me when it’s back", "Menos de 5 min": "Under 5 min", "Nome Exemplo": "Sample Name", "Nome exato no Tibia": "Exact name in Tibia", "Pagamento": "Payment", "Pagamento seguro": "Secure payment", "Pagar R$ 198,00 com Pix": "Pay R$ 198.00 with Pix", "Personagem encontrado: nível 312 · Antica · Knight": "Character found: level 312 · Antica · Knight", "Personagem que recebe": "Receiving character", "Proposta · com estoque": "Proposal · in stock", "Proposta · esgotado": "Proposal · sold out", "Quantidade": "Amount", "R$ 0,198 por coin": "R$ 0.198 per coin", "R$ 198,00": "R$ 198.00", "Sem coins no momento": "No coins right now", "Tibia Coins esgotadas no momento.": "Tibia Coins are sold out right now.", "Vender": "Sell", "Você paga": "You pay", "Você pagaria": "You would pay", "Você recebe": "You get", "Você receberia": "You would get", "desenhada no Figma": "designed in Figma", "recriado do site no ar, 19/12/2026": "rebuilt from the live site, Dec 19, 2026"}</script><script src="i18n.js"></script>
 </body>
 </html>
