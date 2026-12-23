@@ -505,6 +505,11 @@ p{max-width:none}
 .vitrine{max-width:none;margin:8px 0 0}
 .vh{width:124%;margin:-10% 0 -15.6% -10.8%}
 }
+@media (max-width:600px){
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.contact a{justify-content:center;padding-inline:10px;white-space:nowrap}
+.contact a.cta-main{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
